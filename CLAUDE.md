@@ -34,11 +34,11 @@ Prefer using the `/hugo-blog` Claude skill for all executions. The skill wraps e
 
 ### Via Docker directly
 
-- `docker run -p 1313:1313 blog` — Start Hugo dev server at localhost:1313 (includes drafts)
+- `docker run -p 1313:1313 -v $(pwd):/site blog` — Start Hugo dev server at localhost:1313 (includes drafts)
 - `docker run --rm -v $(pwd)/public:/site/public blog hugo -t hyde-hyde` — Build the site for production
 - `bash scripts/deploy.sh` — Deploy the built site to GitHub Pages (run build first)
-- `docker run --rm blog hugo new posts/my-post.md` — Create a new blog post from archetype
-- `docker run --rm blog hugo new glossary/my-glossary.md` — Create a new glossary entry
+- `docker run --rm -v $(pwd):/site blog hugo new posts/my-post.md` — Create a new blog post from archetype
+- `docker run --rm -v $(pwd):/site blog hugo new glossary/my-glossary.md` — Create a new glossary entry
 - `docker run --rm blog npm run crosspost -- medium --path="posts/my-post.md"` — Cross-post to Medium (add `dry` before `--path` for dry run)
 - `docker stop $(docker ps -q --filter ancestor=blog)` — Stop the running blog container
 
