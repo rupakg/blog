@@ -35,7 +35,7 @@ Prefer using the `/hugo-blog` Claude skill for all executions. The skill wraps e
 ### Via Docker directly
 
 - `docker run -p 1313:1313 -v $(pwd):/site blog` — Start Hugo dev server at localhost:1313 (includes drafts)
-- `docker run --rm -v $(pwd)/public:/site/public blog hugo -t hyde-hyde` — Build the site for production
+- `docker run --rm -v $(pwd):/site -v $(pwd)/public:/site/public blog hugo -t hyde-hyde` — Build the site for production
 - `bash scripts/deploy.sh` — Deploy the built site to GitHub Pages (run build first)
 - `docker run --rm -v $(pwd):/site blog hugo new posts/my-post.md` — Create a new blog post from archetype
 - `docker run --rm -v $(pwd):/site blog hugo new glossary/my-glossary.md` — Create a new glossary entry
@@ -72,7 +72,20 @@ Prefer using the `/hugo-blog` Claude skill for all executions. The skill wraps e
 
 ## Deployment
 
-The deploy script (`scripts/deploy.sh`) builds the site, commits the `public/` submodule, and pushes to the GitHub Pages repo. No CI/CD pipeline — deployment is manual via `npm run deploy`.
+The deploy script (`scripts/deploy.sh`) commits the `public/` submodule and pushes it to the GitHub Pages repo. Run the build command first — the script does not build. No CI/CD pipeline — deployment is manual.
+
+### Docker volume mounts (important)
+
+All `docker run` commands that read or write source files (`dev`, `build`, `new-post`, `new-glossary`) must mount the repo root with `-v $(pwd):/site`. Without it, Hugo operates on the content baked into the image at `docker build` time, not your host edits — new posts silently 404 and don't appear in the index, and production builds silently omit them, even though the command appears to succeed.
+
+### `public/` submodule is a detached HEAD, not a branch
+
+The `public/` submodule checkout tracks a specific commit (detached HEAD), not `master`. This causes two failure modes if not handled:
+
+1. **Stale base → merge conflicts.** If `public/` wasn't fetched/synced recently (e.g. deployed from another machine since), the Hugo build runs on an outdated tree and the resulting commit conflicts with `origin/master` on rebase, or the push is rejected outright. Fix: before building, `cd public && git fetch origin && git reset --hard origin/master` to sync to the true latest published state, then rebuild and rerun the deploy script.
+2. **`git push origin master` pushes the wrong ref.** Because the submodule is detached, the local `master` branch pointer (if it exists at all) is often stale and unrelated to the commit you just made. `scripts/deploy.sh` pushes `HEAD:master` (not `master`) specifically to push the commit you're actually on, regardless of branch state.
+
+After deploying, remember to also commit the updated submodule pointer, any new content files, and any new static assets in the **parent** blog repo, then push that too — the submodule push alone does not update the parent repo's reference to it.
 
 ## Testing
 

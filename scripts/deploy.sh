@@ -20,8 +20,10 @@ fi
 git commit -m "$msg"
 
 echo -e "\033[0;32mPush changes to public folder on Github...\033[0m"
-# Push source and build repos.
-git push origin master
+# The public submodule checkout stays in detached HEAD (it's pinned to a
+# commit, not a branch), so `git push origin master` would push the stale
+# local master branch ref instead of this new commit. Push HEAD explicitly.
+git push origin HEAD:master
 
 # Come Back up to the Project Root
 cd ..

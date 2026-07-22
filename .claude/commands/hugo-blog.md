@@ -10,8 +10,8 @@ Run the requested blog command inside the Docker container. The Docker image mus
 Based on the first argument in `$ARGUMENTS`, run the appropriate command:
 
 - **dev**: `docker run -p 1313:1313 -v $(pwd):/site blog` — Start the Hugo dev server (volume mount required so it serves live content from the host and picks up edits)
-- **build**: `docker run --rm -v $(pwd)/public:/site/public blog hugo -t hyde-hyde` — Build the site for production
-- **deploy**: `bash scripts/deploy.sh` — Deploy the built site to GitHub Pages (run `/hugo-blog build` first)
+- **build**: `docker run --rm -v $(pwd):/site -v $(pwd)/public:/site/public blog hugo -t hyde-hyde` — Build the site for production (mount the full repo, not just `public/`, or Hugo builds from the stale content baked into the image)
+- **deploy**: Before running, sync the `public/` submodule to the latest remote state (`cd public && git fetch origin && git reset --hard origin/master && cd ..`) — it stays in detached HEAD and a stale local base causes merge conflicts or a rejected push. Then run `bash scripts/deploy.sh` (run `/hugo-blog build` first). After it succeeds, also commit and push the parent repo: the updated `public` submodule pointer plus any new content/static files.
 - **new-post**: `docker run --rm -v $(pwd):/site blog hugo new posts/$1.md` — Create a new blog post (second argument is the post slug; volume mount required so the new file is written to the host repo)
 - **new-glossary**: `docker run --rm -v $(pwd):/site blog hugo new glossary/$1.md` — Create a new glossary entry (second argument is the glossary slug; volume mount required so the new file is written to the host repo)
 - **crosspost**: `docker run --rm blog npm run crosspost -- medium --path="$1"` — Cross-post to Medium (second argument is the content path, e.g. `posts/my-post.md`)
