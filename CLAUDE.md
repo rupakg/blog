@@ -24,7 +24,7 @@ Prefer using the `/hugo-blog` Claude skill for all executions. The skill wraps e
 
 ### Via `/hugo-blog` skill
 
-- `/hugo-blog dev` — Start Hugo dev server at localhost:1313 (includes drafts)
+- `/hugo-blog dev` — Start Hugo dev server at localhost:1313 (includes drafts and future-dated posts)
 - `/hugo-blog build` — Build the site for production
 - `/hugo-blog deploy` — Deploy the built site to GitHub Pages (run `build` first)
 - `/hugo-blog new-post <slug>` — Create a new blog post from archetype
@@ -34,7 +34,7 @@ Prefer using the `/hugo-blog` Claude skill for all executions. The skill wraps e
 
 ### Via Docker directly
 
-- `docker run -p 1313:1313 -v $(pwd):/site blog` — Start Hugo dev server at localhost:1313 (includes drafts)
+- `docker run -p 1313:1313 -v $(pwd):/site blog` — Start Hugo dev server at localhost:1313 (the image's default CMD includes `-D --buildFuture`, so drafts and future-dated posts render)
 - `docker run --rm -v $(pwd):/site -v $(pwd)/public:/site/public blog hugo -t hyde-hyde` — Build the site for production
 - `bash scripts/deploy.sh` — Deploy the built site to GitHub Pages (run build first)
 - `docker run --rm -v $(pwd):/site blog hugo new posts/my-post.md` — Create a new blog post from archetype
@@ -73,6 +73,10 @@ Prefer using the `/hugo-blog` Claude skill for all executions. The skill wraps e
 ## Deployment
 
 The deploy script (`scripts/deploy.sh`) commits the `public/` submodule and pushes it to the GitHub Pages repo. Run the build command first — the script does not build. No CI/CD pipeline — deployment is manual.
+
+### Future-dated posts in dev mode
+
+The Docker image's dev server (`hugo server -D --buildFuture`) always renders drafts and future-dated posts, so a post scheduled ahead of today's date is still visible and testable at `localhost:1313` immediately after creation — no flag juggling needed. Production builds (`hugo -t hyde-hyde`, no `-D`/`--buildFuture`) correctly continue to exclude future-dated posts until their `date` arrives, which is the desired behavior for `/hugo-blog build` and deploy.
 
 ### Docker volume mounts (important)
 

@@ -15,4 +15,4 @@ COPY . .
 
 EXPOSE 1313
 
-CMD ["hugo", "server", "-D", "--bind", "0.0.0.0"]
+CMD ["hugo", "server", "-D", "--buildFuture", "--bind", "0.0.0.0"]
