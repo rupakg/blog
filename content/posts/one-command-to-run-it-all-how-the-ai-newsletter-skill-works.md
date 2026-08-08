@@ -34,9 +34,9 @@ The difference between a prompt and a skill is the difference between a one-shot
 
 _[Part 2 of the 5-part blog series]_
 
-> \_If you missed the intro post [I Stopped Writing My Newsletter. An AI System Does It Now.](https://rupakganguly.com/posts/i-stopped-writing-my-newsletter-an-ai-system-does-it-now/), that's the right place to start. It covers the full system at a high level and explains why I built it the way I did.
+> If you missed the intro post [I Stopped Writing My Newsletter. An AI System Does It Now.](https://rupakganguly.com/posts/i-stopped-writing-my-newsletter-an-ai-system-does-it-now/), that's the right place to start. It covers the full system at a high level and explains why I built it the way I did.
 
-> Part 1 covers [the directive and the 3-layer architecture](https://rupakganguly.com/posts/the-blueprint-writing-a-directive-that-acts-like-an-employee-manual/).\_
+> Part 1 covers [the directive and the 3-layer architecture](https://rupakganguly.com/posts/the-blueprint-writing-a-directive-that-acts-like-an-employee-manual/).
 
 ---
 
@@ -154,9 +154,9 @@ The engineering I did was writing those documents carefully. That's the work. No
 
 ---
 
-> \_If you missed the intro post [I Stopped Writing My Newsletter. An AI System Does It Now.](https://rupakganguly.com/posts/i-stopped-writing-my-newsletter-an-ai-system-does-it-now/), that's the right place to start. It covers the full system at a high level and explains why I built it the way I did.
+> If you missed the intro post [I Stopped Writing My Newsletter. An AI System Does It Now.](https://rupakganguly.com/posts/i-stopped-writing-my-newsletter-an-ai-system-does-it-now/), that's the right place to start. It covers the full system at a high level and explains why I built it the way I did.
 
-> Part 1 covers [the directive and the 3-layer architecture](https://rupakganguly.com/posts/the-blueprint-writing-a-directive-that-acts-like-an-employee-manual/).\_
+> Part 1 covers [the directive and the 3-layer architecture](https://rupakganguly.com/posts/the-blueprint-writing-a-directive-that-acts-like-an-employee-manual/).
 
 In Part 3, I'll walk through the four specialist agents that actually do the work: what each one owns, what tools it has access to, what it's explicitly not allowed to do, and why the human review step sits in the middle of the pipeline rather than the end. The boundaries between agents are a design choice. Where those boundaries sit determines whether the system holds up at week 20 or quietly degrades by week 4.
 

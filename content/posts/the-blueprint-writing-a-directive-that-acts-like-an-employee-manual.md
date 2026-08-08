@@ -30,7 +30,7 @@ The problem wasn't the model. The problem was that I was treating a repeating pr
 
 <!--more-->
 
-![Part 1 of the 5-part blog series](/img/series-hero-header-part2.svg)
+![Part 1 of the 5-part blog series](/img/series-hero-header-part1.svg)
 
 _[Part 1 of the 5-part blog series]_
 
