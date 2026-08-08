@@ -30,6 +30,10 @@ The problem wasn't the model. The problem was that I was treating a repeating pr
 
 <!--more-->
 
+![Part 1 of the 5-part blog series](/img/series-hero-header-part2.svg)
+
+_[Part 1 of the 5-part blog series]_
+
 > _If you missed the intro post [I Stopped Writing My Newsletter. An AI System Does It Now.](https://rupakganguly.com/posts/i-stopped-writing-my-newsletter-an-ai-system-does-it-now/), that's the right place to start. It covers the full system at a high level and explains why I built it the way I did._
 
 ---

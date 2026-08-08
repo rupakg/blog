@@ -26,6 +26,10 @@ Six months ago, that same workflow took me three to four hours. Every single wee
 
 <!--more-->
 
+![Intro part of the 5-part blog series](/img/series-hero-header-intro.svg)
+
+_[Intro part of the 5-part blog series]_
+
 I want to be honest about what that sentence actually means, because "an AI system does it now" is doing a lot of work. I didn't just hand over my newsletter to a chatbot. I designed a system, wrote documentation for it, defined how each part behaves, and made deliberate choices about **where I stay in the editorial seat**. The AI runs the system. **I built the system**. That distinction matters, and it's the whole point of this series.
 
 ![The AI Newsletter Pipeline](/img/intro-pipeline-overview.svg)
