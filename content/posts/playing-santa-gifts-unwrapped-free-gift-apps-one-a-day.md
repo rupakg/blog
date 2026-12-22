@@ -71,7 +71,7 @@ All of the gifts are linked from the [Gifting Apps Hub](https://playing-santa-hu
 4. **Snow Globe**: Shake it, add a message, send it.
 5. **Tag It**: Printable gift tags.
 6. **Prompt Wrapping Station**: Build a clearer prompt in five steps.
-7. **Santa's Sorting Office**: Swipe through task cards, get three ideas to explore.
+7. **Call Home Planner**: Find one time that works across everyone's time zones.
 8. **Card Studio**: Neutral, multi-holiday cards you can download or print.
 9. **Gratitude Jar**: Save notes, draw one at random.
 10. **Thank-You Notes**: Starting drafts for the notes you owe.
