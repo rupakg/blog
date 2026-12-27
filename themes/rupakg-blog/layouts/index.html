@@ -3,26 +3,69 @@
 {{ end }}
 
 {{ define "content" }}
-  <h1 class="visually-hidden">Latest posts</h1>
-  <div class="post-list">
-    {{ range (where .Data.Pages "Type" "post") }}
-      <div class="post-list__item">
-        <h2 class="item__title--big">
-          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-          {{ if .Draft }}<sup><i class="fas fa-comment-dots fa-xs"></i></sup>{{ end }}
-        </h2>
-        <span class="item__date">
-          {{ .Date.Format (.Site.Params.dateformat | default "Jan 02, 2006") }}
-        </span>
-        {{ .Summary }}
-        {{ if .Truncated }}
-        <div class="read-more-link">
-            <a href="{{ .RelPermalink }}">Read More…</a>
-        </div>
-        {{ end }}
-        </div>
-     {{ end }}
+  {{/* The newest post marked "featured: true", otherwise the newest post */}}
+  {{ $posts := (where .Data.Pages "Type" "post").ByDate.Reverse }}
+  {{ $marked := where $posts "Params.featured" true }}
+  {{ $featured := first 1 $posts }}
+  {{ if $marked }}{{ $featured = first 1 $marked }}{{ end }}
+  {{ $rest := $posts }}
+  {{ range $featured }}{{ $rest = where $posts "Permalink" "!=" .Permalink }}{{ end }}
+  {{ $paginator := .Paginate $rest 12 }}
+
+  {{ if eq $paginator.PageNumber 1 }}
+    {{ with .Site.Params.hero }}
+    <div class="hero">
+      <h1 class="hero__title">{{ .headline }}</h1>
+      <p class="hero__intro">{{ .intro }}</p>
+      <p class="hero__actions">
+        <a class="hero__button" href="{{ .subscribeurl }}">Subscribe</a>
+        <a href="{{ "posts/" | relURL }}">Browse all posts <span aria-hidden="true">&rarr;</span></a>
+      </p>
+    </div>
+    {{ end }}
+    {{ range $featured }}
+    <article class="tile tile--featured">
+      <p class="tile__label">Featured{{ range first 1 .Params.categories }} &middot; {{ . }}{{ end }}</p>
+      <h2 class="tile__title">
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        {{ if .Draft }}<sup><i class="fas fa-comment-dots fa-xs"></i></sup>{{ end }}
+      </h2>
+      {{ partial "tile-text.html" . }}
+      <p class="tile__meta">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format ($.Site.Params.dateformat | default "Jan 02, 2006") }}</time>
+        &middot; {{ .ReadingTime }} min read
+      </p>
+    </article>
+    {{ end }}
+    <h2 class="visually-hidden">More posts</h2>
+  {{ else }}
+    <h1 class="section__title">Latest posts, page {{ $paginator.PageNumber }}</h1>
+  {{ end }}
+
+  <div class="tiles">
+    {{ range $paginator.Pages }}
+    <article class="tile">
+      {{ range first 1 .Params.categories }}<p class="tile__label">{{ . }}</p>{{ end }}
+      {{ if eq $paginator.PageNumber 1 }}
+      <h3 class="tile__title">
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        {{ if .Draft }}<sup><i class="fas fa-comment-dots fa-xs"></i></sup>{{ end }}
+      </h3>
+      {{ else }}
+      <h2 class="tile__title">
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        {{ if .Draft }}<sup><i class="fas fa-comment-dots fa-xs"></i></sup>{{ end }}
+      </h2>
+      {{ end }}
+      {{ partial "tile-text.html" . }}
+      <p class="tile__meta">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format ($.Site.Params.dateformat | default "Jan 02, 2006") }}</time>
+      </p>
+    </article>
+    {{ end }}
   </div>
+
+  {{ partial "pagination.html" . }}
 {{ end }}
 
 {{ define "footer" }}

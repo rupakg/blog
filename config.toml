@@ -32,6 +32,12 @@ enableEmoji = true
 
   sidebarSticky = false
 
+# Hero panel on the home page
+[params.hero]
+  headline = "Practical notes on AI, agents and software development"
+  intro = "Hands-on tutorials and honest takes on AI tools and agentic workflows, plus the reading habits that keep me learning."
+  subscribeurl = "https://rupakganguly.substack.com"
+
 [params.meta]
   description = "Rupak Ganguly's blog :: personal opinions, experiences and writings..."
   keywords = "blog,books,reading,writing,howto,code,examples,serverless,docker,api,swagger,lambda,functions,microservices,architecture,aws,lambda,azure,gcp,nodejs,node,alexa,python,java,golang,javascript,thoughts,macos,apple"
