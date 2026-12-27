@@ -1,7 +1,7 @@
 <nav aria-label="Primary">
 	<ul class="sidebar-nav">
-		{{ $currentPage := . }} 
-		{{ range .Site.Menus.main }} 
+		{{ $currentPage := . }}
+		{{ range .Site.Menus.main }}
 			{{ if .HasChildren }}
 			<li {{ if $currentPage.HasMenuCurrent "main" . }}class="active"{{ end }}>
 				<a href="#">{{ .Pre }}
@@ -14,14 +14,15 @@
 					</li>
 					{{ end }}
 				</ul>
+			</li>
 			{{ else }} <!-- No children -->
-				<li>
-					<a href="{{.URL}}">{{ .Pre }}
-						<span>{{ .Name | title }}</span>
-					</a>
-				</li>
-			{{ end }} 
+			<li>
+				{{/* Current: the page itself (About is a single page), or a page inside the entry's section */}}
+				<a href="{{ .URL }}"{{ if eq .URL $currentPage.RelPermalink }} aria-current="page"{{ else if eq .URL (printf "/%s/" $currentPage.Section) }} aria-current="true"{{ end }}>{{ .Pre }}
+					<span>{{ .Name | title }}</span>
+				</a>
+			</li>
+			{{ end }}
 		{{ end }}
-		</li>
 	</ul>
 </nav>

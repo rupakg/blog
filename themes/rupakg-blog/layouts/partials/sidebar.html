@@ -3,20 +3,42 @@
   <div class="container {{ with .Site.Params.sidebarSticky }}sidebar-sticky{{ end }}">
     <!-- About -->
     {{ partial "sidebar/about.html" . }}
-    <!-- Menu -->
-    <div class="collapsible-menu">
-      <input type="checkbox" id="menuToggle">
-      <label for="menuToggle">{{ .Site.Title }}</label>
-      <div class="menu-content">
-        {{ partial "sidebar/menu.html" . }}
-        {{ partial "sidebar/social.html" . }}
-      </div>
+    <!-- Small screens: name and menu button -->
+    <div class="mobile-bar">
+      <a class="mobile-bar__name" href="{{ .Site.BaseURL }}">{{ .Site.Title }}</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar-menu">Menu</button>
     </div>
-    <div>
+    <!-- Menu -->
+    <div id="sidebar-menu" class="menu-content">
+      {{ partial "sidebar/menu.html" . }}
+      {{ partial "sidebar/social.html" . }}
       <!-- Newsletter -->
-      {{ partial "newsletter/substack-signup-form-short.html" . }}
+      <div class="sidebar-newsletter">
+        {{ partial "newsletter/substack-signup-form-short.html" . }}
+      </div>
     </div>
     <!-- Copyright -->
     {{ partial "sidebar/copyright.html" . }}
   </div>
+  <script>
+    // Without this script there is no menu button and the menu stays open.
+    (function () {
+      var header = document.querySelector('.sidebar');
+      var button = header.querySelector('.menu-button');
+      function setOpen(open) {
+        button.setAttribute('aria-expanded', open);
+        header.classList.toggle('menu-open', open);
+      }
+      header.classList.add('has-menu-button');
+      button.addEventListener('click', function () {
+        setOpen(button.getAttribute('aria-expanded') !== 'true');
+      });
+      header.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && header.classList.contains('menu-open')) {
+          setOpen(false);
+          button.focus();
+        }
+      });
+    })();
+  </script>
 </header>
