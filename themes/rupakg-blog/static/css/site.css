@@ -575,14 +575,22 @@ main:focus {
   text-align: center;
 }
 
-/* Substack's text wraps onto more lines in a narrow box, so it needs more height */
+/* At 320px high, Substack's content is cut off in boxes narrower than 370px.
+   From about 410px high it switches to larger type, so a narrow box has to be
+   tall enough for that whole layout: an in-between height cuts off more. */
 .newsletter__box {
   container-type: inline-size;
 }
 
-@container (max-width: 420px) {
+@container (max-width: 370px) {
   .newsletter__frame {
-    height: 380px;
+    height: 550px;
+  }
+}
+
+@container (max-width: 320px) {
+  .newsletter__frame {
+    height: 600px;
   }
 }
 
