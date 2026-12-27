@@ -1,7 +1,14 @@
 {{/* Posts grouped by year, newest first */}}
 <h1 class="section__title">{{ .Title }}</h1>
-{{ range .Data.Pages.GroupByDate "2006" }}
-<h2 class="year__title">{{ .Key }}</h2>
+{{ $years := .Data.Pages.GroupByDate "2006" }}
+<nav class="year-nav" aria-label="Years">
+  <ul>
+    {{ range $years }}<li><a class="pill" href="#year-{{ .Key }}">{{ .Key }}</a></li>
+    {{ end }}
+  </ul>
+</nav>
+{{ range $years }}
+<h2 class="year__title" id="year-{{ .Key }}">{{ .Key }}</h2>
 <div class="tiles tiles--list tiles--posts">
   {{ range .Pages.ByDate.Reverse }}
   <article class="tile">
