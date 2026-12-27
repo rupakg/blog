@@ -1,0 +1,5 @@
+{{ if .Description }}
+<p class="tile__text">{{ .Description }}</p>
+{{ else }}
+<p class="tile__text">{{ .Summary | plainify | htmlUnescape | truncate 160 }}</p>
+{{ end }}
