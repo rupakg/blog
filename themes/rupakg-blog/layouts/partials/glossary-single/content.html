@@ -1,19 +1,28 @@
-<article>
-  <header>
-    <h1>{{ .Title }}</h1>
-    {{ with .Params.subtitle }}
-    <span class="post__subtitle">
-      {{.}}
-    </span>
-    {{ end }} 
-    {{ partial "page-single/post-meta.html" . }}
-  </header>
+{{ $.Page.Scratch.Delete "fig" }}
+{{ $.Page.Scratch.Delete "table" }}
+{{ $.Page.Scratch.Set "fig" 1 }}
+{{ $.Page.Scratch.Set "table" 1 }}
+{{ $toc := partial "page-single/toc.html" . }}
+{{/* The summary, up to <!--more-->, is shown as the definition */}}
+{{ $content := printf "%s" .Content }}
+{{ $summary := printf "%s" .Summary }}
+{{ $lead := and .Truncated (hasPrefix $content $summary) }}
+<article class="article{{ if in (printf "%s" $toc) "<details" }} article--toc{{ end }}">
+  {{ partial "page-single/header.html" . }}
+  {{ $toc }}
   <div class="post">
-    {{ .Content }}
+    {{ if $lead }}
+    <div class="definition">{{ .Summary }}</div>
+    {{ partial "page-single/body.html" (strings.TrimPrefix $summary $content) }}
+    {{ else }}
+    {{ partial "page-single/body.html" .Content }}
+    {{ end }}
   </div>
+  {{ partial "page-single/tags.html" . }}
   <!-- Newsletter -->
   {{ partial "newsletter/substack-signup-form.html" . }}
-  {{ partial "page-single/post-navigation.html" . }}
+  {{ partial "glossary-single/other-terms.html" . }}
   {{ partial "page-single/post-related.html" . }}
-  {{ partial "page-single/post-comment.html" . }}  
+  {{ partial "page-single/post-comment.html" . }}
 </article>
+<script src="{{ "js/article.js" | relURL }}" defer></script>

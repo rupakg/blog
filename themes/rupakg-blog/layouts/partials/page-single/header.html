@@ -1,0 +1,14 @@
+<header class="article__header">
+  {{ $meta := ne .Params.showpagemeta false }}
+  {{ if or (eq .Section "glossary") (and $meta .Params.categories) }}
+  <div class="article__labels">
+    {{ if eq .Section "glossary" }}<a class="pill pill--featured" href="{{ "/glossary/" | relURL }}">Glossary</a>{{ end }}
+    {{ if $meta }}{{ partial "page-single/categories.html" . }}{{ end }}
+  </div>
+  {{ end }}
+  <h1>{{ .Title }}</h1>
+  {{ with .Params.subtitle }}
+  <p class="post__subtitle">{{ . }}</p>
+  {{ end }}
+  {{ partial "page-single/post-meta.html" . }}
+</header>

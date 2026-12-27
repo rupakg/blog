@@ -559,30 +559,6 @@ main:focus {
   text-decoration: underline;
 }
 
-.post__meta {
-  font-family: var(--font-ui);
-  font-size-adjust: var(--aspect-ui);
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-
-/* Space between the categories, tags and reading time rows, and between
-   badges that wrap onto a second line */
-.post__meta {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  margin-bottom: 1.25rem;
-  line-height: 1.9;
-}
-
-.post__subtitle {
-  display: block;
-  padding-bottom: 1rem;
-  font-size: 1.3rem;
-  font-style: italic;
-}
-
 #references li {
   font-size: 0.9rem;
 }
@@ -1023,6 +999,337 @@ ul.pagination {
 .navigation-prev .navigation-tittle { padding-left: 4px; }
 .navigation-next .navigation-tittle { padding-right: 4px; }
 
+/* Post and glossary pages */
+
+.article__header {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--accent);
+}
+
+.article__header h1 {
+  margin-bottom: 0.5rem;
+  font-size: clamp(1.6rem, 6vw, 2.25rem);
+  overflow-wrap: break-word;
+}
+
+.article__labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-ui);
+  font-size-adjust: var(--aspect-ui);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.article__labels a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.article__labels a:hover {
+  text-decoration: underline;
+}
+
+.post__meta {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size-adjust: var(--aspect-ui);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.post__subtitle {
+  margin: 0 0 0.5rem;
+  font-size: 1.3rem;
+  font-style: italic;
+}
+
+.article__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-ui);
+  font-size-adjust: var(--aspect-ui);
+}
+
+.article__tags a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding-inline: 0.6em;
+}
+
+/* The newsletter box's rule and the previous/next pair have auto margins, which
+   would shrink them in the grid used beside the table of contents */
+.article > hr,
+.article > .navigation {
+  width: 100%;
+}
+
+/* Long paths and phrases joined by non-breaking spaces wrap on phones */
+.article .post {
+  overflow-wrap: break-word;
+}
+
+.article .post > :first-child {
+  margin-top: 0;
+}
+
+.article .post h2,
+.article .post h3,
+.article .post h4 {
+  scroll-margin-top: 1rem;
+  overflow-wrap: break-word;
+}
+
+.article .post hr {
+  margin: 2rem 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+.article .post hr + h2 {
+  margin-top: 0;
+}
+
+/* Images may run a little past the column, and are centered in it */
+@media (min-width: 48em) {
+  .article .post p > img {
+    position: relative;
+    left: 50%;
+    max-width: calc(100% + 2rem);
+    transform: translateX(-50%);
+  }
+}
+
+.article .post figure {
+  margin-block: 1.5rem;
+}
+
+.article .post figure img {
+  margin-inline: auto;
+}
+
+.article .post figcaption {
+  font-family: var(--font-ui);
+  font-size-adjust: var(--aspect-ui);
+  font-size: 0.8rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+.article .post blockquote {
+  margin-inline: 0;
+  padding: 0.9rem 1.1rem;
+  color: var(--text);
+  background-color: var(--accent-wash);
+  border-left: 4px solid var(--accent);
+}
+
+.article .post blockquote.warning {
+  background-color: #f8e9ea;
+  border-left-color: #ae272f;
+}
+
+.article .post blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.article .post blockquote > :first-child {
+  margin-top: 0;
+}
+
+.article .post :not(pre) > code {
+  overflow-wrap: anywhere;
+}
+
+/* Wide code and tables scroll in their own box */
+.article .post pre code {
+  overflow-x: auto;
+  white-space: pre;
+  background-color: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+/* Positioned, so the hidden "(opens in new tab)" text is clipped with the table */
+.table-scroll {
+  position: relative;
+  overflow-x: auto;
+  margin-bottom: 1rem;
+}
+
+.table-scroll table {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.table-scroll th,
+.table-scroll td {
+  min-width: 7em;
+  vertical-align: top;
+}
+
+.table-scroll th {
+  font-family: var(--font-ui);
+  font-size-adjust: var(--aspect-ui);
+  background-color: var(--accent-wash);
+}
+
+.table-scroll code {
+  overflow-wrap: normal !important;
+}
+
+/* Glossary: the opening definition */
+.definition {
+  margin-bottom: 2rem;
+  padding: 1.1rem 1.25rem;
+  font-size: 1.1em;
+  background-color: var(--accent-wash);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+}
+
+.definition > :last-child {
+  margin-bottom: 0;
+}
+
+.definition > :first-child {
+  margin-top: 0;
+}
+
+.definition a {
+  color: var(--accent-strong);
+}
+
+/* Table of contents */
+.toc {
+  margin-bottom: 1.5rem;
+  font-family: var(--font-ui);
+  font-size-adjust: var(--aspect-ui);
+  font-size: 0.85rem;
+  line-height: 1.35;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.toc__title {
+  padding: 0.7rem 0.9rem;
+  font-weight: 600;
+  color: var(--heading);
+  cursor: pointer;
+}
+
+.toc ul {
+  margin: 0;
+  padding: 0 0.5rem 0.5rem;
+  list-style: none;
+}
+
+.toc li {
+  margin: 0;
+}
+
+.toc a {
+  display: block;
+  padding: 0.3rem 0.5rem;
+  text-decoration: none;
+  border-left: 3px solid transparent;
+}
+
+.toc__sub a {
+  padding-left: 1.3rem;
+}
+
+.toc a:hover {
+  text-decoration: underline;
+}
+
+/* Two rules, because a browser drops a whole rule if it does not know a
+   selector in it. aria-current is set by js/article.js. */
+@supports (scroll-target-group: auto) {
+  .toc nav {
+    scroll-target-group: auto;
+  }
+
+  .toc a:target-current {
+    font-weight: 700;
+    color: var(--accent-strong);
+    background-color: var(--accent-wash);
+    border-left-color: var(--accent-strong);
+  }
+}
+
+@supports not (scroll-target-group: auto) {
+  .toc a[aria-current] {
+    font-weight: 700;
+    color: var(--accent-strong);
+    background-color: var(--accent-wash);
+    border-left-color: var(--accent-strong);
+  }
+}
+
+@media (min-width: 80em) {
+  .content:has(.article--toc) {
+    max-width: calc(var(--measure) + 3rem + 14rem);
+  }
+
+  .article--toc {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 12rem;
+    column-gap: 2rem;
+    align-content: start;
+  }
+
+  .article--toc > * {
+    grid-column: 1;
+  }
+
+  /* Spans the rows beside the article, so that it can stick while they scroll */
+  .article--toc > .toc {
+    grid-column: 2;
+    grid-row: 2 / span 30;
+    align-self: start;
+    position: sticky;
+    top: 1rem;
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+    border: 0;
+  }
+
+  .toc__title {
+    pointer-events: none;
+    list-style: none;
+  }
+
+  .toc__title::-webkit-details-marker {
+    display: none;
+  }
+
+  .toc ul {
+    padding-inline: 0;
+  }
+}
+
+/* Previous/next, other terms and related articles */
+.other-terms ul {
+  padding-left: 1.2rem;
+}
+
+.post__related,
+.other-terms {
+  margin-top: 2.5rem;
+}
+
 /* About, talks, webinars */
 
 .portfolio__content section {
@@ -1228,6 +1535,7 @@ body .gist td {
 }
 
 @media print {
+  .toc,
   .skip-link {
     display: none;
   }

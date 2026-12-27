@@ -1,6 +1,6 @@
 {{ $enabledPostNavigation := .Site.Params.postNavigation | default true }}
 {{ if $enabledPostNavigation }}
-<div class="navigation navigation-single">
+<nav class="navigation navigation-single" aria-label="Previous and next posts">
     {{ with .PrevInSection }}
     <a href="{{ .RelPermalink }}" class="navigation-prev">
       <i aria-hidden="true" class="fa fa-chevron-left"></i>
@@ -13,5 +13,5 @@
       <i aria-hidden="true" class="fa fa-chevron-right"></i>
     </a>
     {{ end }}
-</div>
+</nav>
 {{ end }}

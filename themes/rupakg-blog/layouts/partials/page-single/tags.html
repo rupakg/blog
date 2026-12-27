@@ -1,0 +1,7 @@
+{{ if and (ne .Params.showpagemeta false) .Params.tags }}
+<ul class="article__tags" aria-label="Tags">
+  {{ range .Params.tags }}
+  <li><a class="badge badge-tag" href="{{ "/tags/" | relURL }}{{ . | urlize }}">{{ . | lower }}</a></li>
+  {{ end }}
+</ul>
+{{ end }}

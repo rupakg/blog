@@ -1,19 +1,15 @@
-<article>
-  <header>
-    <h1>{{ .Title }}</h1>
-    {{ with .Params.subtitle }}
-    <span class="post__subtitle">
-      {{.}}
-    </span>
-    {{ end }} 
-    {{ partial "page-single/post-meta.html" . }}
-  </header>
+{{ $toc := partial "page-single/toc.html" . }}
+<article class="article{{ if in (printf "%s" $toc) "<details" }} article--toc{{ end }}">
+  {{ partial "page-single/header.html" . }}
+  {{ $toc }}
   <div class="post">
-    {{ .Content }}
+    {{ partial "page-single/body.html" .Content }}
   </div>
+  {{ partial "page-single/tags.html" . }}
   <!-- Newsletter -->
   {{ partial "newsletter/substack-signup-form.html" . }}
   {{ partial "page-single/post-navigation.html" . }}
   {{ partial "page-single/post-related.html" . }}
   {{ partial "page-single/post-comment.html" . }}
 </article>
+<script src="{{ "js/article.js" | relURL }}" defer></script>
