@@ -30,7 +30,8 @@ docker image inspect blog >/dev/null 2>&1 || docker build -t blog .
 
 # Replace an earlier preview, then take a fresh snapshot.
 docker rm -f "$name" >/dev/null 2>&1 || true
-rm -rf "$snapshot"
+# Docker can be slow to release a mounted folder after the container is gone.
+rm -rf "$snapshot" 2>/dev/null || { sleep 3; rm -rf "$snapshot"; }
 mkdir -p "$snapshot"
 git archive "$commit" | tar -x -C "$snapshot"
 
