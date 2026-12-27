@@ -1,0 +1,31 @@
+{{/* Posts grouped by year, newest first */}}
+<h1 class="section__title">{{ .Title }}</h1>
+{{ $years := .Data.Pages.GroupByDate "2006" }}
+<nav class="year-nav" aria-label="Years">
+  <ul>
+    {{ range first 5 $years }}<li><a class="pill" href="#year-{{ .Key }}">{{ .Key }}</a></li>
+    {{ end }}
+    {{ range first 1 (after 5 $years) }}<li><a class="pill" href="#year-{{ .Key }}">Older</a></li>{{ end }}
+  </ul>
+</nav>
+{{ range $years }}
+<h2 class="year__title" id="year-{{ .Key }}">{{ .Key }}</h2>
+<div class="tiles tiles--list tiles--posts">
+  {{ range .Pages.ByDate.Reverse }}
+  <article class="tile">
+    <h3 class="tile__title">
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      {{ if .Draft }}<sup><i class="fas fa-comment-dots fa-xs"></i></sup>{{ end }}
+    </h3>
+    <p class="tile__meta">
+      {{ range first 1 .Params.categories }}<span class="pill">{{ . }}</span>{{ end }}
+      <span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2" }}</time>
+      &middot; {{ .ReadingTime }} min read</span>
+    </p>
+  </article>
+  {{ end }}
+</div>
+{{ end }}
+<br/>
+<!-- Newsletter -->
+{{ partial "newsletter/substack-signup-form.html" . }}
