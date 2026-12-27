@@ -70,7 +70,7 @@ The site will be available at `http://localhost:1313/`.
 To build the site for production inside the container:
 
 ```
-$ docker run --rm -v $(pwd)/public:/site/public blog hugo -t hyde-hyde
+$ docker run --rm -v $(pwd):/site blog hugo -t rupakg-blog
 ```
 
 ## Run with Blog Skill Commands
@@ -111,7 +111,7 @@ Creates `content/posts/my-post-slug.md` from the default archetype.
 /hugo-blog build
 ```
 
-Runs `hugo -t hyde-hyde` inside Docker and writes output to `public/`.
+Runs `hugo -t rupakg-blog` inside Docker and writes output to `public/`.
 
 ### Deploy to GitHub Pages
 

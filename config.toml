@@ -3,7 +3,7 @@ Title = "Rupak Ganguly"
 languageCode = "en-us"
 author = "Rupak Ganguly"
 
-theme = "hyde-hyde"
+theme = "rupakg-blog"
 
 disqusShortname = "rupakganguly"
 googleAnalytics = "G-JS2QC0T2RX"
