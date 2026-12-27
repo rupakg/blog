@@ -907,6 +907,27 @@ ul.pagination {
   gap: var(--gap);
 }
 
+/* Post and glossary lists: narrower tiles in up to four columns, one group
+   per year */
+.year__title {
+  margin: 2rem 0 1rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 2px solid var(--accent);
+}
+
+.tiles--list {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(10.5rem, calc((100% - 3 * var(--gap)) / 4))), 1fr));
+}
+
+.tiles--list .tile__title {
+  font-size: 1.05rem;
+  text-wrap: pretty;
+}
+
+.tiles--list .tile__text {
+  -webkit-line-clamp: 2;
+}
+
 .navigation {
   margin: 60px auto 0;
   font-family: var(--font-ui);
