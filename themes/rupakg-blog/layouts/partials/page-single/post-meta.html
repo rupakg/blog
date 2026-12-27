@@ -1,5 +1,6 @@
 {{ if ne .Params.showpagemeta false }}
 <div class="post__meta">
+    <div class="post__meta-row">
     <!-- published date -->
     {{ if not .Date.IsZero }}
       <i class="fas fa-calendar-alt"></i> {{ .Date.Format (.Site.Params.dateformat | default "Jan 02, 2006") }}
@@ -16,19 +17,20 @@
           {{ end }}
       {{ end }}
     {{ end }}
+    </div>
     <!-- tags -->
     {{ with .Params.tags }}
       {{ $total := len . }}
       {{ if gt $total 0 }}
-          <br/>
+          <div class="post__meta-row">
           {{ $subtotal := sub $total 1 }} <i class="fas fa-tags"></i>
           {{ range $i, $tag := . }}
           <a class="badge badge-tag" href="{{ "/tags/" | relURL }}{{ $tag | urlize }}">{{ $tag | lower }}</a>
           {{ if lt $i $subtotal }} {{ end }}
       {{ end }}
+          </div>
     {{ end }}
     {{ end }}
-    <br/>
-    <i class="fas fa-clock"></i> {{ .ReadingTime }} min read
+    <div class="post__meta-row"><i class="fas fa-clock"></i> {{ .ReadingTime }} min read</div>
 </div>
 {{ end }}

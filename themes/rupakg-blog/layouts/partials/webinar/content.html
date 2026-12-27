@@ -1,4 +1,4 @@
-<span class="section__title">{{ .Title | default "Webinars" }}</span>
+<h1 class="section__title">{{ .Title | default "Webinars" }}</h1>
 <div class="portfolio__content">
 {{ range $.Site.Data.lists.webinars }}
    {{ partial "webinars-list.html" . }}
