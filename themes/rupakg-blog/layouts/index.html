@@ -25,7 +25,10 @@
     {{ end }}
     {{ range $featured }}
     <article class="tile tile--featured">
-      <p class="tile__label">Featured{{ range first 1 .Params.categories }} &middot; {{ . }}{{ end }}</p>
+      <p class="tile__label">
+        <span class="pill pill--featured">Featured</span>
+        {{ range first 1 .Params.categories }}<span class="pill">{{ . }}</span>{{ end }}
+      </p>
       <h2 class="tile__title">
         <a href="{{ .RelPermalink }}">{{ .Title }}</a>
         {{ if .Draft }}<sup><i class="fas fa-comment-dots fa-xs"></i></sup>{{ end }}
@@ -45,7 +48,7 @@
   <div class="tiles">
     {{ range $paginator.Pages }}
     <article class="tile">
-      {{ range first 1 .Params.categories }}<p class="tile__label">{{ . }}</p>{{ end }}
+      {{ range first 1 .Params.categories }}<p class="tile__label"><span class="pill">{{ . }}</span></p>{{ end }}
       {{ if eq $paginator.PageNumber 1 }}
       <h3 class="tile__title">
         <a href="{{ .RelPermalink }}">{{ .Title }}</a>

@@ -855,8 +855,24 @@ ul.pagination {
 }
 
 .tile__label {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   font-weight: 600;
-  color: var(--category);
+}
+
+/* Labels, not links: the tile's one link is its title */
+.pill {
+  padding: 0.3em 0.8em;
+  line-height: 1.2;
+  color: #fff;
+  background-color: var(--category);
+  border: 1px solid transparent; /* visible in forced-colors mode */
+  border-radius: 999px;
+}
+
+.pill--featured {
+  background-color: var(--accent-deep);
 }
 
 .tile__text {
@@ -876,11 +892,6 @@ ul.pagination {
   padding: clamp(1.25rem, 4vw, 2rem);
   background-color: var(--accent-wash);
   border-color: var(--accent);
-}
-
-/* --category is 5.98 on white; the darker accent reads better on the tint */
-.tile--featured .tile__label {
-  color: var(--accent-strong);
 }
 
 .tile--featured .tile__title {
