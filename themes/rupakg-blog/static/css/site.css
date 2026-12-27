@@ -907,8 +907,8 @@ ul.pagination {
   gap: var(--gap);
 }
 
-/* Post and glossary lists: narrower tiles in up to four columns, one group
-   per year */
+/* Post and glossary lists: narrower tiles in up to four columns. Posts are
+   grouped by year. */
 .year__title {
   margin: 2rem 0 1rem;
   padding-bottom: 0.25rem;
@@ -920,8 +920,17 @@ ul.pagination {
 }
 
 .tiles--list .tile__title {
+  margin: 0;
   font-size: 1.05rem;
   text-wrap: pretty;
+}
+
+.tiles--posts .tile__title {
+  font-size: 0.9rem;
+}
+
+.tiles--glossary {
+  margin-top: 1.5rem;
 }
 
 .tiles--list .tile__text {

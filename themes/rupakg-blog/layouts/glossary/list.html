@@ -3,7 +3,24 @@
 {{ end }}
 
 {{ define "content" }}
-    {{ partial "year-tiles.html" . }}
+<h1 class="section__title">{{ .Title }}</h1>
+<div class="tiles tiles--list tiles--glossary">
+  {{ range .Data.Pages.ByDate.Reverse }}
+  <article class="tile">
+    <h2 class="tile__title">
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      {{ if .Draft }}<sup><i class="fas fa-comment-dots fa-xs"></i></sup>{{ end }}
+    </h2>
+    {{ partial "tile-text.html" . }}
+    <p class="tile__meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format (.Site.Params.dateformat | default "Jan 02, 2006") }}</time>
+    </p>
+  </article>
+  {{ end }}
+</div>
+<br/>
+<!-- Newsletter -->
+{{ partial "newsletter/substack-signup-form.html" . }}
 {{ end }}
 
 {{ define "footer" }}

@@ -1,18 +1,17 @@
-{{/* Section pages grouped by year, newest first */}}
+{{/* Posts grouped by year, newest first */}}
 <h1 class="section__title">{{ .Title }}</h1>
 {{ range .Data.Pages.GroupByDate "2006" }}
 <h2 class="year__title">{{ .Key }}</h2>
-<div class="tiles tiles--list">
+<div class="tiles tiles--list tiles--posts">
   {{ range .Pages.ByDate.Reverse }}
   <article class="tile">
     <h3 class="tile__title">
       <a href="{{ .RelPermalink }}">{{ .Title }}</a>
       {{ if .Draft }}<sup><i class="fas fa-comment-dots fa-xs"></i></sup>{{ end }}
     </h3>
-    {{ if eq .Section "glossary" }}{{ partial "tile-text.html" . }}{{ end }}
     <p class="tile__meta">
       <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2" }}</time>
-      {{ if ne .Section "glossary" }}&middot; {{ .ReadingTime }} min read{{ end }}
+      &middot; {{ .ReadingTime }} min read
     </p>
   </article>
   {{ end }}
