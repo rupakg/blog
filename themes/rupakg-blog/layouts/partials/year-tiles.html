@@ -3,8 +3,9 @@
 {{ $years := .Data.Pages.GroupByDate "2006" }}
 <nav class="year-nav" aria-label="Years">
   <ul>
-    {{ range $years }}<li><a class="pill" href="#year-{{ .Key }}">{{ .Key }}</a></li>
+    {{ range first 6 $years }}<li><a class="pill" href="#year-{{ .Key }}">{{ .Key }}</a></li>
     {{ end }}
+    {{ range first 1 (after 6 $years) }}<li><a class="pill" href="#year-{{ .Key }}">Older</a></li>{{ end }}
   </ul>
 </nav>
 {{ range $years }}
@@ -17,8 +18,9 @@
       {{ if .Draft }}<sup><i class="fas fa-comment-dots fa-xs"></i></sup>{{ end }}
     </h3>
     <p class="tile__meta">
-      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2" }}</time>
-      &middot; {{ .ReadingTime }} min read
+      {{ range first 1 .Params.categories }}<span class="pill">{{ . }}</span>{{ end }}
+      <span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2" }}</time>
+      &middot; {{ .ReadingTime }} min read</span>
     </p>
   </article>
   {{ end }}

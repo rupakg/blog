@@ -974,6 +974,13 @@ ul.pagination {
   margin-top: 1.5rem;
 }
 
+.tiles--posts .tile__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
 .tiles--list .tile__text {
   -webkit-line-clamp: 2;
 }
