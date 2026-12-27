@@ -2,10 +2,11 @@
 <html lang="{{ .Site.LanguageCode }}">
     {{ block "header" . }}{{ end }}
     <body class="{{ .Site.Params.themeColor }} {{if .Site.Params.layoutReverse}}layout-reverse{{end}}">
+        <a class="skip-link" href="#main">Skip to main content</a>
         {{ partial "sidebar.html" . }}
-        <div class="content container">
+        <main id="main" class="content container" tabindex="-1">
             {{ block "content" . }}{{ end }}
-        </div>
+        </main>
         {{ block "footer" . }}{{ end }}
     </body>
 </html>
