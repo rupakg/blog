@@ -34,8 +34,8 @@ enableEmoji = true
 
 # Hero panel on the home page
 [params.hero]
-  headline = "Practical notes on AI, agents and software development"
-  intro = "Hands-on tutorials and honest takes on AI tools and agentic workflows, plus the reading habits that keep me learning."
+  headline = "Practical AI for developers & enthusiasts"
+  intro = "Step-by-step tutorials, working examples, honest comparisons and lessons from building with AI agents."
   subscribeurl = "https://rupakganguly.substack.com"
 
 [params.meta]
