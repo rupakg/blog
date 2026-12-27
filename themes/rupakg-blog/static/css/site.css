@@ -757,6 +757,38 @@ body .gist td {
     left: 0;
     width: 18rem;
     text-align: left;
+    /* scroll when the screen is too short even for the compact spacing */
+    overflow-y: auto;
+    padding-block: min(2rem, 2vh);
+    line-height: 1.4;
+  }
+
+  /* Shrink with the screen height so the footer stays in view */
+  .site__title {
+    margin-bottom: 0;
+    font-size: clamp(1.75rem, 5.5vh, 2.75rem);
+  }
+
+  .img--headshot {
+    width: clamp(4rem, 12vh, 115px);
+    height: clamp(4rem, 12vh, 115px);
+  }
+
+  .sidebar .author-image img {
+    margin-bottom: 0;
+  }
+
+  .site__description {
+    margin-block: min(1.2rem, 1.5vh);
+    font-size: clamp(0.95rem, 2.6vh, 1.2rem);
+  }
+
+  .sidebar-nav {
+    margin-block: min(2rem, 2vh);
+  }
+
+  .sidebar p {
+    margin-block: min(1rem, 1.2vh);
   }
 
   .sidebar-sticky {
