@@ -125,7 +125,7 @@
   --code-comment: #57606a;  /* on --code-bg: 6.00 */
   --border: #e5e5e5;
   --bg: #fff;
-  --sidebar-bg: var(--accent);
+  --sidebar-bg: var(--accent-ink);
   --sidebar-text: #fff;
 
   --font-ui: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -439,6 +439,19 @@ main:focus {
   display: block;
 }
 
+.sidebar-nav a {
+  display: inline-block;
+}
+
+/* Current section: heavier and underlined, so it does not rely on color */
+.sidebar-nav a[aria-current] {
+  font-weight: 700;
+}
+
+.sidebar-nav a[aria-current] span {
+  border-bottom: 3px solid;
+}
+
 .site__title {
   display: block;
   margin-bottom: 0.5rem;
@@ -454,6 +467,26 @@ main:focus {
 
 .social {
   text-align: center;
+}
+
+.social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  vertical-align: middle;
+}
+
+@media (pointer: coarse) {
+  .sidebar-nav a {
+    padding-block: 0.5rem;
+  }
+
+  .social a {
+    min-width: 44px;
+    min-height: 44px;
+  }
 }
 
 .copyright {
@@ -759,7 +792,11 @@ body .gist td {
   border: none;
 }
 
-/* Small screens: collapsible menu */
+/* Small screens: compact bar and collapsible menu */
+
+.menu-button {
+  display: none;
+}
 
 @media (max-width: 47.99em) {
   .sidebar {
@@ -776,38 +813,62 @@ body .gist td {
     display: none;
   }
 
-  .menu-content {
-    max-height: 0;
-    overflow: hidden;
+  .mobile-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.6rem;
+    text-align: left;
   }
 
-  .collapsible-menu ul {
-    padding: 0;
-    list-style-type: none;
+  .mobile-bar__name {
+    font-size: 1.3rem;
+    font-weight: 600;
   }
 
-  .collapsible-menu label {
-    display: block;
-    padding: 10px 0;
-    font-weight: bold;
+  .has-menu-button .menu-button {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    padding: 0.25rem 0.75rem;
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 1px solid;
+    border-radius: 4px;
     cursor: pointer;
-    background: url(/img/menu-open.svg) no-repeat left center;
   }
 
-  input#menuToggle {
+  .menu-button::before {
+    content: "";
+    width: 21px;
+    height: 21px;
+    background: url(../img/menu-open.svg) no-repeat center;
+  }
+
+  .menu-button[aria-expanded="true"]::before {
+    background-image: url(../img/menu-close.svg);
+  }
+
+  .has-menu-button:not(.menu-open) .menu-content {
     display: none;
   }
 
-  input#menuToggle:checked + label {
-    background-image: url(/img/menu-close.svg);
+  /* Without JavaScript the menu is always open: leave out the newsletter box
+     so the page content is not pushed down */
+  .sidebar:not(.has-menu-button) .sidebar-newsletter {
+    display: none;
   }
 
-  input#menuToggle:checked ~ .menu-content {
-    max-height: 100%;
+  .sidebar-nav {
+    margin-block: 0.5rem 1rem;
   }
 
   .social {
-    padding: 1em 0;
+    padding-bottom: 0.5rem;
   }
 }
 
@@ -890,8 +951,7 @@ body .gist td {
     margin-top: 0;
   }
 
-  input#menuToggle,
-  input#menuToggle + label,
+  .mobile-bar,
   .page-footer {
     display: none;
   }
