@@ -969,6 +969,7 @@ ul.pagination {
 
 .navigation a {
   display: flex;
+  gap: 0.75rem;
   align-items: center;
   justify-content: center;
   padding: 15px;
@@ -994,10 +995,9 @@ ul.pagination {
 
 .navigation-prev { text-align: left; }
 .navigation-next { text-align: right; }
-.navigation-prev .fa { padding-right: 10px; }
-.navigation-next .fa { padding-left: 10px; }
-.navigation-prev .navigation-tittle { padding-left: 4px; }
-.navigation-next .navigation-tittle { padding-right: 4px; }
+
+/* Font Awesome swaps the <i> for an svg; neither should shrink */
+.navigation a > :not(.navigation-tittle) { flex-shrink: 0; }
 
 /* Post and glossary pages */
 
