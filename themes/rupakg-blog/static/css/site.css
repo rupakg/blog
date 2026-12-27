@@ -558,9 +558,9 @@ main:focus {
 .post__meta {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  margin-bottom: 1.5rem;
-  line-height: 2;
+  gap: 0.35rem;
+  margin-bottom: 1.25rem;
+  line-height: 1.9;
 }
 
 .post__subtitle {
