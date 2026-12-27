@@ -25,6 +25,7 @@ Prefer using the `/hugo-blog` Claude skill for all executions. The skill wraps e
 ### Via `/hugo-blog` skill
 
 - `/hugo-blog dev` — Start Hugo dev server at localhost:1313 (includes drafts and future-dated posts)
+- `/hugo-blog preview` — Serve the merged `redesign` branch at localhost:1313 for user testing
 - `/hugo-blog build` — Build the site for production
 - `/hugo-blog deploy` — Deploy the built site to GitHub Pages (run `build` first)
 - `/hugo-blog new-post <slug>` — Create a new blog post from archetype
