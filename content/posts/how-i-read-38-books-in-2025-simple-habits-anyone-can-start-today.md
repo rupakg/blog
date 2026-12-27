@@ -132,4 +132,4 @@ Happy reading, friends.
 
 > **What are you reading right now?** Drop a comment below and let's talk books. And if you've read any of the books on my list, I'd love to hear your thoughts!
 
-*If you enjoyed this post, consider [following me on Goodreads](https://www.goodreads.com/user/show/30107236-rupak-ganguly) and subscribing to my [free monthly newsletter](https://rupakganguly.substack.com/) for more insights on growth, leadership, and living intentionally.*
+*If you enjoyed this post, consider [following me on Goodreads](https://www.goodreads.com/user/show/30107236-rupak-ganguly) and subscribing to my [free weekly newsletter](https://rupakganguly.substack.com/) for more insights on growth, leadership, and living intentionally.*

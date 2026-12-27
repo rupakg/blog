@@ -1,5 +1,5 @@
 ---
-title: "One Command to Run It All: How the `/ai-newsletter` Skill Works"
+title: "One Command to Run It All: How the /ai-newsletter Skill Works"
 description: "Part 2 of the newsletter automation series: how the /ai-newsletter Claude Code skill routes commands, checks for existing drafts, and uses plain-text markers to give you editorial control without writing any code."
 date: 2026-08-05T23:33:52Z
 lastmod: 2026-08-05T23:33:52Z

@@ -1,0 +1,35 @@
+/* Text for screen readers only */
+.visually-hidden {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Arrow after external links in article bodies. The word joiner keeps it on
+   the same line as the end of the link text. */
+.post a.external-link::after {
+  content: "\2060";
+  padding-right: 0.85em;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 9l6-6M4 3h5v5' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E") right center / 0.7em 0.7em no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 9l6-6M4 3h5v5' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E") right center / 0.7em 0.7em no-repeat;
+}
+
+@media (forced-colors: active) {
+  .post a.external-link::after {
+    forced-color-adjust: none;
+    background-color: LinkText;
+  }
+}
+
+@media print {
+  .post a.external-link::after {
+    content: none;
+  }
+}
