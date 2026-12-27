@@ -1,0 +1,15 @@
+name = "rupakg-blog"
+license = "MIT"
+licenselink = "LICENSE.md"
+description = "Theme for rupakganguly.com, derived from hyde-hyde"
+homepage = "https://rupakganguly.com"
+min_version = "0.48"
+
+[author]
+    name = "Rupak Ganguly"
+    homepage = "https://rupakganguly.com"
+
+[original]
+    author = "htr3n"
+    homepage = "https://htr3n.github.io"
+    repo = "https://github.com/htr3n/hyde-hyde"
