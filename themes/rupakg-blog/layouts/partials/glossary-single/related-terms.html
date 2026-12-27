@@ -1,10 +1,36 @@
-{{/* The other glossary entries, laid out like Related Articles */}}
-{{ $others := where (where .Site.RegularPages "Section" "glossary") "Permalink" "!=" .Permalink }}
-{{ with first 5 $others }}
+{{/* Laid out like Related Articles. Up to 10 glossary entries: all the others.
+     More than 10: those sharing tags, categories or keywords, most shared first,
+     and a link to the full list. Hugo's own related matching is not used, as this
+     site's settings leave out newer pages. */}}
+{{ $all := where .Site.RegularPages "Section" "glossary" }}
+{{ $many := gt (len $all) 10 }}
+{{ $others := where $all "Permalink" "!=" .Permalink }}
+{{ $list := $others }}
+{{ if $many }}
+  {{ $topics := apply (union (union (.Params.tags | default slice) (.Params.categories | default slice)) (.Params.keywords | default slice)) "lower" "." }}
+  {{ $ranked := newScratch }}
+  {{ range $others }}
+    {{ $theirs := apply (union (union (.Params.tags | default slice) (.Params.categories | default slice)) (.Params.keywords | default slice)) "lower" "." }}
+    {{ $shared := len (intersect $topics $theirs) }}
+    {{ if gt $shared 0 }}
+      {{ $ranked.SetInMap "terms" (printf "%04d %s" (sub 9999 $shared) .Permalink) . }}
+    {{ end }}
+  {{ end }}
+  {{ $list = slice }}
+  {{ with $ranked.GetSortedMapValues "terms" }}
+    {{ $list = first 5 . }}
+  {{ end }}
+{{ end }}
+{{ if or $list $many }}
 <div class="post__related">
     <h2>Related Terms</h2>
+    {{ with $list }}
     <ul class="related-posts">
         {{ partial "posts-list.html" . }}
     </ul>
+    {{ end }}
+    {{ if $many }}
+    <p><a href="{{ "/glossary/" | relURL }}">All Terms</a></p>
+    {{ end }}
 </div>
 {{ end }}
