@@ -1320,13 +1320,8 @@ ul.pagination {
   }
 }
 
-/* Previous/next, other terms and related articles */
-.other-terms ul {
-  padding-left: 1.2rem;
-}
-
-.post__related,
-.other-terms {
+/* Related articles and terms */
+.post__related {
   margin-top: 2.5rem;
 }
 

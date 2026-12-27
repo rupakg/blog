@@ -1,0 +1,10 @@
+{{/* The other glossary entries, laid out like Related Articles */}}
+{{ $others := where (where .Site.RegularPages "Section" "glossary") "Permalink" "!=" .Permalink }}
+{{ with first 5 $others }}
+<div class="post__related">
+    <h2>Related Terms</h2>
+    <ul class="related-posts">
+        {{ partial "posts-list.html" . }}
+    </ul>
+</div>
+{{ end }}
