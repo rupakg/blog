@@ -18,13 +18,13 @@ Through this journey, I tested various features including basic app creation, pr
 ![AI Assistant](https://plus.unsplash.com/premium_photo-1725907643560-8d2dc0124337?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D)
 *[Photo by [Philip Oroni](https://unsplash.com/@philipsfuture) at [Unsplash](https://unsplash.com/plus?referrer=%2Fphotos%2Fa-blue-robot-sitting-on-top-of-a-table-WgRAbXRw_Wk)]*
 
-# Getting Started
+## Getting Started
 
 Getting started with V0 was totally frictionless. No sign up required. Just dive right into the welcoming screen.
 
 ![V0 welcome screen](https://github.com/user-attachments/assets/1c7c0f03-29d4-4970-8bc4-67cb7795d8d4)
 
-# Building the app
+## Building the app
 
 💬 **Prompt**: Create a Next.js app named “Cue Notes” with a pastel green color theme. The app will allow the user to add question-and-answer pairs. The app will display the question-and-answer pairs in the form of flashcards.
 
@@ -74,7 +74,7 @@ The code view shows the files tree:
 
 Let’s try and see if we can refactor the code to add some necessary project files. 
 
-## Feature: Add project files
+### Feature: Add project files
 
 💬 **Prompt**: Add files to build and run the project. The project should include “package.json”, “tailwind.config.ts”, “tsconfig.json”, “postcss.config.js”, “next.config.js”, “components.json”, “next-env.d.ts” and a “README.md” files.
 
@@ -116,7 +116,7 @@ The Code tab shows the files tree:
 - It does not stray from the given instructions.
 - AI code assistants  suggesting features is useful, but I like that I have control over how I want to proceed.
 
-### Signing up
+#### Signing up
 
 👉🏼 At this point, I was out of free messages and V0 required me to sign up.
 
@@ -128,7 +128,7 @@ After I signed up, I saw that I can now **deploy my code**.
 
 Continuing with our mission to explore V0, let’s ask V0 to suggest some new features for the app.
 
-## Feature: Suggest new features
+### Feature: Suggest new features
 
 💬 **Prompt**: Suggest some new features to enhance the app.
 
@@ -161,7 +161,7 @@ Very interesting list!
 
 Let’s take up V0 on that task and ask it to implement the import/export functionality.
 
-## Feature: Import/Export data
+### Feature: Import/Export data
 
 💬 Prompt: Implement the Import/Export Functionality: Allow users to import and export their flashcards in common formats like CSV or JSON. This will enable backing up and sharing of card sets. Refactor the code to add components into separate files under a “components” folder.
 
@@ -199,7 +199,7 @@ The app maintains its pastel green color theme and responsive design. If you wan
 - It understood the two part instruction. It refactored the code to separate out the components into a separate folder, and then implemented the new feature as instructed
 - The import functionality was broken
 
-### Fixing errors
+#### Fixing errors
 
 💬 **Prompt**: The import functionality is not working as expected.
 
@@ -261,7 +261,7 @@ Let's modify the `app/page.tsx` file to fix this issue:
 - If you choose to be at a different commit version from the latest, V0 shows the diff of the code changes using the diff button on the toolbar.
 - V0 also allows you to Restore the code at a particular commit version.
 
-## Feature: Create tooltips
+### Feature: Create tooltips
 
 💬 **Prompt**: It is not clear how to use the import/export functionality. Create tooltips with help instructions for the "Export Flashcards" and the "Import Flashcards" buttons.
 
@@ -334,7 +334,7 @@ At this point, I ran out of free messages for the day. I feel that the free quot
 
 ![Out of quota message](https://github.com/user-attachments/assets/881fd5b7-5c04-498f-af0b-b5a320d3adf4)
 
-# Deploying the app
+## Deploying the app
 
 To deploy the app, I performed the following steps:
 
@@ -350,7 +350,7 @@ When the deployment is completed, you will see the following:
 
 To view the deployed app, visit [https://v0-cue-notes-krsq8r.vercel.app](https://v0-cue-notes-krsq8r.vercel.app/)
 
-# Other V0 Features
+## Other V0 Features
 
 V0 has a wide variety of features that it offers. Here are some highlights:
 
@@ -366,7 +366,7 @@ V0 has a wide variety of features that it offers. Here are some highlights:
 - Allows users to share the app via a public link
 - Allows users to deploy the app using Vercel
 
-# Summary
+## Summary
 
 I really enjoyed working with V0. The free tier with the quota of messages for trying out V0 is very generous and I could create a fully functioning app. The Premium plan is $20/user/month and details are posted on their [pricing page](https://v0.dev/pricing).
 
