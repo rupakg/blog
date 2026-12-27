@@ -3,9 +3,9 @@
 {{ $years := .Data.Pages.GroupByDate "2006" }}
 <nav class="year-nav" aria-label="Years">
   <ul>
-    {{ range first 6 $years }}<li><a class="pill" href="#year-{{ .Key }}">{{ .Key }}</a></li>
+    {{ range first 5 $years }}<li><a class="pill" href="#year-{{ .Key }}">{{ .Key }}</a></li>
     {{ end }}
-    {{ range first 1 (after 6 $years) }}<li><a class="pill" href="#year-{{ .Key }}">Older</a></li>{{ end }}
+    {{ range first 1 (after 5 $years) }}<li><a class="pill" href="#year-{{ .Key }}">Older</a></li>{{ end }}
   </ul>
 </nav>
 {{ range $years }}
