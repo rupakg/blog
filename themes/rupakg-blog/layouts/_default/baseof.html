@@ -7,6 +7,9 @@
         <main id="main" class="content container" tabindex="-1">
             {{ block "content" . }}{{ end }}
         </main>
+        <footer class="page-footer">
+            {{ partial "sidebar/copyright.html" . }}
+        </footer>
         {{ block "footer" . }}{{ end }}
     </body>
 </html>

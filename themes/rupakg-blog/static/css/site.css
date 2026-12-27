@@ -487,6 +487,16 @@ main:focus {
   float: right;
 }
 
+/* Copyright at the end of the page, where the sidebar's copy is hidden */
+
+.page-footer {
+  padding: 1.5rem;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-ui);
+  font-size-adjust: var(--aspect-ui);
+  color: var(--muted);
+}
+
 /* Pages, posts and lists */
 
 .page,
@@ -708,7 +718,7 @@ body .gist td {
 
   .hidden-tablet,
   .sidebar-about,
-  .copyright {
+  .sidebar .copyright {
     display: none;
   }
 
@@ -827,7 +837,8 @@ body .gist td {
   }
 
   input#menuToggle,
-  input#menuToggle + label {
+  input#menuToggle + label,
+  .page-footer {
     display: none;
   }
 }
