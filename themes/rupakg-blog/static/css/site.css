@@ -732,10 +732,6 @@ ul.pagination {
   max-width: calc(1100px + 3rem);
 }
 
-.content--wide .section__title {
-  margin-bottom: 1.25rem;
-}
-
 .hero {
   margin-bottom: 1.5rem;
   padding: clamp(1.5rem, 5vw, 2.5rem);

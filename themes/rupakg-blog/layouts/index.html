@@ -12,17 +12,18 @@
   {{ range $featured }}{{ $rest = where $posts "Permalink" "!=" .Permalink }}{{ end }}
   {{ $paginator := .Paginate $rest 12 }}
 
+  {{ with .Site.Params.hero }}
+  <div class="hero">
+    <h1 class="hero__title">{{ .headline }}</h1>
+    <p class="hero__intro">{{ .intro }}</p>
+    <p class="hero__actions">
+      <a class="hero__button" href="{{ .subscribeurl }}">Subscribe</a>
+      <a href="{{ "posts/" | relURL }}">Browse all posts <span aria-hidden="true">&rarr;</span></a>
+    </p>
+  </div>
+  {{ end }}
+
   {{ if eq $paginator.PageNumber 1 }}
-    {{ with .Site.Params.hero }}
-    <div class="hero">
-      <h1 class="hero__title">{{ .headline }}</h1>
-      <p class="hero__intro">{{ .intro }}</p>
-      <p class="hero__actions">
-        <a class="hero__button" href="{{ .subscribeurl }}">Subscribe</a>
-        <a href="{{ "posts/" | relURL }}">Browse all posts <span aria-hidden="true">&rarr;</span></a>
-      </p>
-    </div>
-    {{ end }}
     {{ range $featured }}
     <article class="tile tile--featured">
       <p class="tile__label">
@@ -42,24 +43,17 @@
     {{ end }}
     <h2 class="visually-hidden">More posts</h2>
   {{ else }}
-    <h1 class="section__title">Latest posts, page {{ $paginator.PageNumber }}</h1>
+    <h2 class="visually-hidden">Latest posts, page {{ $paginator.PageNumber }}</h2>
   {{ end }}
 
   <div class="tiles">
     {{ range $paginator.Pages }}
     <article class="tile">
       {{ range first 1 .Params.categories }}<p class="tile__label"><span class="pill">{{ . }}</span></p>{{ end }}
-      {{ if eq $paginator.PageNumber 1 }}
       <h3 class="tile__title">
         <a href="{{ .RelPermalink }}">{{ .Title }}</a>
         {{ if .Draft }}<sup><i class="fas fa-comment-dots fa-xs"></i></sup>{{ end }}
       </h3>
-      {{ else }}
-      <h2 class="tile__title">
-        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-        {{ if .Draft }}<sup><i class="fas fa-comment-dots fa-xs"></i></sup>{{ end }}
-      </h2>
-      {{ end }}
       {{ partial "tile-text.html" . }}
       <p class="tile__meta">
         <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format ($.Site.Params.dateformat | default "Jan 02, 2006") }}</time>
