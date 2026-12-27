@@ -553,6 +553,16 @@ main:focus {
   color: var(--muted);
 }
 
+/* Space between the categories, tags and reading time rows, and between
+   badges that wrap onto a second line */
+.post__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  line-height: 2;
+}
+
 .post__subtitle {
   display: block;
   padding-bottom: 1rem;
