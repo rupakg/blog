@@ -584,13 +584,13 @@ main:focus {
 
 @container (max-width: 370px) {
   .newsletter__frame {
-    height: 550px;
+    height: 590px;
   }
 }
 
 @container (max-width: 320px) {
   .newsletter__frame {
-    height: 600px;
+    height: 640px;
   }
 }
 
