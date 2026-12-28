@@ -1443,18 +1443,6 @@ ul.pagination {
   align-items: center;
 }
 
-.terms--cloud a {
-  color: #fff;
-  background-color: var(--tag);
-  border-color: transparent; /* visible in forced-colors mode */
-}
-
-.terms--cloud a:hover {
-  color: var(--tag);
-  background-color: transparent;
-  border-color: currentColor;
-}
-
 .terms--cloud .terms__size-1 { font-size: 0.8rem; }
 .terms--cloud .terms__size-2 { font-size: 0.95rem; }
 .terms--cloud .terms__size-3 { font-size: 1.1rem; }
@@ -1483,6 +1471,16 @@ ul.pagination {
 
 .about > p:first-of-type {
   font-size: 1.15em;
+}
+
+/* 404 */
+.not-found {
+  text-align: center;
+}
+
+.not-found img {
+  height: auto;
+  margin-inline: auto;
 }
 
 /* About */
