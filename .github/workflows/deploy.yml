@@ -10,7 +10,7 @@ name: Deploy
 
 on:
   pull_request:
-    branches: [redesign, master]
+    branches: [master]
   push:
     branches: [master]
   schedule:
