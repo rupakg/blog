@@ -1,6 +1,7 @@
+{{/* Talks from data/lists/talks.json, newest first */}}
 <h1 class="section__title">{{ .Title | default "Talks & Presentations" }}</h1>
-<div class="portfolio__content">
-{{ range $.Site.Data.lists.talks }}
-   {{ partial "talks-list.html" . }}
-{{ end }}
+<div class="tiles tiles--talks">
+  {{ range sort $.Site.Data.lists.talks "date_aired" "desc" }}
+    {{ partial "talks-list.html" . }}
+  {{ end }}
 </div>

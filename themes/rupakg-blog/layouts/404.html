@@ -3,8 +3,21 @@
 {{ end }}
 
 {{ define "content" }}
-  <h1>404: Page not found</h1>
-  <p class="lead">Sorry, we've misplaced that URL or it's pointing to something that doesn't exist. <a href="{{ .Site.BaseURL }}">Head back home</a> to try finding it again.</p>
+  <div class="not-found">
+    <h1>404: this page wandered off</h1>
+    <img src="{{ "img/404-robot.svg" | relURL }}" alt="A puzzled robot shrugging and searching with a magnifying glass" width="400" height="300">
+    <p>I sent an AI agent to find it. It offered to make something up instead.</p>
+    <p>And, while you figure out where to go, you can either go to the <a href="{{ .Site.BaseURL }}">home page</a> or browse <a href="{{ "posts/" | relURL }}">all posts</a> or browse some of the recent posts.</p>
+  </div>
+  <h2>Recent posts</h2>
+  <div class="tiles">
+    {{ range first 3 (where .Site.RegularPages "Type" "post").ByDate.Reverse }}
+    <article class="tile">
+      <h3 class="tile__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+      <p class="tile__meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format ($.Site.Params.dateformat | default "Jan 02, 2006") }}</time></p>
+    </article>
+    {{ end }}
+  </div>
 {{ end }}
 
 {{ define "footer" }}
