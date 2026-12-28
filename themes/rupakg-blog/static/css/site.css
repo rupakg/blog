@@ -465,6 +465,24 @@ main:focus {
   font-weight: 300;
 }
 
+/* Inline icons, from partials/icons */
+.icon {
+  display: inline-block;
+  height: 1em;
+  overflow: visible;
+  vertical-align: -0.125em;
+  fill: currentColor;
+}
+
+.icon--lg {
+  font-size: 1.3333em;
+  vertical-align: -0.225em;
+}
+
+.icon--xs {
+  font-size: 0.75em;
+}
+
 .social {
   text-align: center;
 }
@@ -512,14 +530,6 @@ main:focus {
   margin-inline: auto;
 }
 
-.text-center {
-  text-align: center;
-}
-
-.pull-right {
-  float: right;
-}
-
 /* Copyright at the end of the page, where the sidebar's copy is hidden */
 
 .page-footer {
@@ -532,12 +542,10 @@ main:focus {
 
 /* Pages, posts and lists */
 
-.page,
 .post {
   margin-bottom: 4em;
 }
 
-.page li + li,
 .post li + li {
   margin-top: 0.25rem;
 }
@@ -555,10 +563,6 @@ main:focus {
 .related-posts a:hover,
 .list__title--small a:hover {
   text-decoration: underline;
-}
-
-#references li {
-  font-size: 0.9rem;
 }
 
 /* Posts, glossary, tag, category and related lists: title on the left, date
@@ -629,20 +633,9 @@ a.badge {
   text-decoration: none;
 }
 
-a.badge-category {
-  color: #fff;
-  background-color: var(--category);
-}
-
 a.badge-tag {
   color: #fff;
   background-color: var(--tag);
-}
-
-a.badge-category:hover {
-  color: var(--category);
-  background-color: transparent;
-  border-color: currentColor;
 }
 
 a.badge-tag:hover {
@@ -836,6 +829,12 @@ ul.pagination {
   border-radius: 999px;
 }
 
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
 .pill--featured {
   background-color: var(--accent-deep);
 }
@@ -989,7 +988,7 @@ ul.pagination {
 .navigation-prev { text-align: left; }
 .navigation-next { text-align: right; }
 
-/* Font Awesome swaps the <i> for an svg; neither should shrink */
+/* Keeps the chevrons from shrinking beside long titles */
 .navigation a > :not(.navigation-tittle) { flex-shrink: 0; }
 
 /* Post and glossary pages */
@@ -1496,10 +1495,6 @@ ul.pagination {
 }
 
 /* About */
-
-.portfolio__content section {
-  margin-bottom: 1.765rem;
-}
 
 /* Gists */
 

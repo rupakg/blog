@@ -65,6 +65,7 @@ Prefer using the `/hugo-blog` Claude skill for all executions. The skill wraps e
 - `themes/rupakg-blog/layouts/_default/baseof.html` — Base page template
 - `themes/rupakg-blog/layouts/partials/` — Reusable components (sidebar, footer, comments, etc.)
 - `themes/rupakg-blog/layouts/shortcodes/` — Custom Hugo shortcodes
+- `themes/rupakg-blog/layouts/partials/icons/` — Inline SVG icons (Font Awesome Free), used as `{{ partial "icons/github.html" . }}`
 - `themes/rupakg-blog/static/` — Theme CSS, JavaScript and icons
 
 Files in a root-level `layouts/` or `static/` override the theme, so keep theme files in the theme. Post images (`static/img/`) and `static/CNAME` stay at the root.
@@ -73,7 +74,7 @@ Files in a root-level `layouts/` or `static/` override the theme, so keep theme 
 
 - `config.toml` — Hugo site configuration (theme, menus, social links, analytics)
 - `.env` — Required for cross-posting (Medium/Steem credentials); see `.env.example`
-- `.gitmodules` — Submodules for `public/` (GitHub Pages output) and `themes/hyde-hyde` (the old theme, no longer used)
+- `.gitmodules` — Submodule for `public/` (GitHub Pages output)
 
 ## Deployment
 

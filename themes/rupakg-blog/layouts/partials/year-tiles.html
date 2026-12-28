@@ -19,10 +19,10 @@
   <article class="tile">
     <h3 class="tile__title">
       <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-      {{ if .Draft }}<sup><i class="fas fa-comment-dots fa-xs"></i></sup>{{ end }}
+      {{ if .Draft }}<sup>{{ partial "icons/comment-dots.html" . }}</sup>{{ end }}
     </h3>
     <p class="tile__meta">
-      {{ if $showCategory }}{{ range first 1 .Params.categories }}<span class="pill">{{ . }}</span>{{ end }}{{ end }}
+      {{ if $showCategory }}<span class="pills">{{ partial "category-pills.html" . }}</span>{{ end }}
       <span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2" }}</time>
       &middot; {{ .ReadingTime }} min read</span>
     </p>

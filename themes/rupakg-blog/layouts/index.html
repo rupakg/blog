@@ -28,11 +28,11 @@
     <article class="tile tile--featured">
       <p class="tile__label">
         <span class="pill pill--featured">Featured</span>
-        {{ range first 1 .Params.categories }}<span class="pill">{{ . }}</span>{{ end }}
+        {{ partial "category-pills.html" . }}
       </p>
       <h2 class="tile__title">
         <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-        {{ if .Draft }}<sup><i class="fas fa-comment-dots fa-xs"></i></sup>{{ end }}
+        {{ if .Draft }}<sup>{{ partial "icons/comment-dots.html" . }}</sup>{{ end }}
       </h2>
       {{ partial "tile-text.html" . }}
       <p class="tile__meta">
@@ -49,10 +49,10 @@
   <div class="tiles">
     {{ range $paginator.Pages }}
     <article class="tile">
-      {{ range first 1 .Params.categories }}<p class="tile__label"><span class="pill">{{ . }}</span></p>{{ end }}
+      {{ if .Params.categories }}<p class="tile__label">{{ partial "category-pills.html" . }}</p>{{ end }}
       <h3 class="tile__title">
         <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-        {{ if .Draft }}<sup><i class="fas fa-comment-dots fa-xs"></i></sup>{{ end }}
+        {{ if .Draft }}<sup>{{ partial "icons/comment-dots.html" . }}</sup>{{ end }}
       </h3>
       {{ partial "tile-text.html" . }}
       <p class="tile__meta">

@@ -35,15 +35,7 @@ rm -rf "$snapshot" 2>/dev/null || { sleep 3; rm -rf "$snapshot"; }
 mkdir -p "$snapshot"
 git archive "$commit" | tar -x -C "$snapshot"
 
-# git archive leaves submodules empty, so lend the snapshot the local theme
-# for as long as that version still uses it.
-theme=()
-if git ls-tree "$commit" themes/hyde-hyde | grep -q .; then
-  [ -n "$(ls -A themes/hyde-hyde 2>/dev/null)" ] || git submodule update --init themes/hyde-hyde
-  theme=(-v "$root/themes/hyde-hyde:/site/themes/hyde-hyde:ro")
-fi
-
-docker run -d --name "$name" -p 1313:1313 -v "$snapshot:/site" ${theme[@]+"${theme[@]}"} blog >/dev/null
+docker run -d --name "$name" -p 1313:1313 -v "$snapshot:/site" blog >/dev/null
 
 for _ in $(seq 30); do
   if curl -fs -o /dev/null http://localhost:1313/; then

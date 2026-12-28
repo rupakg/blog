@@ -9,7 +9,7 @@
   <article class="tile">
     <h2 class="tile__title">
       <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-      {{ if .Draft }}<sup><i class="fas fa-comment-dots fa-xs"></i></sup>{{ end }}
+      {{ if .Draft }}<sup>{{ partial "icons/comment-dots.html" . }}</sup>{{ end }}
     </h2>
     {{ partial "tile-text.html" . }}
     <p class="tile__meta">
