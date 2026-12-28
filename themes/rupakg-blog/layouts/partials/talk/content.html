@@ -1,15 +1,7 @@
-{{/* Talks from data/lists/talks.json, grouped by year, newest first */}}
+{{/* Talks from data/lists/talks.json, newest first */}}
 <h1 class="section__title">{{ .Title | default "Talks & Presentations" }}</h1>
-{{ $year := newScratch }}
-{{ $year.Set "current" "" }}
-{{ range sort $.Site.Data.lists.talks "date_aired" "desc" }}
-  {{ $y := dateFormat "2006" .date_aired }}
-  {{ if ne $y ($year.Get "current") }}
-    {{ if ne ($year.Get "current") "" }}</div>{{ end }}
-    <h2 class="year__title">{{ $y }}</h2>
-    <div class="tiles tiles--talks">
-    {{ $year.Set "current" $y }}
+<div class="tiles tiles--talks">
+  {{ range sort $.Site.Data.lists.talks "date_aired" "desc" }}
+    {{ partial "talks-list.html" . }}
   {{ end }}
-  {{ partial "talks-list.html" . }}
-{{ end }}
-{{ if ne ($year.Get "current") "" }}</div>{{ end }}
+</div>

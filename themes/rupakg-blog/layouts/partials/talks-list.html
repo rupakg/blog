@@ -1,6 +1,6 @@
 {{/* The title link covers the tile; the video and code links are stacked over it */}}
 <article class="tile">
-  <h3 class="tile__title"><a href="{{ .page_url }}" target="_blank">{{ .title }}</a></h3>
+  <h2 class="tile__title"><a href="{{ .page_url }}" target="_blank">{{ .title }}</a></h2>
   {{ with .thumbnail_url }}<img class="tile__thumb" src="{{ . }}" alt="First slide of {{ $.title }}" width="640" height="480" loading="lazy">{{ end }}
   {{ with .subtitle }}<p class="tile__subtitle">{{ . }}</p>{{ end }}
   {{ with .description }}<p class="tile__text">{{ . }}</p>{{ end }}
@@ -11,7 +11,7 @@
   </p>
   {{ end }}
   <p class="tile__meta">
-    <time datetime="{{ dateFormat "2006-01-02" .date_aired }}">{{ dateFormat "Jan 2" .date_aired }}</time>
+    <time datetime="{{ dateFormat "2006-01-02" .date_aired }}">{{ dateFormat "Jan 2, 2006" .date_aired }}</time>
     {{/* "Venue, City": the city goes on its own line */}}
     {{ with .location }}
       {{ $parts := split . ", " }}
