@@ -1437,6 +1437,30 @@ ul.pagination {
   font-variant-numeric: tabular-nums;
 }
 
+/* Tag cloud */
+.terms--cloud {
+  justify-content: center;
+  align-items: center;
+}
+
+.terms--cloud a {
+  color: #fff;
+  background-color: var(--tag);
+  border-color: transparent; /* visible in forced-colors mode */
+}
+
+.terms--cloud a:hover {
+  color: var(--tag);
+  background-color: transparent;
+  border-color: currentColor;
+}
+
+.terms--cloud .terms__size-1 { font-size: 0.8rem; }
+.terms--cloud .terms__size-2 { font-size: 0.95rem; }
+.terms--cloud .terms__size-3 { font-size: 1.1rem; }
+.terms--cloud .terms__size-4 { font-size: 1.35rem; }
+.terms--cloud .terms__size-5 { font-size: 1.65rem; padding-block: 0.2em; }
+
 @media (pointer: coarse) {
   .tile__links a,
   .terms a {

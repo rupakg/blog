@@ -3,10 +3,10 @@
 {{ end }}
 
 {{ define "content" }}
-    {{/* All tags or categories, most used first */}}
+    {{/* All tags or categories, most used first. Tags are a cloud: sized by post count */}}
     {{ $plural := .Data.Plural }}
     <h1 class="section__title">{{ .Title }}</h1>
-    <ul class="terms">
+    <ul class="terms{{ if eq $plural "tags" }} terms--cloud{{ end }}">
         {{ range .Data.Terms.ByCount }}
         {{ $key := .Name }}
         {{/* The key is lowercased; show the name as a page writes it */}}
@@ -15,7 +15,14 @@
         {{ range index (index .Pages 0).Params $plural }}
             {{ if eq (. | urlize) $key }}{{ $name.Set "label" . }}{{ end }}
         {{ end }}
-        <li><a href="{{ printf "%s/%s/" $plural $key | relURL }}">{{ $name.Get "label" }} <span class="terms__count">{{ .Count }}</span></a></li>
+        {{ $href := printf "%s/%s/" $plural $key | relURL }}
+        {{ if eq $plural "tags" }}
+        {{ $size := 1 }}
+        {{ if ge .Count 10 }}{{ $size = 5 }}{{ else if ge .Count 6 }}{{ $size = 4 }}{{ else if ge .Count 3 }}{{ $size = 3 }}{{ else if ge .Count 2 }}{{ $size = 2 }}{{ end }}
+        <li><a class="terms__size-{{ $size }}" href="{{ $href }}">{{ $name.Get "label" }} ({{ .Count }})</a></li>
+        {{ else }}
+        <li><a href="{{ $href }}">{{ $name.Get "label" }} <span class="terms__count">{{ .Count }}</span></a></li>
+        {{ end }}
         {{ end }}
     </ul>
     <!-- Newsletter -->
