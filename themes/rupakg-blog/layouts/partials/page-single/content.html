@@ -12,4 +12,4 @@
   {{ partial "page-single/post-related.html" . }}
   {{ partial "page-single/post-comment.html" . }}
 </article>
-<script src="{{ "js/article.js" | relURL }}" defer></script>
+<script src="{{ partial "asset-url.html" "js/article.js" }}" defer></script>
