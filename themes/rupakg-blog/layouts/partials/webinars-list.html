@@ -1,5 +1,5 @@
 <article class="tile">
-  <h2 class="tile__title"><a href="{{ .page_url }}" target="_blank">{{ .title }}</a></h2>
+  <h2 class="tile__title">{{ with .page_url }}<a href="{{ . }}" target="_blank">{{ $.title }}</a>{{ else }}{{ .title }}{{ end }}</h2>
   <p class="tile__meta tile__meta--top"><time datetime="{{ dateFormat "2006-01-02" .date_aired }}">{{ dateFormat "Jan 2, 2006" .date_aired }}</time></p>
   <p>{{ .description }}</p>
   {{ with .panelists }}
@@ -9,9 +9,11 @@
     {{ end }}
   </ul>
   {{ end }}
+  {{ if or .materials.video_url .materials.slides_url .materials.source_code }}
   <p class="tile__links">
     {{ with .materials.video_url }}<a href="{{ . }}" target="_blank">Video<span class="visually-hidden"> of {{ $.title }}</span></a>{{ end }}
     {{ with .materials.slides_url }}<a href="{{ . }}" target="_blank">Slides<span class="visually-hidden"> for {{ $.title }}</span></a>{{ end }}
     {{ with .materials.source_code }}<a href="{{ . }}" target="_blank">Source code<span class="visually-hidden"> for {{ $.title }}</span></a>{{ end }}
   </p>
+  {{ end }}
 </article>
