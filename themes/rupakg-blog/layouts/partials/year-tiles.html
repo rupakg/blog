@@ -15,7 +15,12 @@
 {{ range $years }}
 <h2 class="year__title" id="year-{{ .Key }}">{{ .Key }}</h2>
 <div class="tiles tiles--list tiles--posts">
+  {{/* A post that repeats a tag is listed twice under it: show it once.
+       (uniq fails on pages in Hugo 0.48.) */}}
+  {{ $seen := newScratch }}
   {{ range .Pages.ByDate.Reverse }}
+  {{ if not ($seen.Get .RelPermalink) }}
+  {{ $seen.Set .RelPermalink true }}
   <article class="tile">
     <h3 class="tile__title">
       <a href="{{ .RelPermalink }}">{{ .Title }}</a>
@@ -27,6 +32,7 @@
       &middot; {{ .ReadingTime }} min read</span>
     </p>
   </article>
+  {{ end }}
   {{ end }}
 </div>
 {{ end }}

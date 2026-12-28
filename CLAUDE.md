@@ -68,6 +68,8 @@ Prefer using the `/hugo-blog` Claude skill for all executions. The skill wraps e
 - `themes/rupakg-blog/layouts/partials/icons/` — Inline SVG icons (Font Awesome Free), used as `{{ partial "icons/github.html" . }}`
 - `themes/rupakg-blog/static/` — Theme CSS, JavaScript and icons
 
+Colors are tokens in `static/css/site.css`, with a light and a dark value (`light-dark()`). Add new colors there, not inline. The sidebar switch is `static/js/theme.js`.
+
 Files in a root-level `layouts/` or `static/` override the theme, so keep theme files in the theme. Post images (`static/img/`) and `static/CNAME` stay at the root.
 
 ## Configuration
