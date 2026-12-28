@@ -22,7 +22,7 @@
       {{ if .Draft }}<sup>{{ partial "icons/comment-dots.html" . }}</sup>{{ end }}
     </h3>
     <p class="tile__meta">
-      {{ if $showCategory }}{{ with .Params.categories }}<span class="pill">{{ index . 0 }}</span>{{ end }}{{ end }}
+      {{ if $showCategory }}<span class="pills">{{ partial "category-pills.html" . }}</span>{{ end }}
       <span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2" }}</time>
       &middot; {{ .ReadingTime }} min read</span>
     </p>

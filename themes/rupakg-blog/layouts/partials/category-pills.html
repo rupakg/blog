@@ -1,0 +1,7 @@
+{{/* A tile's category pills: the first category, plus Development when the post
+     has it further down. Posts spell it with and without the capital. */}}
+{{ with .Params.categories }}
+  {{ $first := index . 0 }}
+  <span class="pill">{{ if eq (lower $first) "development" }}Development{{ else }}{{ $first }}{{ end }}</span>
+  {{ if and (ne (lower $first) "development") (in (apply . "lower" ".") "development") }}<span class="pill">Development</span>{{ end }}
+{{ end }}

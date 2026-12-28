@@ -829,6 +829,12 @@ ul.pagination {
   border-radius: 999px;
 }
 
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
 .pill--featured {
   background-color: var(--accent-deep);
 }
