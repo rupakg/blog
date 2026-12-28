@@ -1120,6 +1120,7 @@ ul.pagination {
   color: var(--muted);
 }
 
+.about blockquote,
 .article .post blockquote {
   margin-inline: 0;
   padding: 0.9rem 1.1rem;
@@ -1133,10 +1134,12 @@ ul.pagination {
   border-left-color: #ae272f;
 }
 
+.about blockquote > :last-child,
 .article .post blockquote > :last-child {
   margin-bottom: 0;
 }
 
+.about blockquote > :first-child,
 .article .post blockquote > :first-child {
   margin-top: 0;
 }
