@@ -4,7 +4,7 @@
     <body class="{{ .Site.Params.themeColor }} {{if .Site.Params.layoutReverse}}layout-reverse{{end}}">
         <a class="skip-link" href="#main">Skip to main content</a>
         {{ partial "sidebar.html" . }}
-        <main id="main" class="content container{{ if or .IsHome (eq .Kind "taxonomy") (and (eq .Kind "section") (in (slice "posts" "talks" "webinars") .Section)) }} content--wide{{ end }}" tabindex="-1">
+        <main id="main" class="content container{{ if or .IsHome (eq .Kind "taxonomy") (and (eq .Kind "section") (in (slice "posts" "glossary" "talks" "webinars") .Section)) }} content--wide{{ end }}" tabindex="-1">
             {{ block "content" . }}{{ end }}
         </main>
         <footer class="page-footer">
