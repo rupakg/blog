@@ -9,6 +9,15 @@
     <ul class="terms{{ if eq $plural "tags" }} terms--cloud{{ end }}">
         {{ range .Data.Terms.ByCount }}
         {{ $key := .Name }}
+        {{/* A post that repeats a tag counts once */}}
+        {{ $seen := newScratch }}
+        {{ range .Pages }}
+            {{ if not ($seen.Get .RelPermalink) }}
+                {{ $seen.Set .RelPermalink true }}
+                {{ $seen.Add "count" 1 }}
+            {{ end }}
+        {{ end }}
+        {{ $count := $seen.Get "count" }}
         {{/* The key is lowercased; show the name as a page writes it */}}
         {{ $name := newScratch }}
         {{ $name.Set "label" $key }}
@@ -18,10 +27,10 @@
         {{ $href := printf "%s/%s/" $plural $key | relURL }}
         {{ if eq $plural "tags" }}
         {{ $size := 1 }}
-        {{ if ge .Count 10 }}{{ $size = 5 }}{{ else if ge .Count 6 }}{{ $size = 4 }}{{ else if ge .Count 3 }}{{ $size = 3 }}{{ else if ge .Count 2 }}{{ $size = 2 }}{{ end }}
-        <li><a class="terms__size-{{ $size }}" href="{{ $href }}">{{ $name.Get "label" }} ({{ .Count }})</a></li>
+        {{ if ge $count 10 }}{{ $size = 5 }}{{ else if ge $count 6 }}{{ $size = 4 }}{{ else if ge $count 3 }}{{ $size = 3 }}{{ else if ge $count 2 }}{{ $size = 2 }}{{ end }}
+        <li><a class="terms__size-{{ $size }}" href="{{ $href }}">{{ $name.Get "label" }} ({{ $count }})</a></li>
         {{ else }}
-        <li><a href="{{ $href }}">{{ $name.Get "label" }} <span class="terms__count">{{ .Count }}</span></a></li>
+        <li><a href="{{ $href }}">{{ $name.Get "label" }} <span class="terms__count">{{ $count }}</span></a></li>
         {{ end }}
         {{ end }}
     </ul>
