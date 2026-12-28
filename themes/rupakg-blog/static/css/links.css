@@ -14,8 +14,8 @@
 /* Diagonal arrow after every external text link (js/links.js adds the class).
    The word joiner keeps it on the same line as the end of the text. Tile titles
    take it on the heading: their link's ::after already covers the tile. The
-   social icons take none. */
-a.external-link:not(.tile__title a):not(.social a)::after,
+   social icons and the copyright line take none. */
+a.external-link:not(.tile__title a):not(.social a):not(.copyright a)::after,
 .tile__title:has(> a.external-link)::after {
   content: "\2060";
   padding-right: 0.85em;
@@ -25,7 +25,7 @@ a.external-link:not(.tile__title a):not(.social a)::after,
 }
 
 @media (forced-colors: active) {
-  a.external-link:not(.tile__title a):not(.social a)::after,
+  a.external-link:not(.tile__title a):not(.social a):not(.copyright a)::after,
   .tile__title:has(> a.external-link)::after {
     forced-color-adjust: none;
     background-color: LinkText;
@@ -33,7 +33,7 @@ a.external-link:not(.tile__title a):not(.social a)::after,
 }
 
 @media print {
-  a.external-link:not(.tile__title a):not(.social a)::after,
+  a.external-link:not(.tile__title a):not(.social a):not(.copyright a)::after,
   .tile__title:has(> a.external-link)::after {
     content: none;
   }
