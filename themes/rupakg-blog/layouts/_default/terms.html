@@ -1,0 +1,27 @@
+{{ define "header" }}
+    {{ partial "header.html" . }}
+{{ end }}
+
+{{ define "content" }}
+    {{/* All tags or categories, most used first */}}
+    {{ $plural := .Data.Plural }}
+    <h1 class="section__title">{{ .Title }}</h1>
+    <ul class="terms">
+        {{ range .Data.Terms.ByCount }}
+        {{ $key := .Name }}
+        {{/* The key is lowercased; show the name as a page writes it */}}
+        {{ $name := newScratch }}
+        {{ $name.Set "label" $key }}
+        {{ range index (index .Pages 0).Params $plural }}
+            {{ if eq (. | urlize) $key }}{{ $name.Set "label" . }}{{ end }}
+        {{ end }}
+        <li><a href="{{ printf "%s/%s/" $plural $key | relURL }}">{{ $name.Get "label" }} <span class="terms__count">{{ .Count }}</span></a></li>
+        {{ end }}
+    </ul>
+    <!-- Newsletter -->
+    {{ partial "newsletter/substack-signup-form.html" . }}
+{{ end }}
+
+{{ define "footer" }}
+    {{ partial "page-list/footer.html" . }}
+{{ end }}

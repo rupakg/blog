@@ -1,17 +1,17 @@
-<h2 class="talk__title">
-    <a href="{{ .page_url }}" target="_blank">{{ .title }}</a>
-</h2>
-{{ with .subtitle }}<span><em>{{ . }}</em></span>{{end}}
-<p>
-    <time>{{ dateFormat "Jan 02, 2006" .date_aired }}</time> | {{ .location }}
-    {{ if .materials.video_url }} | <a href="{{ .materials.video_url }}" target="_blank">Watch the Video</a>{{end}}
-    {{ if .materials.source_code }} | <a href="{{ .materials.source_code }}" target="_blank">Source Code</a> {{end}}
-</p>
-<div>
-    {{ if .thumbnail_url}}<a href="{{ .page_url }}" target="_blank"><img src="{{ .thumbnail_url}}" /></a>{{end}}
-    <!-- {{ if .thumbnail_url}}<img width="20%" align="right" src="{{ .thumbnail_url}}" />{{end}} -->
-    {{ with .description }}
-        <span>{{ . }}</span>
-    {{end}}
-</div>
-</br>
+{{/* The title link covers the tile; the video and code links sit above it */}}
+<article class="tile">
+  <h3 class="tile__title"><a href="{{ .page_url }}" target="_blank">{{ .title }}</a></h3>
+  {{ with .thumbnail_url }}<img class="tile__thumb" src="{{ . }}" alt="First slide of {{ $.title }}" width="640" height="480" loading="lazy">{{ end }}
+  {{ with .subtitle }}<p class="tile__subtitle">{{ . }}</p>{{ end }}
+  {{ with .description }}<p class="tile__text">{{ . }}</p>{{ end }}
+  <p class="tile__meta">
+    <time datetime="{{ dateFormat "2006-01-02" .date_aired }}">{{ dateFormat "Jan 2" .date_aired }}</time>
+    {{ with .location }}&middot; {{ . }}{{ end }}
+  </p>
+  {{ if or .materials.video_url .materials.source_code }}
+  <p class="tile__links">
+    {{ with .materials.video_url }}<a href="{{ . }}" target="_blank">Watch the video<span class="visually-hidden"> of {{ $.title }}</span></a>{{ end }}
+    {{ with .materials.source_code }}<a href="{{ . }}" target="_blank">Source code<span class="visually-hidden"> for {{ $.title }}</span></a>{{ end }}
+  </p>
+  {{ end }}
+</article>

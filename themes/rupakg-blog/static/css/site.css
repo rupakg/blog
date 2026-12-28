@@ -547,13 +547,11 @@ main:focus {
   font-size: 2rem;
 }
 
-.talk__title a,
 .related-posts a,
 .list__title--small a {
   text-decoration: none;
 }
 
-.talk__title a:hover,
 .related-posts a:hover,
 .list__title--small a:hover {
   text-decoration: underline;
@@ -587,11 +585,6 @@ main:focus {
     gap: 0;
     margin-bottom: 0.5rem;
   }
-}
-
-.talk__title {
-  margin-top: 1em;
-  font-size: 1.25rem;
 }
 
 .newsletter__title {
@@ -1325,7 +1318,138 @@ ul.pagination {
   margin-top: 2.5rem;
 }
 
-/* About, talks, webinars */
+/* Talks and webinars: tiles with more than one link */
+.tiles--talks .tile__title,
+.tiles--webinars .tile__title {
+  font-size: 1.05rem;
+}
+
+/* Above the title in the layout, after it in the document */
+.tile__thumb {
+  order: -1;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  margin: 0;
+  background-color: var(--code-bg);
+}
+
+.tile__subtitle {
+  font-style: italic;
+}
+
+.tile__subtitle,
+.tiles--talks .tile__text {
+  font-size: 0.9em;
+}
+
+.tile__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  font-family: var(--font-ui);
+  font-size-adjust: var(--aspect-ui);
+  font-size: 0.85rem;
+}
+
+/* Above the stretched title link */
+.tile__links a {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+
+.tiles--webinars {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  margin-top: 1.5rem;
+}
+
+.tile__meta--top {
+  margin-top: 0 !important;
+}
+
+.tiles--webinars .tile__links {
+  margin-top: auto;
+}
+
+.tile__heading {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+}
+
+.tile__people {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+/* Tags, categories and profile links */
+.terms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-ui);
+  font-size-adjust: var(--aspect-ui);
+  font-size: 0.85rem;
+}
+
+.terms li,
+.terms li + li,
+.post .terms li + li {
+  margin: 0;
+}
+
+.terms a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2rem;
+  padding-inline: 0.8rem;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.terms a:hover {
+  border-color: var(--accent-ink);
+}
+
+.terms__count {
+  color: var(--muted);
+  font-size: 0.85em;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (pointer: coarse) {
+  .tile__links a,
+  .terms a {
+    min-height: 44px;
+  }
+}
+
+/* The sidebar shows the photo from this width up */
+.about__photo {
+  width: 160px;
+  height: 160px;
+  margin-inline: auto;
+}
+
+@media (min-width: 48em) {
+  .about__photo {
+    display: none;
+  }
+}
+
+.about > p:first-of-type {
+  font-size: 1.15em;
+}
+
+/* About */
 
 .portfolio__content section {
   margin-bottom: 1.765rem;

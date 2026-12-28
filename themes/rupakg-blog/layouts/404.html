@@ -3,8 +3,17 @@
 {{ end }}
 
 {{ define "content" }}
-  <h1>404: Page not found</h1>
-  <p class="lead">Sorry, we've misplaced that URL or it's pointing to something that doesn't exist. <a href="{{ .Site.BaseURL }}">Head back home</a> to try finding it again.</p>
+  <h1>Page not found</h1>
+  <p>There is nothing at this address. Go to the <a href="{{ .Site.BaseURL }}">home page</a> or browse <a href="{{ "posts/" | relURL }}">all posts</a>.</p>
+  <h2>Recent posts</h2>
+  <div class="tiles">
+    {{ range first 3 (where .Site.RegularPages "Type" "post").ByDate.Reverse }}
+    <article class="tile">
+      <h3 class="tile__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+      <p class="tile__meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format ($.Site.Params.dateformat | default "Jan 02, 2006") }}</time></p>
+    </article>
+    {{ end }}
+  </div>
 {{ end }}
 
 {{ define "footer" }}

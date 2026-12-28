@@ -1,29 +1,17 @@
-<h2 class="talk__title">
-    <a href="{{ .page_url }}" target="_blank">{{ .title }}</a>
-</h2>
-<p><time>{{ dateFormat "Jan 02, 2006" .date_aired }}</time></p>
-<p>
-    {{ .description }}
-</p>
-<p>
-    <b>Panelist(s):</b>
-</p>
-<span>
-    <ul>
-    {{ range .panelists }}
-        <li>
-            <span>
-                {{ .name }} - {{ .job_title }} at {{ .company }}
-            </span>
-        </li>
+<article class="tile">
+  <h2 class="tile__title"><a href="{{ .page_url }}" target="_blank">{{ .title }}</a></h2>
+  <p class="tile__meta tile__meta--top"><time datetime="{{ dateFormat "2006-01-02" .date_aired }}">{{ dateFormat "Jan 2, 2006" .date_aired }}</time></p>
+  <p>{{ .description }}</p>
+  {{ with .panelists }}
+  <h3 class="tile__heading">Panelists</h3>
+  <ul class="tile__people">
+    {{ range . }}<li>{{ .name }}, {{ .job_title }} at {{ .company }}</li>
     {{ end }}
-    </ul>  
-</span>
-<p>
-    <b>Resources:</b>
-</p>
-<span>
-    {{ if .materials.source_code }}<a href="{{ .materials.source_code }}" target="_blank">Source Code</a> | {{end}}
-    {{ if .materials.video_url }}<a href="{{ .materials.video_url }}" target="_blank">Video</a> | {{end}}
-    {{ if .materials.slides_url }}<a href="{{ .materials.slides_url }}" target="_blank">Slides</a>{{end}}
-</span>
+  </ul>
+  {{ end }}
+  <p class="tile__links">
+    {{ with .materials.video_url }}<a href="{{ . }}" target="_blank">Video<span class="visually-hidden"> of {{ $.title }}</span></a>{{ end }}
+    {{ with .materials.slides_url }}<a href="{{ . }}" target="_blank">Slides<span class="visually-hidden"> for {{ $.title }}</span></a>{{ end }}
+    {{ with .materials.source_code }}<a href="{{ . }}" target="_blank">Source code<span class="visually-hidden"> for {{ $.title }}</span></a>{{ end }}
+  </p>
+</article>
