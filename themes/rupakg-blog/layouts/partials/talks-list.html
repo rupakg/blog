@@ -1,17 +1,22 @@
-{{/* The title link covers the tile; the video and code links sit above it */}}
+{{/* The title link covers the tile; the video and code links are stacked over it */}}
 <article class="tile">
   <h3 class="tile__title"><a href="{{ .page_url }}" target="_blank">{{ .title }}</a></h3>
   {{ with .thumbnail_url }}<img class="tile__thumb" src="{{ . }}" alt="First slide of {{ $.title }}" width="640" height="480" loading="lazy">{{ end }}
   {{ with .subtitle }}<p class="tile__subtitle">{{ . }}</p>{{ end }}
   {{ with .description }}<p class="tile__text">{{ . }}</p>{{ end }}
-  <p class="tile__meta">
-    <time datetime="{{ dateFormat "2006-01-02" .date_aired }}">{{ dateFormat "Jan 2" .date_aired }}</time>
-    {{ with .location }}&middot; {{ . }}{{ end }}
-  </p>
   {{ if or .materials.video_url .materials.source_code }}
   <p class="tile__links">
     {{ with .materials.video_url }}<a href="{{ . }}" target="_blank">Watch the video<span class="visually-hidden"> of {{ $.title }}</span></a>{{ end }}
     {{ with .materials.source_code }}<a href="{{ . }}" target="_blank">Source code<span class="visually-hidden"> for {{ $.title }}</span></a>{{ end }}
   </p>
   {{ end }}
+  <p class="tile__meta">
+    <time datetime="{{ dateFormat "2006-01-02" .date_aired }}">{{ dateFormat "Jan 2" .date_aired }}</time>
+    {{/* "Venue, City": the city goes on its own line */}}
+    {{ with .location }}
+      {{ $parts := split . ", " }}
+      &middot; {{ index $parts 0 }}
+      {{ with after 1 $parts }}<span class="tile__city">{{ delimit . ", " }}</span>{{ end }}
+    {{ end }}
+  </p>
 </article>

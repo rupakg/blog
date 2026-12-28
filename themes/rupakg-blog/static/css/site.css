@@ -1375,6 +1375,19 @@ ul.pagination {
   margin-top: auto;
 }
 
+/* Talks: the links sit just above the date, at the foot of the tile */
+.tiles--talks .tile__links {
+  margin-top: auto;
+}
+
+.tiles--talks .tile__links + .tile__meta {
+  margin-top: 0 !important;
+}
+
+.tile__city {
+  display: block;
+}
+
 .tile__heading {
   margin: 0.5rem 0 0;
   font-size: 0.9rem;
