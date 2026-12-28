@@ -11,9 +11,12 @@
   white-space: nowrap !important;
 }
 
-/* Arrow after external links in article bodies. The word joiner keeps it on
-   the same line as the end of the link text. */
-.post a.external-link::after {
+/* Diagonal arrow after every external text link (js/links.js adds the class).
+   The word joiner keeps it on the same line as the end of the text. Tile titles
+   take it on the heading: their link's ::after already covers the tile. The
+   social icons take none. */
+a.external-link:not(.tile__title a):not(.social a)::after,
+.tile__title:has(> a.external-link)::after {
   content: "\2060";
   padding-right: 0.85em;
   background-color: currentColor;
@@ -22,14 +25,16 @@
 }
 
 @media (forced-colors: active) {
-  .post a.external-link::after {
+  a.external-link:not(.tile__title a):not(.social a)::after,
+  .tile__title:has(> a.external-link)::after {
     forced-color-adjust: none;
     background-color: LinkText;
   }
 }
 
 @media print {
-  .post a.external-link::after {
+  a.external-link:not(.tile__title a):not(.social a)::after,
+  .tile__title:has(> a.external-link)::after {
     content: none;
   }
 }
