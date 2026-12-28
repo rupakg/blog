@@ -1,0 +1,15 @@
+{{/* Built from the headings, not .TableOfContents: Hugo 0.48 wraps that in an empty
+     list item and nests links when a heading is itself a link. */}}
+{{ $headings := findRE "(?s)<h[23] id=\"[^\"]*\">.*?</h[23]>" .Content }}
+{{ if ge (len $headings) 3 }}
+<details class="toc">
+  <summary class="toc__title">On this page</summary>
+  <nav aria-label="On this page">
+    <ul>
+      {{ range $headings }}
+      <li{{ if hasPrefix . "<h3" }} class="toc__sub"{{ end }}><a href="#{{ replaceRE "(?s)^<h[23] id=\"([^\"]*)\".*$" "$1" . }}">{{ . | plainify | htmlUnescape }}</a></li>
+      {{ end }}
+    </ul>
+  </nav>
+</details>
+{{ end }}

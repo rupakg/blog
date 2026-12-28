@@ -1,36 +1,10 @@
 {{ if ne .Params.showpagemeta false }}
-<div class="post__meta">
-    <div class="post__meta-row">
-    <!-- published date -->
-    {{ if not .Date.IsZero }}
-      <i class="fas fa-calendar-alt"></i> {{ .Date.Format (.Site.Params.dateformat | default "Jan 02, 2006") }}
-    {{ end }}
-    <!-- categories -->
-    {{ with .Params.categories }}
-      {{ $total := len . }}
-      {{ if gt $total 0 }}
-          in
-          {{ $total := sub $total 1 }}
-          {{ range $i, $cat := sort . }}
-              <a class="badge badge-category" href="{{ "/categories/" | relURL }}{{ $cat | urlize }}">{{ $cat | upper }}</a>
-              {{ if lt $i $total }}•{{ end }}
-          {{ end }}
-      {{ end }}
-    {{ end }}
-    </div>
-    <!-- tags -->
-    {{ with .Params.tags }}
-      {{ $total := len . }}
-      {{ if gt $total 0 }}
-          <div class="post__meta-row">
-          {{ $subtotal := sub $total 1 }} <i class="fas fa-tags"></i>
-          {{ range $i, $tag := . }}
-          <a class="badge badge-tag" href="{{ "/tags/" | relURL }}{{ $tag | urlize }}">{{ $tag | lower }}</a>
-          {{ if lt $i $subtotal }} {{ end }}
-      {{ end }}
-          </div>
-    {{ end }}
-    {{ end }}
-    <div class="post__meta-row"><i class="fas fa-clock"></i> {{ .ReadingTime }} min read</div>
-</div>
+<p class="post__meta">
+  {{ if eq .Section "glossary" }}
+    {{ if not .Lastmod.IsZero }}<time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format (.Site.Params.dateformat | default "Jan 2, 2006") }}</time> ·{{ end }}
+  {{ else }}
+    {{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format (.Site.Params.dateformat | default "Jan 2, 2006") }}</time> ·{{ end }}
+  {{ end }}
+  <span>{{ .ReadingTime }} min read</span>
+</p>
 {{ end }}
