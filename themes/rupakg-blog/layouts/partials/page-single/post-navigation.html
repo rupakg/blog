@@ -1,0 +1,17 @@
+{{ $enabledPostNavigation := .Site.Params.postNavigation | default true }}
+{{ if $enabledPostNavigation }}
+<nav class="navigation navigation-single" aria-label="Previous and next posts">
+    {{ with .PrevInSection }}
+    <a href="{{ .RelPermalink }}" class="navigation-prev">
+      {{ partial "icons/chevron-left.html" . }}
+      <span class="navigation-tittle">{{ .Title }}</span>
+    </a>
+    {{ end }}
+    {{ with .NextInSection }}
+    <a href="{{ .RelPermalink }}" class="navigation-next">
+      <span class="navigation-tittle">{{ .Title }}</span>
+      {{ partial "icons/chevron-right.html" . }}
+    </a>
+    {{ end }}
+</nav>
+{{ end }}

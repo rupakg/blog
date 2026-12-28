@@ -2,22 +2,6 @@
 
 Source for site and blog, based on Hugo.
 
-## Get Latest
-
-```
-git pull --recurse-submodules
-```
-
-This will get the latest code for this repo and all its submodules, i.e. our [public](https://github.com/rupakg/rupakg.github.io) folder.
-
-Note: After moving to a new machine, and to update the submodules run the following:
-
-```
-git submodule update --init --recursive --remote
-```
-
-This command initializes any uninitialized submodules (--init), updates any nested submodules (--recursive), and fetches the latest from the remote branch of the submodule (--remote).
-
 ## Create Posts
 
 ```
@@ -38,18 +22,14 @@ $ hugo new glossary/my-glossary.md
 $ npm run dev
 ```
 
-## Commit
+## Publish
 
-Commit the post(s).
+Merge a PR into `master`. GitHub Actions ([deploy.yml](.github/workflows/deploy.yml)) builds the site and publishes it to [rupakg.github.io](https://github.com/rupakg/rupakg.github.io), which GitHub Pages serves at [rupakganguly.com](https://rupakganguly.com).
 
-## Build & Deploy
-
-```
-$ npm run build
-$ npm run deploy
-```
-
-This will generate the static pages, copy them to the `public` folder and deploy it to `rupakg.github.io` repo. It will then add the changes in the `public` folder into a commit, and then push to the master branch.
+- A pull request is only built, and the run lists what would change on the site.
+- A post dated in the future is published by the daily run (23:00 UTC) once its date has arrived. The same run retries a publish that failed.
+- A publish that would delete more than 5 pages stops. If that is intended, run the workflow by hand with "allow deletions".
+- To roll back, revert the PR. Do not edit `rupakg.github.io` by hand; the next publish overwrites it.
 
 ## Run with Docker
 
@@ -70,7 +50,7 @@ The site will be available at `http://localhost:1313/`.
 To build the site for production inside the container:
 
 ```
-$ docker run --rm -v $(pwd)/public:/site/public blog hugo -t hyde-hyde
+$ docker run --rm -v $(pwd):/site blog hugo
 ```
 
 ## Run with Blog Skill Commands
@@ -111,23 +91,7 @@ Creates `content/posts/my-post-slug.md` from the default archetype.
 /hugo-blog build
 ```
 
-Runs `hugo -t hyde-hyde` inside Docker and writes output to `public/`.
-
-### Deploy to GitHub Pages
-
-```
-/hugo-blog build
-/hugo-blog deploy
-```
-
-The deploy script commits and pushes the `public/` submodule to `rupakg.github.io`. Because `public/` uses a detached HEAD, the push targets `HEAD:master` explicitly:
-
-```
-cd public
-git add -A
-git commit -m "Rebuilding the site $(date)"
-git push origin HEAD:master
-```
+Builds into `public/` as a check. It publishes nothing.
 
 ### Cross-post to Medium
 
@@ -138,7 +102,6 @@ git push origin HEAD:master
 ### Notes
 
 - **Image files**: Always verify that image files saved as `.png` are actually PNG data (`file image.png`). JPEG data with a `.png` extension will appear broken in the browser. Rename to `.jpg` and update the markdown reference if needed.
-- **public/ submodule**: The `public/` directory is a Git submodule pointing to `rupakg.github.io`. After building, any untracked or modified files there must be committed and pushed separately from the main blog repo.
 
 ## Resources
 

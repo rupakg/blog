@@ -1,0 +1,7 @@
+{{/* Webinars from data/lists/webinars.json, newest first */}}
+<h1 class="section__title">{{ .Title | default "Webinars" }}</h1>
+<div class="tiles tiles--webinars">
+  {{ range sort $.Site.Data.lists.webinars "date_aired" "desc" }}
+    {{ partial "webinars-list.html" . }}
+  {{ end }}
+</div>

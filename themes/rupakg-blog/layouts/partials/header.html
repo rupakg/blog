@@ -1,0 +1,26 @@
+<head>
+    <link href="https://gmpg.org/xfn/11" rel="profile">
+    {{ partial "header/meta.html" . }}
+    {{ "<!-- Color scheme: apply the reader's choice before the page paints -->" | safeHTML }}
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#14181b" media="(prefers-color-scheme: dark)">
+    <script>
+        try {
+            var theme = localStorage.getItem('theme');
+            if (theme === 'light' || theme === 'dark') document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+    </script>
+    {{ partial "header/styles.html" . }}
+    <script src="{{ partial "asset-url.html" "js/links.js" }}" defer></script>
+    <script src="{{ partial "asset-url.html" "js/theme.js" }}" defer></script>
+    {{ "<!-- Icons -->" | safeHTML }}
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <!-- <link rel="shortcut icon" href="/favicon.ico"> -->
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="msapplication-TileColor" content="#47788d">
+    <meta name="google-site-verification" content="t4B-VbWwIgx08UYUnRJPT-5OUp8bhO6ccpmBcco6olI" />    
+    {{ partial "header/feeds.html" . }}
+</head>

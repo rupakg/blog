@@ -3,7 +3,7 @@ Title = "Rupak Ganguly"
 languageCode = "en-us"
 author = "Rupak Ganguly"
 
-theme = "hyde-hyde"
+theme = "rupakg-blog"
 
 disqusShortname = "rupakganguly"
 googleAnalytics = "G-JS2QC0T2RX"
@@ -31,6 +31,12 @@ enableEmoji = true
   mainSections = ["posts"]
 
   sidebarSticky = false
+
+# Hero panel on the home page
+[params.hero]
+  headline = "Practical AI for developers & enthusiasts"
+  intro = "Step-by-step tutorials, working examples, honest comparisons and lessons from building with AI agents."
+  subscribeurl = "https://rupakganguly.substack.com"
 
 [params.meta]
   description = "Rupak Ganguly's blog :: personal opinions, experiences and writings..."

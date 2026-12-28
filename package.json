@@ -26,8 +26,7 @@
   "scripts": {
     "dev": "hugo server -D && open http://localhost:1313/",
     "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "hugo -t hyde-hyde",
-    "deploy": "./scripts/deploy.sh",
+    "build": "hugo -t rupakg-blog",
     "crosspost": "node scripts/publish/index.js"
   }
 }

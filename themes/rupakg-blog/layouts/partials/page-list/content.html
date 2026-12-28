@@ -1,0 +1,9 @@
+<h1 class="section__title">{{ .Title }}</h1>
+<ul class="posts">
+    {{ with .Data.Pages }}
+        {{ partial "posts-list.html" . }}
+    {{ end }}
+</ul>
+<br/>
+<!-- Newsletter -->
+{{ partial "newsletter/substack-signup-form.html" . }}

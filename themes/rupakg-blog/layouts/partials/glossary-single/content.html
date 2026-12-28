@@ -1,0 +1,27 @@
+{{ $.Page.Scratch.Delete "fig" }}
+{{ $.Page.Scratch.Delete "table" }}
+{{ $.Page.Scratch.Set "fig" 1 }}
+{{ $.Page.Scratch.Set "table" 1 }}
+{{ $toc := partial "page-single/toc.html" . }}
+{{/* The summary, up to <!--more-->, is shown as the definition */}}
+{{ $content := printf "%s" .Content }}
+{{ $summary := printf "%s" .Summary }}
+{{ $lead := and .Truncated (hasPrefix $content $summary) }}
+<article class="article{{ if in (printf "%s" $toc) "<details" }} article--toc{{ end }}">
+  {{ partial "page-single/header.html" . }}
+  {{ $toc }}
+  <div class="post">
+    {{ if $lead }}
+    <div class="definition">{{ .Summary }}</div>
+    {{ partial "page-single/body.html" (strings.TrimPrefix $summary $content) }}
+    {{ else }}
+    {{ partial "page-single/body.html" .Content }}
+    {{ end }}
+  </div>
+  {{ partial "page-single/tags.html" . }}
+  <!-- Newsletter -->
+  {{ partial "newsletter/substack-signup-form.html" . }}
+  {{ partial "glossary-single/related-terms.html" . }}
+  {{ partial "page-single/post-comment.html" . }}
+</article>
+<script src="{{ partial "asset-url.html" "js/article.js" }}" defer></script>

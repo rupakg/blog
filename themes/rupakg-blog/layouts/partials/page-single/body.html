@@ -1,0 +1,2 @@
+{{/* Wide tables scroll in a box of their own */}}
+{{ . | replaceRE "<table" "<div class=\"table-scroll\"><table" | replaceRE "</table>" "</table></div>" | safeHTML }}

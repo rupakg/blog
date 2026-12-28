@@ -1,0 +1,71 @@
+{{ define "header" }}
+  {{ partial "header.html" . }}
+{{ end }}
+
+{{ define "content" }}
+  {{/* The newest post marked "featured: true", otherwise the newest post */}}
+  {{ $posts := (where .Data.Pages "Type" "post").ByDate.Reverse }}
+  {{ $marked := where $posts "Params.featured" true }}
+  {{ $featured := first 1 $posts }}
+  {{ if $marked }}{{ $featured = first 1 $marked }}{{ end }}
+  {{ $rest := $posts }}
+  {{ range $featured }}{{ $rest = where $posts "Permalink" "!=" .Permalink }}{{ end }}
+  {{ $paginator := .Paginate $rest 12 }}
+
+  {{ with .Site.Params.hero }}
+  <div class="hero">
+    <h1 class="hero__title">{{ .headline }}</h1>
+    <p class="hero__intro">{{ .intro }}</p>
+    <p class="hero__actions">
+      <a class="hero__button" href="{{ .subscribeurl }}">Subscribe</a>
+      <a href="{{ "posts/" | relURL }}">Browse all posts <span aria-hidden="true">&rarr;</span></a>
+    </p>
+  </div>
+  {{ end }}
+
+  {{ if eq $paginator.PageNumber 1 }}
+    {{ range $featured }}
+    <article class="tile tile--featured">
+      <p class="tile__label">
+        <span class="pill pill--featured">Featured</span>
+        {{ partial "category-pills.html" . }}
+      </p>
+      <h2 class="tile__title">
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        {{ if .Draft }}<sup>{{ partial "icons/comment-dots.html" . }}</sup>{{ end }}
+      </h2>
+      {{ partial "tile-text.html" . }}
+      <p class="tile__meta">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format ($.Site.Params.dateformat | default "Jan 02, 2006") }}</time>
+        &middot; {{ .ReadingTime }} min read
+      </p>
+    </article>
+    {{ end }}
+    <h2 class="visually-hidden">More posts</h2>
+  {{ else }}
+    <h2 class="visually-hidden">Latest posts, page {{ $paginator.PageNumber }}</h2>
+  {{ end }}
+
+  <div class="tiles">
+    {{ range $paginator.Pages }}
+    <article class="tile">
+      {{ if .Params.categories }}<p class="tile__label">{{ partial "category-pills.html" . }}</p>{{ end }}
+      <h3 class="tile__title">
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        {{ if .Draft }}<sup>{{ partial "icons/comment-dots.html" . }}</sup>{{ end }}
+      </h3>
+      {{ partial "tile-text.html" . }}
+      <p class="tile__meta">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format ($.Site.Params.dateformat | default "Jan 02, 2006") }}</time>
+        &middot; {{ .ReadingTime }} min read
+      </p>
+    </article>
+    {{ end }}
+  </div>
+
+  {{ partial "pagination.html" . }}
+{{ end }}
+
+{{ define "footer" }}
+  {{ partial "footer.html" . }}
+{{ end }}

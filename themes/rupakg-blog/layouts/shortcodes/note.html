@@ -1,0 +1,4 @@
+<blockquote class="note{{ with .Get "class" }} {{.}}{{ end }}">
+    <strong>{{ .Get 0 | default "Note" }}</strong><br>
+    {{ .Inner }}
+</blockquote>
