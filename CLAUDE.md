@@ -25,8 +25,8 @@ Prefer using the `/hugo-blog` Claude skill for all executions. The skill wraps e
 ### Via `/hugo-blog` skill
 
 - `/hugo-blog dev` — Start Hugo dev server at localhost:1313 (includes drafts and future-dated posts)
-- `/hugo-blog preview` — Serve the merged `redesign` branch at localhost:1313 for user testing
-- `/hugo-blog preview <PR number or branch>` — Same, for a phase PR before it is merged (e.g. `/hugo-blog preview 4`)
+- `/hugo-blog preview` — Serve `master` as pushed to GitHub at localhost:1313 for testing
+- `/hugo-blog preview <PR number or branch>` — Same, for a PR before it is merged (e.g. `/hugo-blog preview 15`)
 - `/hugo-blog build` — Build the site for production, as a check. It publishes nothing
 - `/hugo-blog new-post <slug>` — Create a new blog post from archetype
 - `/hugo-blog new-glossary <slug>` — Create a new glossary entry
@@ -84,7 +84,7 @@ Merging a PR into `master` publishes the site. Nothing is published from a local
 
 | Trigger | What happens |
 |---|---|
-| Pull request into `master` or `redesign` | Build, and list what would change on the site. No secrets |
+| Pull request into `master` | Build, and list what would change on the site. No secrets |
 | Push to `master` | Build and publish |
 | Manual run (Actions tab, `master`) | Build and publish |
 | Daily, 23:00 UTC | Build, and publish if the result differs from the live site: a post whose date has arrived, or a publish that failed |
