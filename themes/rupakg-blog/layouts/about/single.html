@@ -10,14 +10,6 @@
         <img class="about__photo img--circle" src="{{ . | relURL }}" alt="{{ $.Site.Params.author }}" width="160" height="160">
         {{ end }}
         {{ .Content }}
-        {{ with .Site.Params.social }}
-        <h2 class="visually-hidden">Profiles</h2>
-        <ul class="terms">
-            {{ with .linkedin }}<li><a href="https://linkedin.com/in/{{ . }}" rel="me">LinkedIn</a></li>{{ end }}
-            {{ with .github }}<li><a href="https://github.com/{{ . }}" rel="me">GitHub</a></li>{{ end }}
-            {{ with .twitter }}<li><a href="https://twitter.com/{{ . }}" rel="me">Twitter</a></li>{{ end }}
-        </ul>
-        {{ end }}
     </div>
     <!-- Newsletter -->
     {{ partial "newsletter/substack-signup-form.html" . }}

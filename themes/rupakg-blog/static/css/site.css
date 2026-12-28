@@ -1398,7 +1398,7 @@ ul.pagination {
   padding-left: 1.2rem;
 }
 
-/* Tags, categories and profile links */
+/* Tags and categories */
 .terms {
   display: flex;
   flex-wrap: wrap;
@@ -1412,8 +1412,7 @@ ul.pagination {
 }
 
 .terms li,
-.terms li + li,
-.post .terms li + li {
+.terms li + li {
   margin: 0;
 }
 
