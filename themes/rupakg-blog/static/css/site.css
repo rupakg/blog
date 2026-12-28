@@ -104,29 +104,51 @@
   unicode-range: U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF;
 }
 
-/* Tokens. Contrast ratios are on white unless noted. */
+/* Tokens. Contrast ratios are on the page background, light / dark. */
 
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
 
-  --accent: #6a9fb5;        /* decoration only, never small text: 2.90 */
-  --accent-ink: #47788d;    /* links, control borders: 4.84 */
-  --accent-strong: #3a6577; /* hover, links on tinted panels: 6.35 */
-  --accent-deep: #2f5566;   /* focus ring: 8.04 */
+  --accent: #6a9fb5;                 /* decoration only, never small text: 2.90 */
+  --accent-ink: #47788d;             /* links, control borders: 4.84 / 9.0 */
+  --accent-strong: #3a6577;          /* hover, links on tinted panels: 6.35 / 11.6 */
   --accent-wash: #eef5f8;
-  --highlight: #c2255c;     /* pagination, previous/next: 5.66 */
-  --category: #00699e;
-  --tag: #6655bb;
+  --focus: #2f5566;                  /* focus ring on the page: 8.04 / 9.0 */
+  --highlight: #c2255c;              /* pagination, previous/next: 5.66 / 6.8 */
+  --category: #00699e;               /* colored text */
+  --tag: #6655bb;                    /* colored text */
+  --category-bg: #00699e;            /* pills, white text: 5.98 */
+  --tag-bg: #6655bb;                 /* tag chips, white text: 5.86 */
+  --hero-bg: #2f5566;                /* hero, Featured and year pills, white text */
+  --hero-hover-bg: #47788d;          /* year pills on hover, white text */
   --heading: #303030;
   --text: #3d3d3d;
   --muted: #5f5f5f;
-  --code: #a5424c;          /* on --code-bg: 5.66 */
+  --code: #a5424c;                   /* inline code, on --code-bg */
   --code-bg: #f6f8fa;
-  --code-comment: #57606a;  /* on --code-bg: 6.00 */
+  --code-comment: #57606a;           /* on --code-bg: 6.00 / 6.5 */
   --border: #e5e5e5;
   --bg: #fff;
-  --sidebar-bg: var(--accent-ink);
+  --sidebar-bg: #47788d;             /* white text: 4.84 / 8.04 */
   --sidebar-text: #fff;
+  --stripe: #f9f9f9;                 /* odd table rows */
+  --quote-bg: #fafafa;
+  --important-bg: #fbf8e8;
+  --warning-bg: #f2dbdc;
+  --warning-post-bg: #f8e9ea;
+  --warning-border: #ae272f;
+  --key-bg: #f3f3f3;                 /* kbd and .menu */
+  --key-border: #bbb;
+  --syn-ink: #333;
+  --syn-teal: #006a6a;
+  --syn-green: #00701c;
+  --syn-string: #d14;
+  --syn-title: #900;
+  --syn-type: #458;
+  --syn-tag: #000080;
+  --syn-symbol: #990073;
+  --syn-add-bg: #dfd;
+  --syn-del-bg: #fdd;
 
   --font-ui: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-body: "Source Serif 4", Georgia, "Times New Roman", serif;
@@ -139,6 +161,52 @@
 
   /* 68ch of Source Serif 4, in em so it does not move while the font loads */
   --measure: 34em;
+}
+
+/* The sun/moon switch overrides the system setting (js/theme.js) */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+/* Dark values. Browsers without light-dark() stay light. */
+@supports (color: light-dark(#000, #fff)) {
+  :root {
+    --accent-ink: light-dark(#47788d, #8fbfd4);
+    --accent-strong: light-dark(#3a6577, #b3d6e5);
+    --accent-wash: light-dark(#eef5f8, #1b2a31);
+    --focus: light-dark(#2f5566, #8fbfd4);
+    --highlight: light-dark(#c2255c, #f07aa6);
+    --category: light-dark(#00699e, #63b3e0);
+    --tag: light-dark(#6655bb, #a99cf0);
+    --hero-bg: light-dark(#2f5566, #3a6577);
+    --hero-hover-bg: light-dark(#47788d, #2f5566);
+    --heading: light-dark(#303030, #f0f2f4);
+    --text: light-dark(#3d3d3d, #d6dade);
+    --muted: light-dark(#5f5f5f, #a3acb3);
+    --code: light-dark(#a5424c, #f0a0a7);
+    --code-bg: light-dark(#f6f8fa, #1d2327);
+    --code-comment: light-dark(#57606a, #9aa7b2);
+    --border: light-dark(#e5e5e5, #343d44);
+    --bg: light-dark(#fff, #14181b);
+    --sidebar-bg: light-dark(#47788d, #2f5566);
+    --stripe: light-dark(#f9f9f9, #1a1f23);
+    --quote-bg: light-dark(#fafafa, #1d2327);
+    --important-bg: light-dark(#fbf8e8, #2e2a17);
+    --warning-bg: light-dark(#f2dbdc, #3a2124);
+    --warning-post-bg: light-dark(#f8e9ea, #332023);
+    --warning-border: light-dark(#ae272f, #d9545c);
+    --key-bg: light-dark(#f3f3f3, #262d32);
+    --key-border: light-dark(#bbb, #59646d);
+    --syn-ink: light-dark(#333, #d6dade);
+    --syn-teal: light-dark(#006a6a, #5fd0c5);
+    --syn-green: light-dark(#00701c, #7fd18b);
+    --syn-string: light-dark(#d14, #f59aa8);
+    --syn-title: light-dark(#900, #f2ae72);
+    --syn-type: light-dark(#458, #a9bcff);
+    --syn-tag: light-dark(#000080, #8fbfd4);
+    --syn-symbol: light-dark(#990073, #e49ad6);
+    --syn-add-bg: light-dark(#dfd, #1f3d2a);
+    --syn-del-bg: light-dark(#fdd, #4a2529);
+  }
 }
 
 /* Base. Root sizes are percentages (17px and 20px by default) so that the
@@ -214,7 +282,7 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent-deep);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -257,7 +325,7 @@ th {
 
 tbody tr:nth-child(odd) td,
 tbody tr:nth-child(odd) th {
-  background-color: #f9f9f9;
+  background-color: var(--stripe);
 }
 
 blockquote {
@@ -265,18 +333,18 @@ blockquote {
   padding: 0.9rem;
   border-left: 6px solid var(--border);
   border-radius: 6px;
-  background-color: #fafafa;
+  background-color: var(--quote-bg);
   color: var(--muted);
 }
 
 .important {
   border-left-color: #fee450;
-  background-color: #fbf8e8;
+  background-color: var(--important-bg);
 }
 
 .warning {
-  border-left-color: #ae272f;
-  background-color: #f2dbdc;
+  border-left-color: var(--warning-border);
+  background-color: var(--warning-bg);
   color: var(--text);
 }
 
@@ -333,13 +401,37 @@ pre code.hljs {
 .hljs .hljs-literal,
 .hljs .hljs-variable,
 .hljs .hljs-template-variable,
-.hljs .hljs-tag .hljs-attr { color: #006a6a; }
+.hljs .hljs-tag .hljs-attr { color: var(--syn-teal); }
 
 .hljs .hljs-built_in,
 .hljs .hljs-builtin-name { color: var(--category); }
 
 .hljs .hljs-regexp,
-.hljs .hljs-link { color: #00701c; }
+.hljs .hljs-link { color: var(--syn-green); }
+
+.hljs .hljs-string,
+.hljs .hljs-doctag { color: var(--syn-string); }
+
+.hljs .hljs-title,
+.hljs .hljs-section,
+.hljs .hljs-selector-id { color: var(--syn-title); }
+
+.hljs .hljs-keyword,
+.hljs .hljs-selector-tag,
+.hljs .hljs-subst { color: var(--syn-ink); }
+
+.hljs .hljs-type,
+.hljs .hljs-class .hljs-title { color: var(--syn-type); }
+
+.hljs .hljs-tag,
+.hljs .hljs-name,
+.hljs .hljs-attribute { color: var(--syn-tag); }
+
+.hljs .hljs-symbol,
+.hljs .hljs-bullet { color: var(--syn-symbol); }
+
+.hljs .hljs-addition { background: var(--syn-add-bg); }
+.hljs .hljs-deletion { background: var(--syn-del-bg); }
 
 kbd {
   display: inline-block;
@@ -348,14 +440,14 @@ kbd {
   line-height: 1.4;
   white-space: nowrap;
   color: var(--heading);
-  background-color: #f3f3f3;
-  border: 1px solid #bbb;
+  background-color: var(--key-bg);
+  border: 1px solid var(--key-border);
   border-radius: 3px;
 }
 
 .menu {
   padding: 1px 5px;
-  background-color: #f3f3f3;
+  background-color: var(--key-bg);
   color: var(--heading);
   border-radius: 2px;
 }
@@ -635,7 +727,7 @@ a.badge {
 
 a.badge-tag {
   color: #fff;
-  background-color: var(--tag);
+  background-color: var(--tag-bg);
 }
 
 a.badge-tag:hover {
@@ -698,7 +790,7 @@ ul.pagination {
   margin-bottom: 1.5rem;
   padding: clamp(1.5rem, 5vw, 2.5rem);
   color: #fff;
-  background-color: var(--accent-deep);
+  background-color: var(--hero-bg);
   border: 1px solid transparent; /* visible in forced-colors mode */
   border-radius: 8px;
 }
@@ -740,14 +832,14 @@ ul.pagination {
   padding-inline: 1.25rem;
   font-weight: 600;
   text-decoration: none;
-  color: var(--accent-deep);
+  color: var(--hero-bg);
   background: #fff;
   border: 1px solid transparent;
   border-radius: 4px;
 }
 
 .hero a.hero__button:hover {
-  background: var(--accent-wash);
+  background: #eef5f8;
 }
 
 .hero :focus-visible {
@@ -797,7 +889,7 @@ ul.pagination {
 }
 
 .tile__title a:focus-visible::after {
-  outline: 2px solid var(--accent-deep);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -824,7 +916,7 @@ ul.pagination {
   padding: 0.3em 0.8em;
   line-height: 1.2;
   color: #fff;
-  background-color: var(--category);
+  background-color: var(--category-bg);
   border: 1px solid transparent; /* visible in forced-colors mode */
   border-radius: 999px;
 }
@@ -836,7 +928,7 @@ ul.pagination {
 }
 
 .pill--featured {
-  background-color: var(--accent-deep);
+  background-color: var(--hero-bg);
 }
 
 .tile__text {
@@ -906,12 +998,12 @@ ul.pagination {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   text-decoration: none;
-  background-color: var(--accent-deep);
+  background-color: var(--hero-bg);
 }
 
 .year-nav a:hover {
   color: #fff;
-  background-color: var(--accent-ink);
+  background-color: var(--hero-hover-bg);
 }
 
 @media (pointer: coarse) {
@@ -1129,8 +1221,8 @@ ul.pagination {
 }
 
 .article .post blockquote.warning {
-  background-color: #f8e9ea;
-  border-left-color: #ae272f;
+  background-color: var(--warning-post-bg);
+  border-left-color: var(--warning-border);
 }
 
 .about blockquote > :last-child,
@@ -1496,7 +1588,13 @@ ul.pagination {
 
 /* About */
 
-/* Gists */
+/* Gists: GitHub's stylesheet is light only, so they stay light */
+
+body .gist {
+  color-scheme: light;
+  color: var(--text);
+  background-color: var(--bg);
+}
 
 body .gist .gist-data {
   background-color: #fafafa;
@@ -1508,6 +1606,67 @@ body .gist .highlight {
 
 body .gist td {
   border: none;
+}
+
+/* Sun/moon switch. Hidden until js/theme.js shows it. The sidebar is dark in
+   both modes, so it is white with a dark icon. */
+.theme-switch {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.theme-switch[hidden] {
+  display: none;
+}
+
+.theme-switch__track {
+  position: relative;
+  width: 52px;
+  height: 28px;
+  border: 2px solid;
+  border-radius: 999px;
+}
+
+.theme-switch__knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  font-size: 13px;
+  color: #2f5566;
+  background: var(--sidebar-text);
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+
+.theme-switch__knob .icon {
+  vertical-align: 0;
+}
+
+.theme-switch[aria-checked="true"] .theme-switch__knob {
+  transform: translateX(24px);
+}
+
+.theme-switch[aria-checked="true"] .theme-switch__sun,
+.theme-switch[aria-checked="false"] .theme-switch__moon {
+  display: none;
+}
+
+/* Substack's frame in the menu has its border and background set inline */
+.sidebar-newsletter iframe {
+  border-color: var(--sidebar-bg) !important;
+  background: var(--sidebar-bg) !important;
 }
 
 /* Small screens: compact bar and collapsible menu */
@@ -1541,6 +1700,7 @@ body .gist td {
   }
 
   .mobile-bar__name {
+    margin-right: auto;
     font-size: 1.3rem;
     font-weight: 600;
   }
@@ -1587,6 +1747,21 @@ body .gist td {
 
   .social {
     padding-bottom: 0.5rem;
+  }
+}
+
+/* Too narrow for the name, switch and Menu with its icon on one line */
+@media (max-width: 22em) {
+  .mobile-bar {
+    gap: 0.6rem;
+  }
+
+  .mobile-bar__name {
+    font-size: 1.15rem;
+  }
+
+  .menu-button::before {
+    display: none;
   }
 }
 
@@ -1669,9 +1844,16 @@ body .gist td {
     margin-top: 0;
   }
 
-  .mobile-bar,
+  .mobile-bar__name,
+  .menu-button,
   .page-footer {
     display: none;
+  }
+
+  .mobile-bar {
+    position: absolute;
+    top: 0;
+    right: 0.75rem;
   }
 }
 
@@ -1692,10 +1874,17 @@ body .gist td {
   .skip-link {
     border: 1px solid;
   }
+
+  .theme-switch__knob {
+    forced-color-adjust: none;
+    color: Canvas;
+    background: CanvasText;
+  }
 }
 
 @media print {
   .toc,
+  .theme-switch,
   .skip-link {
     display: none;
   }
