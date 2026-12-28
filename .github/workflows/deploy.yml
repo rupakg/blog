@@ -1,0 +1,81 @@
+# Builds the site and publishes it to rupakg/rupakg.github.io.
+#
+# Pull requests only build. A push to master, a manual run on master and the daily
+# run publish, if the build differs from what is published. The daily run picks up
+# posts whose date has arrived and retries a publish that failed.
+#
+# Do not add continue-on-error, "|| true" or "if: always()" here: a failed Hugo
+# build writes a partial site, and publishing it would delete most of the live one.
+name: Deploy
+
+on:
+  pull_request:
+    branches: [redesign, master]
+  push:
+    branches: [master]
+  schedule:
+    - cron: "0 23 * * *"
+  workflow_dispatch:
+    inputs:
+      allow_deletions:
+        description: Publish even if more than 5 pages would be deleted
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # Everything that does not publish. Gets no secrets.
+    if: github.event_name == 'pull_request' || github.ref != 'refs/heads/master'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the Docker image
+        run: docker build -t blog .
+      - name: Build the site
+        run: scripts/build-site.sh "$RUNNER_TEMP/site"
+      - name: Compare with the published site
+        env:
+          DRY_RUN: "true"
+        run: |
+          git clone --quiet --depth 1 https://github.com/rupakg/rupakg.github.io.git "$RUNNER_TEMP/pages"
+          scripts/publish-site.sh "$RUNNER_TEMP/site" "$RUNNER_TEMP/pages"
+
+  publish:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: publish-pages
+      cancel-in-progress: false
+    steps:
+      # The newest master, not the commit that started the run, so that running an
+      # old run again cannot publish old content.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: master
+          persist-credentials: false
+      - name: Build the Docker image
+        run: docker build -t blog .
+      - name: Build the site
+        run: scripts/build-site.sh "$RUNNER_TEMP/site"
+      - name: Check out the published site
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: rupakg/rupakg.github.io
+          ref: master
+          ssh-key: ${{ secrets.PAGES_DEPLOY_KEY }}
+          path: pages
+      - name: Commit what changed
+        id: commit
+        env:
+          ALLOW_DELETIONS: ${{ inputs.allow_deletions == true }}
+        run: |
+          COMMIT_MESSAGE="Publish blog $(git rev-parse --short HEAD)" \
+            scripts/publish-site.sh "$RUNNER_TEMP/site" pages
+      - name: Publish
+        if: steps.commit.outputs.changed == 'true'
+        run: git -C pages push origin HEAD:master

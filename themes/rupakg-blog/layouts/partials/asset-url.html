@@ -1,0 +1,2 @@
+{{- /* URL of a theme stylesheet or script, with a version that changes when the file does, so browsers do not pair new pages with a cached old copy. Call with the path under static/. */ -}}
+{{- printf "%s?v=%s" (relURL .) (substr (md5 (readFile (printf "themes/rupakg-blog/static/%s" .))) 0 8) -}}
