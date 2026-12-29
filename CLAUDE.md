@@ -56,6 +56,7 @@ Prefer using the `/hugo-blog` Claude skill for all executions. The skill wraps e
 - Use `<!--more-->` to mark the summary/read-more cutoff point
 - Images go in `static/img/`. In Markdown, link them as `![alt](/img/name.png)`: PNG and JPEG images are then served as WebP, at 750px and 1500px wide, and a wrong path fails the build. SVGs, remote images, raw `<img>` and the `fig` shortcode are not converted
 - Custom shortcodes: `{{<note>}}`, `{{<warning>}}`, `{{<fig src="" caption="" alt="">}}`, `{{<kbd>}}`, `{{<menu>}}`
+- Callouts: `> [!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` or `[!CAUTION]` as the first line of a quote, optionally followed by a title
 - See `archetypes/default.md` and `archetypes/glossary.md` for post templates
 
 ## Layout & Templates
@@ -64,7 +65,7 @@ Prefer using the `/hugo-blog` Claude skill for all executions. The skill wraps e
 - `themes/rupakg-blog/layouts/partials/` — Reusable components (sidebar, footer, comments, etc.)
 - `themes/rupakg-blog/layouts/shortcodes/` — Custom Hugo shortcodes
 - `themes/rupakg-blog/layouts/partials/icons/` — Inline SVG icons (Font Awesome Free), used as `{{ partial "icons/github.html" . }}`
-- `themes/rupakg-blog/layouts/_default/_markup/` — Render hooks (headings get a `#` link, tables get a scrolling box, images become WebP)
+- `themes/rupakg-blog/layouts/_default/_markup/` — Render hooks (headings get a `#` link, tables get a scrolling box, images become WebP, `> [!TIP]` quotes become callouts)
 - `themes/rupakg-blog/assets/` — Theme CSS and JavaScript, minified and fingerprinted by Hugo
 - `themes/rupakg-blog/static/` — Theme fonts and images, copied as they are
 
