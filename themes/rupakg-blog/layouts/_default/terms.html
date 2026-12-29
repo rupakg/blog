@@ -9,15 +9,7 @@
     <ul class="terms{{ if eq $plural "tags" }} terms--cloud{{ end }}">
         {{ range .Data.Terms.ByCount }}
         {{ $key := .Name }}
-        {{/* A post that repeats a tag counts once */}}
-        {{ $seen := newScratch }}
-        {{ range .Pages }}
-            {{ if not ($seen.Get .RelPermalink) }}
-                {{ $seen.Set .RelPermalink true }}
-                {{ $seen.Add "count" 1 }}
-            {{ end }}
-        {{ end }}
-        {{ $count := $seen.Get "count" }}
+        {{ $count := len .Pages }}
         {{/* The key is lowercased; show the name as a page writes it */}}
         {{ $name := newScratch }}
         {{ $name.Set "label" $key }}
