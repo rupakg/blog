@@ -9,7 +9,7 @@
     {{ with .Site.Params.meta.description }}<meta name="description" content="{{ . }}">{{ end }}
     {{ with .Site.Params.meta.keywords }}<meta name="keywords" content="{{.}}">{{ end }}
 {{else}}
-    {{ $.Scratch.Add "theTitle" .Title}}
+    {{ $.Scratch.Add "theTitle" (partial "title.html" .) }}
     {{ $.Scratch.Add "theTitle" " • "}}
     {{ $.Scratch.Add "theTitle" .Site.Title}}
     {{ with .Description }}<meta name="description" content="{{ . }}">{{ end }}
@@ -28,5 +28,4 @@
 <meta property="author" content="{{ . }}">
 <meta property="article:author" content="{{ . }}">
 {{ end }}
-{{ template "_internal/twitter_cards.html" . }}
-{{ template "_internal/opengraph.html" . }}
+{{ partial "header/social.html" . }}

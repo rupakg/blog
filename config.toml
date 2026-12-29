@@ -1,6 +1,6 @@
 baseURL = "https://rupakganguly.com/"
 Title = "Rupak Ganguly"
-locale = "en-us"
+locale = "en-US"
 author = "Rupak Ganguly"
 
 theme = "rupakg-blog"

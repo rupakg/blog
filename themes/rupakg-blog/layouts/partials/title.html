@@ -1,0 +1,4 @@
+{{- /* A page's title. A tag or category page takes its title from the term, so show spaces for its hyphens: "ai-tools" reads "Ai Tools". */ -}}
+{{- $title := .Title -}}
+{{- if eq .Kind "term" }}{{ $title = replace $title "-" " " }}{{ end -}}
+{{- return $title -}}

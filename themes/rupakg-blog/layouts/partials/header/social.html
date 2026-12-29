@@ -1,0 +1,9 @@
+{{- /* Hugo's social tags, with tag and category names as partials/title.html writes them */ -}}
+{{- $html := partial "header/social-internal.html" . -}}
+{{- $named := slice . -}}
+{{- range .GetTerms "tags" }}{{ $named = $named | append .Page }}{{ end -}}
+{{- range $named -}}
+  {{- $title := partial "title.html" . -}}
+  {{- if ne $title .Title }}{{ $html = replace $html (printf "content=%q" .Title) (printf "content=%q" $title) }}{{ end -}}
+{{- end -}}
+{{- safeHTML $html -}}

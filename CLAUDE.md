@@ -81,6 +81,12 @@ In `config.toml`; without them the build succeeds but the site is wrong:
 
 On the home page use `.Site.RegularPages` for posts; `.Data.Pages` does not include them all.
 
+Tag and category pages:
+
+- Show a title with `partial "title.html"`, not `.Title`: it shows a term's hyphens as spaces. `partials/header/social.html` does the same for the social tags.
+- `_default/rss.xml` is a copy of Hugo 0.173.2's template, changed for those titles and for `lastBuildDate`. Compare it with Hugo's after an upgrade.
+- `content/tags/_index.md` and `content/categories/_index.md` pin the `lastmod` of `/tags/` and `/categories/`, which therefore does not move with new posts.
+
 ## Configuration
 
 - `.github/workflows/deploy.yml` — Build and publish workflow

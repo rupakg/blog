@@ -1,5 +1,5 @@
 {{/* Posts grouped by year, newest first */}}
-<h1 class="section__title">{{ .Title }}</h1>
+<h1 class="section__title">{{ partial "title.html" . }}</h1>
 {{ $years := .Data.Pages.GroupByDate "2006" }}
 {{/* On a category page every tile would repeat that category */}}
 {{ $showCategory := ne .Section "categories" }}
