@@ -299,6 +299,12 @@ img {
   border-radius: 5px;
 }
 
+/* Images with a width and height attribute keep their shape when they shrink */
+img[loading],
+img[srcset] {
+  height: auto;
+}
+
 figure {
   width: 100%;
   margin: 0;
