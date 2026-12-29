@@ -1,6 +1,6 @@
-{{- /* Hugo's sitemap, sorted by URL. Hugo 0.48 orders pages that tie (a tag and a category with the same name and date) differently from build to build, and the daily publish compares builds. */ -}}
+{{- /* Hugo's sitemap, with the dates of /tags/ and /categories/ from partials/lastmod.html. */ -}}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  {{- range sort .Data.Pages "Permalink" }}
+  {{- range .Data.Pages }}
   <url>
     <loc>{{ .Permalink }}</loc>
     {{- $lastmod := partial "lastmod.html" . }}

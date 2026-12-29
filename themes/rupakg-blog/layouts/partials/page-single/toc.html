@@ -1,15 +1,23 @@
-{{/* Built from the headings, not .TableOfContents: Hugo 0.48 wraps that in an empty
-     list item and nests links when a heading is itself a link. */}}
-{{ $headings := findRE "(?s)<h[23] id=\"[^\"]*\">.*?</h[23]>" .Content }}
+{{/* Lists the h2 and h3 headings. Not .TableOfContents: that nests links when a heading is itself a link. */}}
+{{ $headings := partial "inline/toc-headings.html" .Fragments.Headings }}
 {{ if ge (len $headings) 3 }}
 <details class="toc">
   <summary class="toc__title">On this page</summary>
   <nav aria-label="On this page">
     <ul>
       {{ range $headings }}
-      <li{{ if hasPrefix . "<h3" }} class="toc__sub"{{ end }}><a href="#{{ replaceRE "(?s)^<h[23] id=\"([^\"]*)\".*$" "$1" . }}">{{ . | plainify | htmlUnescape }}</a></li>
+      <li{{ if eq .Level 3 }} class="toc__sub"{{ end }}><a href="#{{ .ID }}">{{ .Title | plainify | htmlUnescape }}</a></li>
       {{ end }}
     </ul>
   </nav>
 </details>
 {{ end }}
+
+{{- define "_partials/inline/toc-headings.html" -}}
+  {{- $found := slice -}}
+  {{- range . -}}
+    {{- if and .ID (ge .Level 2) (le .Level 3) }}{{ $found = $found | append . }}{{ end -}}
+    {{- with .Headings }}{{ $found = $found | append (partial "inline/toc-headings.html" .) }}{{ end -}}
+  {{- end -}}
+  {{- return $found -}}
+{{- end -}}

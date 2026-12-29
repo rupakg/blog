@@ -64,11 +64,13 @@ Prefer using the `/hugo-blog` Claude skill for all executions. The skill wraps e
 - `themes/rupakg-blog/layouts/partials/` — Reusable components (sidebar, footer, comments, etc.)
 - `themes/rupakg-blog/layouts/shortcodes/` — Custom Hugo shortcodes
 - `themes/rupakg-blog/layouts/partials/icons/` — Inline SVG icons (Font Awesome Free), used as `{{ partial "icons/github.html" . }}`
-- `themes/rupakg-blog/static/` — Theme CSS, JavaScript and icons
+- `themes/rupakg-blog/layouts/_default/_markup/` — Render hooks (tables get a scrolling box)
+- `themes/rupakg-blog/assets/` — Theme CSS and JavaScript, minified and fingerprinted by Hugo
+- `themes/rupakg-blog/static/` — Theme fonts and images, copied as they are
 
-Colors are tokens in `static/css/site.css`, with a light and a dark value (`light-dark()`). Add new colors there, not inline. The sidebar switch is `static/js/theme.js`.
+Colors are tokens in `assets/css/site.css`, with a light and a dark value (`light-dark()`). Add new colors there, not inline. The sidebar switch is `assets/js/theme.js`.
 
-Files in a root-level `layouts/` or `static/` override the theme, so keep theme files in the theme. Post images (`static/img/`) and `static/CNAME` stay at the root.
+Files in a root-level `layouts/`, `assets/` or `static/` override the theme, so keep theme files in the theme. Post images (`static/img/`) and `static/CNAME` stay at the root.
 
 ## Hugo settings the site depends on
 
@@ -109,13 +111,13 @@ Merging a PR into `master` publishes the site. Nothing is published from a local
 - **Never hide a Hugo failure.** A failed build can still write part of the site. `scripts/build-site.sh` treats warnings as failures (`--panicOnWarning`), also fails if the home page lists no posts or `page/2` is missing, and passes the failure on; do not add `continue-on-error`, `|| true` or anything else that lets a later step run.
 - **The publish mirrors the build** (`scripts/publish-site.sh`): files the build no longer produces are deleted. Never edit `rupakg.github.io` by hand.
 - **Deletion guard:** a publish that would delete more than 5 pages stops and lists them. If it is intended, run the workflow by hand with "allow deletions".
-- **Builds must be repeatable,** or the daily run publishes for nothing. A tag or category spelled two ways (`DevOps`, `devops`) gets a display name picked at random: fix it with an `_index.md` that sets the title, as in `content/tags/dockercon/`. `_default/sitemap.xml` sorts by URL to keep ties in order. After changing tags or categories, build about 20 times and compare.
+- **Builds must be repeatable,** or the daily run publishes for nothing. A tag or category spelled two ways (`DevOps`, `devops`) gets a display name picked at random: fix it with an `_index.md` that sets the title, as in `content/tags/dockercon/`. After changing tags or categories, build about 20 times and compare.
 - **A green build does not mean a correct site.** After a Hugo upgrade, compare the output with the old build.
 - **Failed run:** the live site is unchanged. Fix, then merge or re-run.
 - **Rollback:** revert the PR in this repo; the revert publishes.
 - **Daily run:** GitHub may start it late, and turns it off after 60 days without repo activity (re-enable it in the Actions tab).
 - Publishing needs the repo secret `PAGES_DEPLOY_KEY`: the private half of a deploy key with write access on `rupakg.github.io`.
-- Stylesheets and scripts get a `?v=` version from `partials/asset-url.html`. Use it for any new one.
+- Stylesheets and scripts go in the theme's `assets/` and are linked through `partials/asset-url.html`, which minifies them and puts a content hash in the file name. Use it for any new one. CSS stays under `css/`: it points to `../fonts/` and `../img/` in `static/`.
 - The favicons, web manifest and the Pages repo's `README.md` are in `static/`.
 
 ### Future-dated posts in dev mode
