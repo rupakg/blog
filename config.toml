@@ -1,14 +1,24 @@
 baseURL = "https://rupakganguly.com/"
 Title = "Rupak Ganguly"
-languageCode = "en-us"
+locale = "en-US"
 author = "Rupak Ganguly"
 
 theme = "rupakg-blog"
 
-disqusShortname = "rupakganguly"
-googleAnalytics = "G-JS2QC0T2RX"
 #enableRobotsTXT = true
 enableEmoji = true
+
+[services.disqus]
+  shortname = "rupakganguly"
+[services.googleAnalytics]
+  id = "G-JS2QC0T2RX"
+
+[markup.goldmark.renderer]
+  unsafe = true
+[markup.goldmark.parser]
+  autoHeadingIDType = "blackfriday"
+[markup.highlight]
+  codeFences = false
 
 ## Site Settings
 [params]
@@ -88,7 +98,7 @@ enableEmoji = true
 [related]
     # Only include matches with rank >= threshold. This is a normalized rank
     # between 0 and 100.
-    threshold = 80
+    threshold = 50
     # To get stable "See also" sections we, by default, exclude newer related
     # pages.
     includeNewer = false

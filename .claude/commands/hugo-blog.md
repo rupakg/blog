@@ -5,7 +5,7 @@ allowed-tools: Bash
 argument-hint: <dev|preview [PR|branch]|build|new-post|new-glossary|crosspost|stop> [args]
 ---
 
-Run the requested blog command inside the Docker container. The Docker image must be named `blog`. If unsure whether the image exists, build it first with `docker build -t blog .`.
+Run the requested blog command inside the Docker container. The Docker image must be named `blog`. If unsure whether the image exists or is current (the `Dockerfile` sets the Hugo version), build it first with `docker build -t blog .`; it is cached, so this is cheap.
 
 Based on the first argument in `$ARGUMENTS`, run the appropriate command:
 

@@ -48,7 +48,7 @@ The big players and popular AI tools:
 
 - [Sora](https://sora.com/): Open AI’s latest platform to generate entirely new videos from text, bring images to life, text to video, image to video, video to video, or extend, remix, or blend videos you already have. New interfaces that allow easier prompting, creative controls, and community sharing. Videos up to 1080p and 20s long, in widescreen, vertical, or square. Available as part of the Plus subscription or with 10x more usage/higher resolution as part of a Pro subscription.
 - [DALL-E 3](https://openai.com/index/dall-e-3/): Modern AI text-to-image generator. Is available for all ChatGPT users. API support.
-- [Midjourney](https://www.midjourney.com/): AI image generator via prompts*.*
+- [Midjourney](https://www.midjourney.com/): AI image generator via prompts.
 - [Adobe Firefly](https://www.adobe.com/products/firefly.html): Firefly models and services power generative AI features in Adobe creative apps.
 - [Microsoft Designer](https://www.microsoft.com/en-us/microsoft-365/microsoft-designer): Create, design, and edit anything you can imagine with AI.
 - [Imagen](https://deepmind.google/technologies/imagen-3/) 3: Imagen 3 is Google’s highest-quality text-to-image model, capable of generating images with even better detail, richer lighting , and fewer distracting artifacts than our previous models. Imagen 3 is deployed with the latest privacy, safety, and security technologies, including our innovative watermarking tool SynthID — which embeds a digital watermark directly into the pixels of the image, making it detectable for identification but imperceptible to the human eye.

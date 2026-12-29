@@ -1,3 +1,4 @@
+{{ .Page.Store.Add "fig" 1 }}
 {{ $fig := newScratch }}
 {{ if .Get "caption" }}
   {{ $fig.Set "caption" (.Get "caption") }}
@@ -32,7 +33,7 @@
   {{ if ($fig.Get "caption") }}
     <figcaption>
       <span class="img--caption">
-        Figure {{ $.Page.Scratch.Get "fig" }}. {{ $fig.Get "caption" | markdownify | plainify }}
+        Figure {{ .Page.Store.Get "fig" }}. {{ $fig.Get "caption" | markdownify | plainify }}
         {{ if .Get "attr" }}
           [{{- with .Get "attrlink"}}<a href="{{ . }}">{{ end }}{{ .Get "attr" | markdownify }}{{ if .Get "attrlink"}}</a>{{ end -}}]
         {{ end }}
@@ -40,5 +41,4 @@
     </figcaption>
   {{ end }}
 </figure>
-{{ .Page.Scratch.Add "fig" 1 }}
 {{ $fig.Delete "caption"}}

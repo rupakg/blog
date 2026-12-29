@@ -27,7 +27,8 @@ else
 fi
 commit=$(git rev-parse FETCH_HEAD)
 
-docker image inspect blog >/dev/null 2>&1 || docker build -t blog .
+# Always build, so an image with an older Hugo is not reused. Cached, so cheap.
+docker build -q -t blog . >/dev/null
 
 # Replace an earlier preview, then take a fresh snapshot.
 docker rm -f "$name" >/dev/null 2>&1 || true

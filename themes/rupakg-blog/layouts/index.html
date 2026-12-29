@@ -4,7 +4,7 @@
 
 {{ define "content" }}
   {{/* The newest post marked "featured: true", otherwise the newest post */}}
-  {{ $posts := (where .Data.Pages "Type" "post").ByDate.Reverse }}
+  {{ $posts := (where .Site.RegularPages "Type" "post").ByDate.Reverse }}
   {{ $marked := where $posts "Params.featured" true }}
   {{ $featured := first 1 $posts }}
   {{ if $marked }}{{ $featured = first 1 $marked }}{{ end }}

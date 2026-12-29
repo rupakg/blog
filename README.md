@@ -33,7 +33,7 @@ Merge a PR into `master`. GitHub Actions ([deploy.yml](.github/workflows/deploy.
 
 ## Run with Docker
 
-Build the Docker image:
+Build the Docker image (again after the `Dockerfile` changes, for example a new Hugo version):
 
 ```
 $ docker build -t blog .

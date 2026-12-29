@@ -3,7 +3,7 @@ license = "MIT"
 licenselink = "LICENSE.md"
 description = "Theme for rupakganguly.com, derived from hyde-hyde"
 homepage = "https://rupakganguly.com"
-min_version = "0.48"
+min_version = "0.173.2"
 
 [author]
     name = "Rupak Ganguly"

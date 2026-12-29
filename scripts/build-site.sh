@@ -4,8 +4,8 @@
 #   docker build -t blog .
 #   scripts/build-site.sh <output folder>
 #
-# A failed Hugo 0.48 build still writes part of the site, and sometimes all of it,
-# so any failure must stop the caller. Never ignore the exit code of this script.
+# Hugo warnings fail the build. A failed build can still leave part of the site in
+# the output folder, so any failure must stop the caller. Never ignore the exit code of this script.
 set -euo pipefail
 
 out=${1:?usage: build-site.sh <output folder>}
@@ -22,7 +22,7 @@ log=$(mktemp)
 trap 'rm -f "$log"' EXIT
 
 status=0
-docker run --rm -v "$src:/site" -v "$out:/out" blog hugo -d /out >"$log" 2>&1 || status=$?
+docker run --rm -v "$src:/site" -v "$out:/out" blog hugo -d /out --panicOnWarning >"$log" 2>&1 || status=$?
 cat "$log"
 
 if [ "$status" -ne 0 ]; then
@@ -32,5 +32,15 @@ fi
 # In case Hugo logs an error and still exits 0.
 if grep -q 'ERROR' "$log"; then
   echo "build-site: Hugo logged an error" >&2
+  exit 1
+fi
+# A build can succeed with no posts on the home page. The publish guard would not
+# stop that: it removes too few pages.
+if ! grep -q 'tile__title' "$out/index.html"; then
+  echo "build-site: the home page lists no posts" >&2
+  exit 1
+fi
+if [ ! -f "$out/page/2/index.html" ]; then
+  echo "build-site: page/2/index.html is missing" >&2
   exit 1
 fi

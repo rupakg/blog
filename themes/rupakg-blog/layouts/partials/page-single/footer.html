@@ -1,4 +1,4 @@
-{{ if .Site.GoogleAnalytics }}
+{{ if .Site.Config.Services.GoogleAnalytics.ID }}
   <!-- Google Analytics -->
   {{ partial "footer/google_analytics_4.html" . }}
 {{ end }}
