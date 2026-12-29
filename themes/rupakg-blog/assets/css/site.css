@@ -410,7 +410,7 @@ blockquote a,
   margin-bottom: 0;
 }
 
-.alert > .alert__title {
+div.alert > p.alert__title {
   margin: 0 0 0.4rem;
   font-family: var(--font-ui);
   font-size-adjust: var(--aspect-ui);
