@@ -85,7 +85,7 @@ Tag and category pages:
 
 - Show a title with `partial "title.html"`, not `.Title`: it shows a term's hyphens as spaces. `partials/header/social.html` does the same for the social tags.
 - `_default/rss.xml` is a copy of Hugo 0.173.2's template, changed for those titles and for `lastBuildDate`. Compare it with Hugo's after an upgrade.
-- `content/tags/_index.md` and `content/categories/_index.md` pin the `lastmod` of `/tags/` and `/categories/`, which therefore does not move with new posts.
+- The `lastmod` of `/tags/` and `/categories/` (sitemap and feeds) moves only when a new tag or category appears, to the `date` of the first post using it (`partials/lastmod.html`). Until then it is the date in `content/tags/_index.md` and `content/categories/_index.md`. A new term added to a post dated before 2026-12-25 does not move it.
 
 ## Configuration
 

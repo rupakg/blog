@@ -1,0 +1,16 @@
+{{- /* A page's lastmod, for the sitemap and feeds.
+
+  /tags/ and /categories/ keep the date set in their _index.md until a new tag or
+  category appears: then they take the date of the first post that uses it. Terms
+  first used before $since are not new; they were there at the Hugo upgrade.
+*/ -}}
+{{- $lastmod := .Lastmod -}}
+{{- if eq .Kind "taxonomy" -}}
+  {{- $since := time.AsTime "2026-12-25T00:00:00Z" -}}
+  {{- range .Pages -}}
+    {{- range first 1 .Pages.ByDate -}}
+      {{- if and (.Date.After $since) (.Date.After $lastmod) }}{{ $lastmod = .Date }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $lastmod -}}
