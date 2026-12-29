@@ -8,6 +8,16 @@ theme = "rupakg-blog"
 #enableRobotsTXT = true
 enableEmoji = true
 
+# Also read static/img as assets, so the image render hook can resize the images.
+# The files are still published as they are. Listing a mount replaces Hugo's default
+# for "assets", so that one is listed too.
+[[module.mounts]]
+  source = "assets"
+  target = "assets"
+[[module.mounts]]
+  source = "static/img"
+  target = "assets/img"
+
 [services.disqus]
   shortname = "rupakganguly"
 [services.googleAnalytics]

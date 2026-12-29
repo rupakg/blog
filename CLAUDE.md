@@ -54,7 +54,7 @@ Prefer using the `/hugo-blog` Claude skill for all executions. The skill wraps e
 
 - Frontmatter is **YAML** with fields: title, description, date, lastmod, keywords, tags, categories, layout, type
 - Use `<!--more-->` to mark the summary/read-more cutoff point
-- Images go in `static/img/`
+- Images go in `static/img/`. In Markdown, link them as `![alt](/img/name.png)`: PNG and JPEG images are then served as WebP, at 750px and 1500px wide, and a wrong path fails the build. SVGs, remote images, raw `<img>` and the `fig` shortcode are not converted
 - Custom shortcodes: `{{<note>}}`, `{{<warning>}}`, `{{<fig src="" caption="" alt="">}}`, `{{<kbd>}}`, `{{<menu>}}`
 - See `archetypes/default.md` and `archetypes/glossary.md` for post templates
 
@@ -64,7 +64,7 @@ Prefer using the `/hugo-blog` Claude skill for all executions. The skill wraps e
 - `themes/rupakg-blog/layouts/partials/` — Reusable components (sidebar, footer, comments, etc.)
 - `themes/rupakg-blog/layouts/shortcodes/` — Custom Hugo shortcodes
 - `themes/rupakg-blog/layouts/partials/icons/` — Inline SVG icons (Font Awesome Free), used as `{{ partial "icons/github.html" . }}`
-- `themes/rupakg-blog/layouts/_default/_markup/` — Render hooks (tables get a scrolling box)
+- `themes/rupakg-blog/layouts/_default/_markup/` — Render hooks (tables get a scrolling box, images become WebP)
 - `themes/rupakg-blog/assets/` — Theme CSS and JavaScript, minified and fingerprinted by Hugo
 - `themes/rupakg-blog/static/` — Theme fonts and images, copied as they are
 
@@ -80,6 +80,7 @@ In `config.toml`; without them the build succeeds but the site is wrong:
 - `markup.goldmark.parser.autoHeadingIDType = "blackfriday"`: keeps heading anchors, so shared `#section` links work.
 - `markup.highlight.codeFences = false`: `highlight.js` highlights code, not Hugo.
 - `related.threshold = 50`: the related articles shown under posts.
+- `module.mounts`: reads `static/img` as assets too, so images can be resized. The originals stay published at their own URLs.
 
 On the home page use `.Site.RegularPages` for posts; `.Data.Pages` does not include them all.
 

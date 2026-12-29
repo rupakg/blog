@@ -1,0 +1,27 @@
+{{- /* Markdown images. A PNG or JPEG from static/img is served as WebP, at 750px and 1500px wide (never wider than the original). The original file stays published at its own URL. */ -}}
+{{- $src := .Destination -}}
+{{- $image := false -}}
+{{- if and (hasPrefix $src "/img/") (in (slice ".png" ".jpg" ".jpeg") (lower (path.Ext $src))) -}}
+  {{- $image = resources.Get (urls.Parse $src).Path -}}
+  {{- if not $image }}{{ errorf "render-image: %q, used in %q, is not in static/img" $src .Page.Path }}{{ end -}}
+{{- end -}}
+<img
+{{- if $image }}
+  {{- $widths := slice -}}
+  {{- range slice 750 1500 -}}
+    {{- $widths = $widths | append (math.Min . $image.Width | int) -}}
+  {{- end -}}
+  {{- $set := slice -}}
+  {{- $fallback := false -}}
+  {{- range uniq $widths -}}
+    {{- $webp := $image.Process (printf "resize %dx webp q85" .) -}}
+    {{- if not $fallback }}{{ $fallback = $webp }}{{ end -}}
+    {{- $set = $set | append (printf "%s %dw" $webp.RelPermalink .) -}}
+  {{- end }} src="{{ $fallback.RelPermalink }}"
+  {{- if gt (len $set) 1 }} srcset="{{ delimit $set ", " }}" sizes="(min-width: 48em) 44rem, calc(100vw - 3rem)"{{ end }} width="{{ $image.Width }}" height="{{ $image.Height }}"
+{{- else }} src="{{ $src | safeURL }}"
+{{- end }} alt="{{ .PlainText }}"
+{{- with .Title }} title="{{ . }}"{{ end }}
+{{- /* The first image on a page is often in view at once, so it loads right away */ -}}
+{{- if gt .Ordinal 0 }} loading="lazy"{{ end }}>
+{{- /**/ -}}
