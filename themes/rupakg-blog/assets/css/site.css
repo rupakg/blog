@@ -286,6 +286,31 @@ a:hover {
   outline-offset: 2px;
 }
 
+/* "#" link after each Markdown heading. The word joiner keeps it on the same
+   line as the last word. Where there is a mouse it shows on hover or focus. */
+.heading-anchor {
+  padding-inline: 0.4em;
+  font-weight: 400;
+  color: var(--muted);
+  text-decoration-line: none;
+}
+
+.heading-anchor::before {
+  content: "\2060#";
+}
+
+@media (hover: hover) {
+  .heading-anchor {
+    opacity: 0;
+  }
+
+  :is(h1, h2, h3, h4, h5, h6):hover > .heading-anchor,
+  .heading-anchor:hover,
+  .heading-anchor:focus-visible {
+    opacity: 1;
+  }
+}
+
 time,
 .post__meta,
 .tile__meta {
@@ -1174,9 +1199,7 @@ ul.pagination {
   margin-top: 0;
 }
 
-.article .post h2,
-.article .post h3,
-.article .post h4 {
+.article .post :is(h1, h2, h3, h4, h5, h6) {
   scroll-margin-top: 1rem;
   overflow-wrap: break-word;
 }

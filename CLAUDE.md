@@ -64,7 +64,7 @@ Prefer using the `/hugo-blog` Claude skill for all executions. The skill wraps e
 - `themes/rupakg-blog/layouts/partials/` — Reusable components (sidebar, footer, comments, etc.)
 - `themes/rupakg-blog/layouts/shortcodes/` — Custom Hugo shortcodes
 - `themes/rupakg-blog/layouts/partials/icons/` — Inline SVG icons (Font Awesome Free), used as `{{ partial "icons/github.html" . }}`
-- `themes/rupakg-blog/layouts/_default/_markup/` — Render hooks (tables get a scrolling box, images become WebP)
+- `themes/rupakg-blog/layouts/_default/_markup/` — Render hooks (headings get a `#` link, tables get a scrolling box, images become WebP)
 - `themes/rupakg-blog/assets/` — Theme CSS and JavaScript, minified and fingerprinted by Hugo
 - `themes/rupakg-blog/static/` — Theme fonts and images, copied as they are
 
