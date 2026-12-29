@@ -22,9 +22,9 @@
         {{ $name := newScratch }}
         {{ $name.Set "label" $key }}
         {{ range index (index .Pages 0).Params $plural }}
-            {{ if eq (. | urlize) $key }}{{ $name.Set "label" . }}{{ end }}
+            {{ if eq (lower .) $key }}{{ $name.Set "label" . }}{{ end }}
         {{ end }}
-        {{ $href := printf "%s/%s/" $plural $key | relURL }}
+        {{ $href := .Page.RelPermalink }}
         {{ if eq $plural "tags" }}
         {{ $size := 1 }}
         {{ if ge $count 10 }}{{ $size = 5 }}{{ else if ge $count 6 }}{{ $size = 4 }}{{ else if ge $count 3 }}{{ $size = 3 }}{{ else if ge $count 2 }}{{ $size = 2 }}{{ end }}

@@ -6,13 +6,13 @@ Personal blog for https://rupakganguly.com — a Hugo static site deployed to Gi
 
 ## Tech Stack
 
-- **Hugo** static site generator with the **rupakg-blog** theme (in this repo, at `themes/rupakg-blog/`)
+- **Hugo** 0.173.2 (version set in the `Dockerfile`) static site generator with the **rupakg-blog** theme (in this repo, at `themes/rupakg-blog/`)
 - **Node.js** for cross-posting scripts (Medium, Steem)
 - GitHub Actions builds the site and publishes it to the `rupakg.github.io` repo (see Deployment)
 
 ## Docker
 
-All commands must be run inside the Docker container. Build the image first:
+All commands must be run inside the Docker container. Build the image first, and again after the `Dockerfile` changes:
 
 ```
 docker build -t blog .
@@ -70,6 +70,17 @@ Colors are tokens in `static/css/site.css`, with a light and a dark value (`ligh
 
 Files in a root-level `layouts/` or `static/` override the theme, so keep theme files in the theme. Post images (`static/img/`) and `static/CNAME` stay at the root.
 
+## Hugo settings the site depends on
+
+In `config.toml`; without them the build succeeds but the site is wrong:
+
+- `markup.goldmark.renderer.unsafe`: keeps the HTML embedded in posts.
+- `markup.goldmark.parser.autoHeadingIDType = "blackfriday"`: keeps heading anchors, so shared `#section` links work.
+- `markup.highlight.codeFences = false`: `highlight.js` highlights code, not Hugo.
+- `related.threshold = 50`: the related articles shown under posts.
+
+On the home page use `.Site.RegularPages` for posts; `.Data.Pages` does not include them all.
+
 ## Configuration
 
 - `.github/workflows/deploy.yml` — Build and publish workflow
@@ -89,10 +100,11 @@ Merging a PR into `master` publishes the site. Nothing is published from a local
 | Manual run (Actions tab, `master`) | Build and publish |
 | Daily, 23:00 UTC | Build, and publish if the result differs from the live site: a post whose date has arrived, or a publish that failed |
 
-- **Never hide a Hugo failure.** A failed Hugo 0.48 build still writes part of the site, sometimes all of it. `scripts/build-site.sh` passes the failure on; do not add `continue-on-error`, `|| true` or anything else that lets a later step run.
+- **Never hide a Hugo failure.** A failed build can still write part of the site. `scripts/build-site.sh` treats warnings as failures (`--panicOnWarning`), also fails if the home page lists no posts or `page/2` is missing, and passes the failure on; do not add `continue-on-error`, `|| true` or anything else that lets a later step run.
 - **The publish mirrors the build** (`scripts/publish-site.sh`): files the build no longer produces are deleted. Never edit `rupakg.github.io` by hand.
 - **Deletion guard:** a publish that would delete more than 5 pages stops and lists them. If it is intended, run the workflow by hand with "allow deletions".
-- **Builds must be repeatable,** or the daily run publishes for nothing. Hugo 0.48 orders ties at random in places; `_default/sitemap.xml` sorts by URL for that reason.
+- **Builds must be repeatable,** or the daily run publishes for nothing. A tag or category spelled two ways (`DevOps`, `devops`) gets a display name picked at random: fix it with an `_index.md` that sets the title, as in `content/tags/dockercon/`. `_default/sitemap.xml` sorts by URL to keep ties in order. After changing tags or categories, build about 20 times and compare.
+- **A green build does not mean a correct site.** After a Hugo upgrade, compare the output with the old build.
 - **Failed run:** the live site is unchanged. Fix, then merge or re-run.
 - **Rollback:** revert the PR in this repo; the revert publishes.
 - **Daily run:** GitHub may start it late, and turns it off after 60 days without repo activity (re-enable it in the Actions tab).

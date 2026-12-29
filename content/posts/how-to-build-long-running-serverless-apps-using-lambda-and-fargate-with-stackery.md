@@ -274,7 +274,7 @@ In the process of executing the change set, AWS CloudFormation will validate the
 
 We have been iterating over the design of our app and I think it is about time we should try deploying the solution. Although, we have not provided any custom logic to our Lambda functions yet, we would still benefit from trying to deploy the solution at its current form. 
 
-To prepare our app for deployment, first switch to the `master` branch, then select an **Environment** (``development` in our case), and then hit the **Prepare Deployment** button on the Stackery Dashboard. Note that you can create and manage your own environments. Here is the current state of the application:
+To prepare our app for deployment, first switch to the `master` branch, then select an **Environment** (`development` in our case), and then hit the **Prepare Deployment** button on the Stackery Dashboard. Note that you can create and manage your own environments. Here is the current state of the application:
 
 ![image](https://user-images.githubusercontent.com/8188/46882886-2fbc2400-ce1e-11e8-8c99-c218343a0771.png)
 
