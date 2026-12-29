@@ -410,12 +410,16 @@ blockquote a,
   margin-bottom: 0;
 }
 
-div.alert > p.alert__title {
+.alert > .alert__title {
   margin: 0 0 0.4rem;
   font-family: var(--font-ui);
   font-size-adjust: var(--aspect-ui);
   font-weight: 600;
   color: var(--alert);
+}
+
+.alert > .alert__title + * {
+  margin-top: 0;
 }
 
 /* Code */
