@@ -1,0 +1,5 @@
+{{- /* The "#" is drawn by CSS, so it stays out of summaries, descriptions and
+       word counts. It follows the text, as some headings are links themselves. */ -}}
+<h{{ .Level }} id="{{ .Anchor }}"
+  {{- range $name, $value := .Attributes }}{{ if ne $name "id" }} {{ $name | safeHTMLAttr }}="{{ $value }}"{{ end }}{{ end -}}
+>{{ .Text }}<a class="heading-anchor" href="#{{ .Anchor }}" aria-label="Link to this section" aria-describedby="{{ .Anchor }}"></a></h{{ .Level }}>
