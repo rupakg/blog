@@ -1,0 +1,11 @@
+{{- /* "> [!TIP]" and the other GitHub alerts become labelled callouts. A title
+       may follow the marker: "> [!TIP] Shortcut". Other quotes are unchanged. */ -}}
+{{- if eq .Type "alert" -}}
+<div class="alert alert--{{ .AlertType }}" role="note">
+<p class="alert__title">{{ with .AlertTitle }}{{ . }}{{ else }}{{ title .AlertType }}{{ end }}</p>
+{{ .Text }}</div>
+{{ else -}}
+<blockquote
+  {{- range $name, $value := .Attributes }} {{ $name | safeHTMLAttr }}="{{ $value }}"{{ end }}>
+{{ .Text }}</blockquote>
+{{ end -}}

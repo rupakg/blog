@@ -16,6 +16,83 @@ $ hugo new posts/hello-word.md
 $ hugo new glossary/my-glossary.md
 ```
 
+## Writing features
+
+### Front matter
+
+Posts and glossary entries start with YAML front matter. `hugo new` fills it in from `archetypes/`.
+
+| Field | What it does |
+|---|---|
+| `title`, `description` | Page title, and the description used by search engines and social cards |
+| `date`, `lastmod` | Publish date and last change. A future `date` is published on that day |
+| `keywords`, `tags`, `categories` | Lists. `keywords` and `tags` also choose the related posts |
+| `layout`, `type` | `post` or `glossary`, as set by the archetype |
+| `subtitle` | Optional line under the title |
+| `draft: true` | Shown by the dev server and preview, never published |
+| `showcomments: false` | No comments on this page |
+| `showpagemeta: false` | No date, reading time or tags on this page |
+| `highlight: false` | No code highlighting on this page |
+| `canonical: {link: "https://..."}` | Canonical URL, for a post first published elsewhere |
+
+Put `<!--more-->` where the summary ends. On a glossary entry, the text above it is shown as the definition.
+
+### Callouts
+
+Start a quote with `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` or `[!CAUTION]`. A title after the marker replaces the default one.
+
+```markdown
+> [!TIP] Shortcut
+> Text of the tip. **Markdown** and [links](/about/) work here.
+```
+
+A quote without a marker stays an ordinary quote.
+
+### Headings
+
+- Every Markdown heading gets a `#` link to itself. It shows on hover, and always on touch screens.
+- A page with three or more `##` or `###` headings gets an "On this page" table of contents.
+- Changing a heading's text changes its `#section` link.
+
+### Images
+
+Put images in `static/img/` and link them from the root:
+
+```markdown
+![What the image shows](/img/name.png)
+```
+
+PNG and JPEG images linked this way are served as WebP, at up to 750px and 1500px wide. A wrong path fails the build. SVGs, remote images, raw `<img>` tags and the `fig` shortcode are not converted.
+
+### Code, tables and other Markdown
+
+- Fenced code blocks are highlighted in the browser. Name the language after the opening fence.
+- Wide code blocks and tables scroll in their own box.
+- Emoji codes such as `:smile:` work.
+- HTML inside Markdown is kept.
+- Links to other sites open in a new tab.
+
+### Shortcodes
+
+| Shortcode | Usage |
+|---|---|
+| `fig` | `{{< fig src="/img/name.png" alt="Description" caption="Caption" >}}` A numbered figure |
+| `note` | `{{< note "Title" >}}Text{{< /note >}}` A note box |
+| `warning` | `{{< warning "Title" >}}Text{{< /warning >}}` A warning box |
+| `kbd` | `{{< kbd "Ctrl+C" >}}` A keyboard key |
+| `menu` | `{{< menu "File > Save" >}}` A menu path |
+
+- `fig` also takes `class`, `width`, `align`, `link`, `target`, `rel`, `attr` (credit) and `attrlink`.
+- Markdown inside `note` and `warning` is not processed. Use a callout in new posts.
+
+### Talks and webinars
+
+These pages are lists built from [data/lists/talks.json](data/lists/talks.json) and [data/lists/webinars.json](data/lists/webinars.json), newest first by `date_aired`. Add an entry by copying an existing one.
+
+### Added automatically
+
+Reading time, related posts, previous and next links, comments (Disqus), the newsletter sign-up, RSS feeds, a sitemap, and a light or dark theme that follows the system, with a switch.
+
 ## Test
 
 ```

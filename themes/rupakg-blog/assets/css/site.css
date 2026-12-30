@@ -194,6 +194,11 @@
     --warning-bg: light-dark(#f2dbdc, #3a2124);
     --warning-post-bg: light-dark(#f8e9ea, #332023);
     --warning-border: light-dark(#ae272f, #d9545c);
+    --alert-note: light-dark(#00699e, #63b3e0);
+    --alert-tip: light-dark(#00701c, #7fd18b);
+    --alert-important: light-dark(#6655bb, #a99cf0);
+    --alert-warning: light-dark(#855700, #e3b341);
+    --alert-caution: light-dark(#ae272f, #f0868d);
     --key-bg: light-dark(#f3f3f3, #262d32);
     --key-border: light-dark(#bbb, #59646d);
     --syn-ink: light-dark(#333, #d6dade);
@@ -380,8 +385,41 @@ blockquote {
 }
 
 blockquote a,
-.warning a {
+.warning a,
+.alert a {
   color: var(--accent-strong);
+}
+
+/* "> [!TIP]" callouts (layouts/_default/_markup/render-blockquote.html). The
+   title names the type, so the color is not the only difference. */
+.alert {
+  margin: 1.4em 0 1rem;
+  padding: 0.9rem 1.1rem;
+  border-left: 4px solid var(--alert);
+  border-radius: 6px;
+  background-color: var(--quote-bg);
+}
+
+.alert--note { --alert: var(--alert-note); }
+.alert--tip { --alert: var(--alert-tip); }
+.alert--important { --alert: var(--alert-important); }
+.alert--warning { --alert: var(--alert-warning); }
+.alert--caution { --alert: var(--alert-caution); }
+
+.alert > :last-child {
+  margin-bottom: 0;
+}
+
+.alert > .alert__title {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-ui);
+  font-size-adjust: var(--aspect-ui);
+  font-weight: 600;
+  color: var(--alert);
+}
+
+.alert > .alert__title + * {
+  margin-top: 0;
 }
 
 /* Code */
