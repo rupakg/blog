@@ -18,4 +18,4 @@ Over 30+ years of industry experience in architecture, design, development, and 
 
 Active open source contributor, Enterprise Architect, Serverless Advocate, hands-on technologist, API aficionado, hacker, speaker, author and a budding entrepreneur. 
 
-A full profile is available on [LinkedIn](https://www.linkedin.com/in/rupakg/), and all open-source work is available on [Github](https://github.com/rupakg). I share views and opinions with my followers on [Twitter](https://twitter.com/rupakg).
+A full profile is available on [LinkedIn](https://www.linkedin.com/in/rupakg/), and all open-source work is available on [Github](https://github.com/rupakg). I share views and opinions with my followers on [Substack](https://rupakganguly.substack.com/) and [Twitter](https://twitter.com/rupakg).
