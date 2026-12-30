@@ -79,7 +79,7 @@ In `config.toml`; without them the build succeeds but the site is wrong:
 
 - `markup.goldmark.renderer.unsafe`: keeps the HTML embedded in posts.
 - `markup.goldmark.parser.autoHeadingIDType = "blackfriday"`: keeps heading anchors, so shared `#section` links work.
-- `markup.highlight.codeFences = false`: `highlight.js` highlights code, not Hugo.
+- `markup.highlight.noClasses = false`: code gets classes, which `site.css` colors for light and dark. Without it Hugo writes one fixed theme inline.
 - `related.threshold = 50`: the related articles shown under posts.
 - `module.mounts`: reads `static/img` as assets too, so images can be resized. The originals stay published at their own URLs.
 
