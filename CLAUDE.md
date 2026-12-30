@@ -10,6 +10,11 @@ Personal blog for https://rupakganguly.com — a Hugo static site deployed to Gi
 - **Node.js** for cross-posting scripts (Medium, Steem)
 - GitHub Actions builds the site and publishes it to the `rupakg.github.io` repo (see Deployment)
 
+## Git workflow
+
+- Never commit or push directly to `master`. Every change goes on a branch and reaches `master` through a PR.
+- `/hugo-blog new-post` always creates a branch (`post/<slug>`, from `origin/master`) before it creates the post.
+
 ## Docker
 
 All commands must be run inside the Docker container. Build the image first, and again after the `Dockerfile` changes:
@@ -30,8 +35,8 @@ Prefer using the `/hugo-blog` Claude skill for all executions. The skill wraps e
 - `/hugo-blog build` — Build the site for production, as a check. It publishes nothing
 - `/hugo-blog new-post <slug>` — Create a new blog post from archetype
 - `/hugo-blog new-glossary <slug>` — Create a new glossary entry
-- `/hugo-blog crosspost <path>` — Cross-post to Medium (e.g. `/hugo-blog crosspost posts/my-post.md`)
-- `/hugo-blog stop` — Stop the running blog container
+- `/hugo-blog crosspost <path> [dry]` — Cross-post to Medium as a draft (e.g. `/hugo-blog crosspost posts/my-post.md dry`)
+- `/hugo-blog stop` — Stop the dev server and the preview
 
 ### Via Docker directly
 
@@ -39,7 +44,7 @@ Prefer using the `/hugo-blog` Claude skill for all executions. The skill wraps e
 - `docker run --rm -v $(pwd):/site blog hugo` — Build the site for production into `public/` (ignored by git)
 - `docker run --rm -v $(pwd):/site blog hugo new posts/my-post.md` — Create a new blog post from archetype
 - `docker run --rm -v $(pwd):/site blog hugo new glossary/my-glossary.md` — Create a new glossary entry
-- `docker run --rm blog npm run crosspost -- medium --path="posts/my-post.md"` — Cross-post to Medium (add `dry` before `--path` for dry run)
+- `docker run --rm -v $(pwd)/content:/site/content blog npm run crosspost -- medium --path="posts/my-post.md"` — Cross-post to Medium (add `dry` before `--path` for dry run)
 - `docker stop $(docker ps -q --filter ancestor=blog)` — Stop the running blog container
 
 ## Content Structure
