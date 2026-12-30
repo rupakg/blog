@@ -1013,6 +1013,18 @@ html {
   text-align: right;
 }
 
+.copyright__built {
+  white-space: nowrap;
+}
+
+/* One line wherever it fits. Left to wrap, Chrome sometimes makes the box a
+   pixel too narrow and drops the last word. */
+@media (min-width: 32em) {
+  .copyright {
+    white-space: nowrap;
+  }
+}
+
 .img--circle {
   border-radius: 50%;
 }
