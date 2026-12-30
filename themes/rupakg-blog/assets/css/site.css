@@ -1868,6 +1868,12 @@ ul.pagination {
   margin-right: 0.4em;
 }
 
+/* The GitHub icon is drawn large for the footer; here it matches the others */
+.tile__links .icon--lg {
+  font-size: 1em;
+  vertical-align: -0.125em;
+}
+
 .tiles--talks {
   margin-top: 1.5rem;
 }
