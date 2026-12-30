@@ -86,7 +86,7 @@ PNG and JPEG images linked this way are served as WebP, at up to 750px and 1500p
 
 ### Talks and webinars
 
-These pages are lists built from [data/lists/talks.json](data/lists/talks.json) and [data/lists/webinars.json](data/lists/webinars.json), newest first by `date_aired`. Add an entry by copying an existing one.
+These pages are lists built from [data/lists/talks.json](data/lists/talks.json) and [data/lists/webinars.json](data/lists/webinars.json), newest first by `date_aired`. Add an entry by copying an existing one. A talk's `page_url` is its title link and its "Slides" link.
 
 ### Added automatically
 

@@ -1493,6 +1493,10 @@ ul.pagination {
   min-height: 24px;
 }
 
+.tile__links .icon {
+  margin-right: 0.4em;
+}
+
 .tiles--talks {
   margin-top: 1.5rem;
 }
