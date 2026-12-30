@@ -7,7 +7,6 @@
 
 const argv = require('yargs').argv
 const publishToMedium = require('./medium')
-// const publishToSteem = require('./steem')
 const helpers = require('./common')
 
 const publishPosts = async () => {
@@ -17,7 +16,7 @@ const publishPosts = async () => {
   } else {
     // pathsToPosts.push('TODO get from git')
     console.log(
-      `No path specified.\nUsage: npm run crosspost -- (medium|steem) (dry) --path="a/b.md"`
+      `No path specified.\nUsage: npm run crosspost -- medium (dry) --path="a/b.md"`
     )
     return
   }
@@ -53,11 +52,8 @@ const publishPosts = async () => {
   if (parameterlessOptions.length === 0) {
     // publish to all platforms
     await publishToMedium(pathsToPosts)
-    // await publishToSteem(pathsToPosts)
   } else if (parameterlessOptions.some(option => option === 'medium')) {
     await publishToMedium(pathsToPosts, dryRun)
-  } else if (parameterlessOptions.some(option => option === 'steem')) {
-    // await publishToSteem(pathsToPosts, dryRun)
   }
   process.exit()
 }

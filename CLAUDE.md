@@ -7,7 +7,7 @@ Personal blog for https://rupakganguly.com — a Hugo static site deployed to Gi
 ## Tech Stack
 
 - **Hugo** 0.173.2 (version set in the `Dockerfile`) static site generator with the **rupakg-blog** theme (in this repo, at `themes/rupakg-blog/`)
-- **Node.js** for cross-posting scripts (Medium, Steem)
+- **Node.js** for cross-posting scripts (Medium)
 - GitHub Actions builds the site and publishes it to the `rupakg.github.io` repo (see Deployment)
 
 ## Git workflow
@@ -104,7 +104,7 @@ Tag and category pages:
 
 - `.github/workflows/deploy.yml` — Build and publish workflow
 - `config.toml` — Hugo site configuration (theme, menus, social links, analytics)
-- `.env` — Required for cross-posting (Medium/Steem credentials); see `.env.example`
+- `.env` — Required for cross-posting (Medium credentials); see `.env.example`
 
 ## Deployment
 

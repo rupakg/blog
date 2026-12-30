@@ -9,7 +9,6 @@ This [post](https://cmichel.io/how-to-crosspost-to-medium/) describes the whole 
 2. `npm init` to start a npm project
 3. Install the following development dependencies:
     * `npm i --save-dev medium-sdk remark-frontmatter js-yaml to-vfile dotenv`
-    * `npm i --save-dev steem` - only if you need to cross-post to Steem.
 4. Create a copy of the `.env.example` as `.env` file. Add needed env. vars to this file. Make sure to add `.env` file to the `.gitignore` file.
 
 ## Cross post to Medium
