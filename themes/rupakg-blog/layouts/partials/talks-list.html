@@ -1,6 +1,6 @@
-{{/* The title link covers the tile; the video and code links are stacked over it */}}
+{{/* The title is not a link: the slides, video and code links are at the foot */}}
 <article class="tile">
-  <h2 class="tile__title"><a href="{{ .page_url }}" target="_blank">{{ .title }}</a></h2>
+  <h2 class="tile__title">{{ .title }}</h2>
   {{ with .thumbnail_url }}<img class="tile__thumb" src="{{ . }}" alt="First slide of {{ $.title }}" width="640" height="480" loading="lazy">{{ end }}
   {{ with .subtitle }}<p class="tile__subtitle">{{ . }}</p>{{ end }}
   {{ with .description }}<p class="tile__text">{{ . }}</p>{{ end }}
