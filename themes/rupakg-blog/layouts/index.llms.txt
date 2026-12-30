@@ -1,0 +1,33 @@
+{{- /* /llms.txt: the site's pages for AI tools, in the https://llmstxt.org format.
+       Each line is a page's title, address and description (or the start of
+       its summary when it has none). */ -}}
+# {{ .Site.Title }}
+
+> {{ .Site.Params.meta.description }}
+
+## Posts
+{{ range where .Site.RegularPages "Section" "posts" }}
+{{ partial "inline/llms-line.html" . }}
+{{- end }}
+
+## Glossary
+{{ range where .Site.RegularPages "Section" "glossary" }}
+{{ partial "inline/llms-line.html" . }}
+{{- end }}
+
+## Optional
+{{ range slice "about" "talks" "webinars" }}
+{{- with site.GetPage . }}
+{{ partial "inline/llms-line.html" . }}
+{{- end }}
+{{- end }}
+
+{{- define "_partials/inline/llms-line.html" -}}
+  {{- $text := .Description -}}
+  {{- if and (not $text) .IsPage -}}
+    {{- $text = .Summary | plainify | htmlUnescape | truncate 200 -}}
+  {{- end -}}
+  {{- $title := partial "title.html" . | plainify | htmlUnescape -}}
+  - [{{ replaceRE `([\[\]])` `\$1` $title }}]({{ .Permalink }})
+  {{- with $text }}: {{ replaceRE `\s+` " " . | strings.TrimSpace | htmlUnescape | safeHTML }}{{ end -}}
+{{- end -}}
