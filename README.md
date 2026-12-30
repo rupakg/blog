@@ -90,7 +90,7 @@ These pages are lists built from [data/lists/talks.json](data/lists/talks.json) 
 
 ### Added automatically
 
-Reading time, related posts, previous and next links, comments (Disqus), the newsletter sign-up, RSS feeds, a sitemap, [llms.txt](https://rupakganguly.com/llms.txt) (the posts and glossary with their descriptions, for AI tools), and a light or dark theme that follows the system, with a switch.
+Reading time, related posts, previous and next links, comments (Disqus), the newsletter sign-up, RSS feeds, a sitemap, [llms.txt](https://rupakganguly.com/llms.txt) (the posts, glossary, talks and webinars with their descriptions, for AI tools), and a light or dark theme that follows the system, with a switch.
 
 ## Test
 
