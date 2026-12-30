@@ -19,7 +19,6 @@
     "medium-sdk": ">=0.0.4",
     "remark": "^9.0.0",
     "remark-frontmatter": "^1.2.1",
-    "steem": ">=0.7.6",
     "to-vfile": ">=6.0.0",
     "yargs": ">=13.3.0"
   },
