@@ -903,9 +903,12 @@ html {
   letter-spacing: 0.06em;
 }
 
-.sitefoot .menu-list a {
-  display: inline-block;
-  padding-block: 0.3rem;
+/* The empty middle column keeps the spacing. It is dropped where the columns
+   no longer fit side by side. */
+@media (width < 56em) {
+  .sitefoot__spacer {
+    display: none;
+  }
 }
 
 .site__title {
@@ -989,10 +992,6 @@ html {
 }
 
 @media (pointer: coarse) {
-  .sitefoot .menu-list a {
-    padding-block: 0.6rem;
-  }
-
   .social a {
     min-width: 44px;
     min-height: 44px;
