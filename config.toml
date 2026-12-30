@@ -31,6 +31,16 @@ enableEmoji = true
 [markup.highlight]
   noClasses = false
 
+# /llms.txt, from the theme's layouts/index.llms.txt. "outputs" replaces the
+# home page's defaults, so those are listed too.
+[outputFormats.llms]
+  mediaType = "text/plain"
+  baseName = "llms"
+  isPlainText = true
+  notAlternative = true
+[outputs]
+  home = ["html", "rss", "llms"]
+
 ## Site Settings
 [params]
   author = "Rupak Ganguly"

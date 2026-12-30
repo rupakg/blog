@@ -1,0 +1,54 @@
+{{- /* /llms.txt: the site's pages for AI tools, in the https://llmstxt.org format.
+       Each line is a page's title, address and description (or the start of
+       its summary when it has none). Talks and webinars have no pages of their
+       own: they come from data/lists and link to where each one can be seen. */ -}}
+# {{ .Site.Title }}
+
+> {{ .Site.Params.meta.description }}
+
+## Posts
+{{ range where .Site.RegularPages "Section" "posts" }}
+{{ partial "inline/llms-line.html" . }}
+{{- end }}
+
+## Glossary
+{{ range where .Site.RegularPages "Section" "glossary" }}
+{{ partial "inline/llms-line.html" . }}
+{{- end }}
+
+## Talks
+{{ range sort hugo.Data.lists.talks "date_aired" "desc" }}
+{{ partial "inline/llms-event.html" (dict "event" . "list" "talks/") }}
+{{- end }}
+
+## Webinars
+{{ range sort hugo.Data.lists.webinars "date_aired" "desc" }}
+{{ partial "inline/llms-event.html" (dict "event" . "list" "webinars/") }}
+{{- end }}
+
+## Optional
+{{ range slice "about" "talks" "webinars" }}
+{{- with site.GetPage . }}
+{{ partial "inline/llms-line.html" . }}
+{{- end }}
+{{- end }}
+
+{{- define "_partials/inline/llms-line.html" -}}
+  {{- $text := .Description -}}
+  {{- if and (not $text) .IsPage -}}
+    {{- $text = .Summary | plainify | htmlUnescape | truncate 200 -}}
+  {{- end -}}
+  {{- $title := partial "title.html" . | plainify | htmlUnescape -}}
+  - [{{ replaceRE `([\[\]])` `\$1` $title }}]({{ .Permalink }})
+  {{- with $text }}: {{ replaceRE `\s+` " " . | strings.TrimSpace | htmlUnescape | safeHTML }}{{ end -}}
+{{- end -}}
+
+{{- define "_partials/inline/llms-event.html" -}}
+  {{- $e := .event -}}
+  {{- $m := $e.materials | default dict -}}
+  {{- $url := or $e.page_url $m.video_url $m.slides_url (absURL .list) -}}
+  {{- $text := dateFormat "Jan 2, 2006" $e.date_aired -}}
+  {{- with $e.location }}{{ $text = printf "%s, %s" $text . }}{{ end -}}
+  {{- with or $e.description $e.subtitle }}{{ $text = printf "%s. %s" $text . }}{{ end -}}
+  - [{{ replaceRE `([\[\]])` `\$1` $e.title | safeHTML }}]({{ $url | safeHTML }}): {{ replaceRE `\s+` " " $text | strings.TrimSpace | safeHTML }}
+{{- end -}}

@@ -83,6 +83,8 @@ In `config.toml`; without them the build succeeds but the site is wrong:
 - `related.threshold = 50`: the related articles shown under posts.
 - `module.mounts`: reads `static/img` as assets too, so images can be resized. The originals stay published at their own URLs.
 
+- `outputs.home`: `llms` writes `/llms.txt` from the theme's `layouts/index.llms.txt`. The list replaces Hugo's defaults, so it keeps `html` and `rss`.
+
 On the home page use `.Site.RegularPages` for posts; `.Data.Pages` does not include them all.
 
 Tag and category pages:
