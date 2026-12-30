@@ -1,0 +1,17 @@
+<footer class="sitefoot">
+  <div class="sitefoot__cols">
+    <section>{{ partial "site/about.html" . }}</section>
+    <nav aria-labelledby="sitefoot-explore">
+      <h2 id="sitefoot-explore">Explore</h2>
+      {{ partial "site/menu.html" . }}
+    </nav>
+    <section>
+      <h2>Weekly newsletter</h2>
+      {{ partial "newsletter/substack-signup-form-short.html" . }}
+    </section>
+  </div>
+  <div class="sitefoot__base">
+    {{ partial "site/social.html" . }}
+    {{ partial "site/copyright.html" . }}
+  </div>
+</footer>

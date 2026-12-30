@@ -33,7 +33,8 @@ blockquote,
 ul {
   margin: 0; }
 
-.sidebar {
+.topbar,
+.sitefoot {
   display: none !important; }
 
 .navigation {

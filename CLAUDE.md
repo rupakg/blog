@@ -62,14 +62,16 @@ Prefer using the `/hugo-blog` Claude skill for all executions. The skill wraps e
 ## Layout & Templates
 
 - `themes/rupakg-blog/layouts/_default/baseof.html` — Base page template
-- `themes/rupakg-blog/layouts/partials/` — Reusable components (sidebar, footer, comments, etc.)
+- `themes/rupakg-blog/layouts/partials/` — Reusable components (top bar, footer, comments, etc.)
 - `themes/rupakg-blog/layouts/shortcodes/` — Custom Hugo shortcodes
 - `themes/rupakg-blog/layouts/partials/icons/` — Inline SVG icons (Font Awesome Free), used as `{{ partial "icons/github.html" . }}`
 - `themes/rupakg-blog/layouts/_default/_markup/` — Render hooks (headings get a `#` link, tables get a scrolling box, images become WebP, `> [!TIP]` quotes become callouts)
 - `themes/rupakg-blog/assets/` — Theme CSS and JavaScript, minified and fingerprinted by Hugo
 - `themes/rupakg-blog/static/` — Theme fonts and images, copied as they are
 
-Colors are tokens in `assets/css/site.css`, with a light and a dark value (`light-dark()`). Add new colors there, not inline. The sidebar switch is `assets/js/theme.js`.
+Colors are tokens in `assets/css/site.css`, with a light and a dark value (`light-dark()`). Add new colors there, not inline. The light/dark switch in the top bar is `assets/js/theme.js`.
+
+The top bar is `partials/topbar.html`, the footer `partials/site-footer.html`, and what they contain is in `partials/site/`. `params.search` in `config.toml` shows the search field (search itself is not built). The bar stays on screen; anything else that sticks or scrolls into view must allow for `--bar-height`.
 
 Files in a root-level `layouts/`, `assets/` or `static/` override the theme, so keep theme files in the theme. Post images (`static/img/`) and `static/CNAME` stay at the root.
 

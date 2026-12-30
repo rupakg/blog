@@ -1,0 +1,8 @@
+{{/* Links of the main menu. The caller supplies the <nav> and its name */}}
+{{- $currentPage := . -}}
+<ul class="menu-list">
+  {{- range .Site.Menus.main }}
+  {{/* Current: the page itself (About is a single page), or a page inside the entry's section */}}
+  <li><a href="{{ .URL }}"{{ if eq .URL $currentPage.RelPermalink }} aria-current="page"{{ else if eq .URL (printf "/%s/" $currentPage.Section) }} aria-current="true"{{ end }}>{{ .Name | title }}</a></li>
+  {{- end }}
+</ul>

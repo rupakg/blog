@@ -129,8 +129,9 @@
   --code-comment: #57606a;           /* on --code-bg: 6.00 / 6.5 */
   --border: #e5e5e5;
   --bg: #fff;
-  --sidebar-bg: #47788d;             /* white text: 4.84 / 8.04 */
-  --sidebar-text: #fff;
+  --band-bg: #47788d;                /* top bar and footer, white text: 4.84 / 8.04 */
+  --band-text: #fff;
+  --bar-height: 84px;                /* top bar; 100px from 62em */
   --stripe: #f9f9f9;                 /* odd table rows */
   --quote-bg: #fafafa;
   --important-bg: #fbf8e8;
@@ -187,7 +188,7 @@
     --code-comment: light-dark(#57606a, #9aa7b2);
     --border: light-dark(#e5e5e5, #343d44);
     --bg: light-dark(#fff, #14181b);
-    --sidebar-bg: light-dark(#47788d, #2f5566);
+    --band-bg: light-dark(#47788d, #2f5566);
     --stripe: light-dark(#f9f9f9, #1a1f23);
     --quote-bg: light-dark(#fafafa, #1d2327);
     --important-bg: light-dark(#fbf8e8, #2e2a17);
@@ -236,6 +237,9 @@ html {
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
   margin: 0;
   padding: 0;
   font-family: var(--font-body);
@@ -497,7 +501,7 @@ kbd {
   position: absolute;
   top: 0.5rem;
   left: 0.5rem;
-  z-index: 10;
+  z-index: 30;
   padding: 0.5rem 1rem;
   font-family: var(--font-ui);
   background: var(--bg);
@@ -521,79 +525,428 @@ main:focus {
 
 .content {
   display: block;
+  width: 100%;
   max-width: calc(var(--measure) + 3rem);
   padding-block: 2rem;
 }
 
-/* Sidebar */
+/* Top bar. It stays at the top of the window; headings linked to and the table of
+   contents keep clear of it. */
 
-.sidebar {
-  padding: 2rem 1rem;
-  font-family: var(--font-ui);
-  font-size-adjust: var(--aspect-ui);
-  font-size: 1rem;
-  text-align: center;
-  color: var(--sidebar-text);
-  background-color: var(--sidebar-bg);
+html {
+  scroll-padding-top: var(--bar-height);
 }
 
-.sidebar a {
-  color: var(--sidebar-text);
+.topbar,
+.sitefoot {
+  font-family: var(--font-ui);
+  font-size-adjust: var(--aspect-ui);
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: var(--band-text);
+  background: var(--band-bg);
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  box-shadow: 0 3px 8px rgb(0 0 0 / 0.12);
+}
+
+.topbar a,
+.topbar a:hover,
+.sitefoot a,
+.sitefoot a:hover {
+  color: inherit;
+}
+
+.topbar a,
+.sitefoot a {
   text-decoration: none;
 }
 
-.sidebar a:hover {
+.topbar a:hover,
+.sitefoot a:hover {
   text-decoration: underline;
 }
 
-.sidebar :focus-visible {
-  outline-color: var(--sidebar-text);
+.topbar :focus-visible,
+.sitefoot :focus-visible {
+  outline-color: var(--band-text);
 }
 
-.sidebar-about,
-.sidebar-nav {
-  text-align: center;
+.topbar__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  max-width: 1140px;
+  min-height: var(--bar-height);
+  margin: 0 auto;
+  padding-inline: 0.9rem;
 }
 
-.sidebar .author-image {
-  display: block;
-  margin-top: 4px;
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 44px;
+  margin-right: auto;
+  font-size: 1.15rem;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
-.sidebar-nav {
-  margin: 2rem 0;
-  padding-left: 0;
+.brand img {
+  width: 50px;
+  height: 50px;
+  margin: 0;
+  border: 2px solid var(--band-text);
+  border-radius: 50%;
+}
+
+.topbar__tools {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.search-toggle {
+  font-size: 1.2rem;
+}
+
+.menu-toggle {
+  font-size: 1.4rem;
+}
+
+.menu-list {
+  margin: 0;
+  padding: 0;
   list-style: none;
 }
 
-.sidebar-nav li {
-  display: block;
+.menu-list li {
+  margin: 0;
 }
 
-.sidebar-nav a {
-  display: inline-block;
+/* Narrow: the links are in a popover under the bar */
+.sitenav,
+.searchpanel {
+  position: fixed;
+  inset: calc(var(--bar-height) + 4px) 0.75rem auto;
+  width: auto;
+  margin: 0;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.3);
 }
 
-/* Current section: heavier and underlined, so it does not rely on color */
-.sidebar-nav a[aria-current] {
+.sitenav {
+  max-height: calc(100vh - var(--bar-height) - 1rem);
+  overflow-y: auto;
+  padding: 0.5rem;
+}
+
+/* .topbar in front, to win over the band's focus and link colors */
+.topbar .sitenav :focus-visible,
+.topbar .searchpanel :focus-visible {
+  outline-color: var(--focus);
+}
+
+.sitenav a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding-inline: 0.75rem;
+  font-size: 1.05rem;
+  border-radius: 8px;
+}
+
+/* Current section: heavier and marked, so it does not rely on color */
+.topbar .sitenav a[aria-current] {
   font-weight: 700;
+  color: var(--accent-strong);
+  background: var(--accent-wash);
 }
 
-.sidebar-nav a[aria-current] span {
-  border-bottom: 3px solid;
+/* Search, shown when params.search is on */
+.searchfield {
+  display: none;
+}
+
+.searchpanel {
+  padding: 0.75rem;
+}
+
+.searchpanel::backdrop {
+  background: rgb(0 0 0 / 0.35);
+}
+
+.searchfield,
+.searchpanel__field {
+  align-items: center;
+  gap: 0.5rem;
+  padding-inline: 0.9rem;
+  border-radius: 999px;
+}
+
+.searchpanel__field {
+  display: flex;
+  min-height: 48px;
+  font-size: 1.05rem;
+  border: 2px solid var(--accent-ink);
+}
+
+.searchfield input,
+.searchpanel input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  outline: 0;
+}
+
+.searchpanel__field:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 23em) {
+  .topbar__bar {
+    gap: 0.15rem;
+    padding-inline: 0.6rem;
+  }
+
+  .topbar__tools {
+    gap: 0.15rem;
+  }
+
+  .brand {
+    gap: 0.45rem;
+    font-size: 1rem;
+  }
+
+  .brand img {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (min-width: 62em) {
+  :root {
+    --bar-height: 100px;
+  }
+
+  .topbar__bar {
+    gap: 1rem;
+    padding-inline: 1.25rem;
+  }
+
+  .brand {
+    margin-right: 0;
+    font-size: 1.3rem;
+  }
+
+  .brand img {
+    width: 60px;
+    height: 60px;
+  }
+
+  /* The same list, now a row in the bar */
+  .sitenav {
+    display: block;
+    position: static;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    color: inherit;
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .sitenav .menu-list {
+    display: flex;
+    gap: 0.2rem;
+  }
+
+  .sitenav a {
+    min-height: 40px;
+    font-size: inherit;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+  }
+
+  .topbar .sitenav a[aria-current] {
+    color: inherit;
+    background: none;
+    border-bottom-color: var(--band-text);
+  }
+
+  .topbar .sitenav :focus-visible {
+    outline-color: var(--band-text);
+  }
+
+  .topbar__tools {
+    margin-left: auto;
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+
+  .searchpanel {
+    inset: calc(var(--bar-height) + 4px) 0.75rem auto auto;
+    width: 24rem;
+  }
+}
+
+/* The full menu and the wide search field fit together only from here */
+@media (min-width: 72em) {
+  .searchfield {
+    display: flex;
+    width: 14rem;
+    min-height: 42px;
+    background: rgb(0 0 0 / 0.18);
+    border: 1px solid rgb(255 255 255 / 0.55);
+  }
+
+  .searchfield:focus-within {
+    color: var(--heading);
+    background: var(--bg);
+    box-shadow: 0 0 0 3px var(--band-text);
+  }
+
+  .searchfield input::placeholder {
+    color: inherit;
+    opacity: 0.9;
+  }
+
+  .search-toggle {
+    display: none;
+  }
+}
+
+/* Without popover support the links cannot open and close: show them under the name */
+@supports not selector(:popover-open) {
+  .topbar__bar {
+    flex-wrap: wrap;
+  }
+
+  .sitenav {
+    display: block;
+    position: static;
+    order: 1;
+    width: 100%;
+    color: inherit;
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .sitenav .menu-list {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .menu-toggle,
+  .search-toggle,
+  .searchpanel {
+    display: none;
+  }
+
+  .topbar {
+    position: static;
+  }
+}
+
+/* Footer: about, links and newsletter in columns, then the icons and copyright */
+
+.sitefoot {
+  padding: 2.5rem 1.25rem 1.5rem;
+  text-align: center;
+}
+
+.sitefoot__cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.sitefoot h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  color: inherit;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.sitefoot .menu-list a {
+  display: inline-block;
+  padding-block: 0.3rem;
 }
 
 .site__title {
   display: block;
-  margin-bottom: 0.5rem;
-  font-size: 2.75rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
   font-weight: 600;
-  line-height: 1.15;
+}
+
+.site-about__photo {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto;
 }
 
 .site__description {
-  font-size: 1.2rem;
-  font-weight: 300;
+  margin: 0.75rem 0 0;
+  font-size: 0.95rem;
+}
+
+.sitefoot__newsletter {
+  border: 1px solid var(--band-bg);
+  border-radius: 8px;
+}
+
+.sitefoot__base {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  max-width: 1100px;
+  margin: 2rem auto 0;
+  padding-top: 1rem;
+  border-top: 1px solid rgb(255 255 255 / 0.3);
+}
+
+@media (min-width: 40em) {
+  .sitefoot__base {
+    justify-content: space-between;
+  }
 }
 
 /* Inline icons, from partials/icons */
@@ -627,9 +980,17 @@ main:focus {
   vertical-align: middle;
 }
 
+.sitefoot .social {
+  font-size: 1.2rem;
+}
+
+.social a {
+  margin-inline: 0.1rem;
+}
+
 @media (pointer: coarse) {
-  .sidebar-nav a {
-    padding-block: 0.5rem;
+  .sitefoot .menu-list a {
+    padding-block: 0.6rem;
   }
 
   .social a {
@@ -639,8 +1000,7 @@ main:focus {
 }
 
 .copyright {
-  text-align: center;
-  font-size: 0.7rem;
+  font-size: 0.95rem;
 }
 
 .img--circle {
@@ -659,16 +1019,6 @@ main:focus {
 .element--center {
   display: block;
   margin-inline: auto;
-}
-
-/* Copyright at the end of the page, where the sidebar's copy is hidden */
-
-.page-footer {
-  padding: 1.5rem;
-  border-top: 1px solid var(--border);
-  font-family: var(--font-ui);
-  font-size-adjust: var(--aspect-ui);
-  color: var(--muted);
 }
 
 /* Pages, posts and lists */
@@ -1424,8 +1774,8 @@ ul.pagination {
     grid-row: 2 / span 30;
     align-self: start;
     position: sticky;
-    top: 1rem;
-    max-height: calc(100vh - 2rem);
+    top: calc(var(--bar-height) + 1rem);
+    max-height: calc(100vh - var(--bar-height) - 2rem);
     overflow-y: auto;
     border: 0;
   }
@@ -1598,17 +1948,10 @@ ul.pagination {
   }
 }
 
-/* The sidebar shows the photo from this width up */
 .about__photo {
   width: 160px;
   height: 160px;
   margin-inline: auto;
-}
-
-@media (min-width: 48em) {
-  .about__photo {
-    display: none;
-  }
 }
 
 .about > p:first-of-type {
@@ -1647,7 +1990,7 @@ body .gist td {
   border: none;
 }
 
-/* Sun/moon switch. Hidden until js/theme.js shows it. The sidebar is dark in
+/* Sun/moon switch. Hidden until js/theme.js shows it. The top bar is dark in
    both modes, so it is white with a dark icon. */
 .theme-switch {
   display: inline-flex;
@@ -1684,7 +2027,7 @@ body .gist td {
   height: 20px;
   font-size: 13px;
   color: #2f5566;
-  background: var(--sidebar-text);
+  background: var(--band-text);
   border-radius: 50%;
   transition: transform 0.2s;
 }
@@ -1702,174 +2045,8 @@ body .gist td {
   display: none;
 }
 
-/* Substack's frame in the menu has its border and background set inline */
-.sidebar-newsletter iframe {
-  border-color: var(--sidebar-bg) !important;
-  background: var(--sidebar-bg) !important;
-}
-
-/* Small screens: compact bar and collapsible menu */
-
-.menu-button {
-  display: none;
-}
-
-@media (max-width: 47.99em) {
-  .sidebar {
-    margin: 0;
-    padding: 0;
-  }
-
-  .sidebar li {
-    padding: 0.1rem 0;
-  }
-
-  .sidebar-about,
-  .sidebar .copyright {
-    display: none;
-  }
-
-  .mobile-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding-block: 0.6rem;
-    text-align: left;
-  }
-
-  .mobile-bar__name {
-    margin-right: auto;
-    font-size: 1.3rem;
-    font-weight: 600;
-  }
-
-  .has-menu-button .menu-button {
-    display: inline-flex;
-    flex-shrink: 0;
-    align-items: center;
-    gap: 0.4rem;
-    min-height: 44px;
-    padding: 0.25rem 0.75rem;
-    font: inherit;
-    color: inherit;
-    background: transparent;
-    border: 1px solid;
-    border-radius: 4px;
-    cursor: pointer;
-  }
-
-  .menu-button::before {
-    content: "";
-    width: 21px;
-    height: 21px;
-    background: url(../img/menu-open.svg) no-repeat center;
-  }
-
-  .menu-button[aria-expanded="true"]::before {
-    background-image: url(../img/menu-close.svg);
-  }
-
-  .has-menu-button:not(.menu-open) .menu-content {
-    display: none;
-  }
-
-  /* Without JavaScript the menu is always open: leave out the newsletter box
-     so the page content is not pushed down */
-  .sidebar:not(.has-menu-button) .sidebar-newsletter {
-    display: none;
-  }
-
-  .sidebar-nav {
-    margin-block: 0.5rem 1rem;
-  }
-
-  .social {
-    padding-bottom: 0.5rem;
-  }
-}
-
-/* Too narrow for the name, switch and Menu with its icon on one line */
-@media (max-width: 22em) {
-  .mobile-bar {
-    gap: 0.6rem;
-  }
-
-  .mobile-bar__name {
-    font-size: 1.15rem;
-  }
-
-  .menu-button::before {
-    display: none;
-  }
-}
-
-/* Larger screens: fixed sidebar */
-
+/* Previous and next post, side by side where there is room */
 @media (min-width: 48em) {
-  .sidebar {
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    width: 18rem;
-    text-align: left;
-    /* scroll when the screen is too short even for the compact spacing */
-    overflow-y: auto;
-    padding-block: min(2rem, 2vh);
-    line-height: 1.4;
-  }
-
-  /* Shrink with the screen height so the footer stays in view */
-  .site__title {
-    margin-bottom: 0;
-    font-size: clamp(1.75rem, 5.5vh, 2.75rem);
-  }
-
-  .img--headshot {
-    width: clamp(4rem, 12vh, 115px);
-    height: clamp(4rem, 12vh, 115px);
-  }
-
-  .sidebar .author-image img {
-    margin-bottom: 0;
-  }
-
-  .site__description {
-    margin-block: min(1.2rem, 1.5vh);
-    font-size: clamp(0.95rem, 2.6vh, 1.2rem);
-  }
-
-  .sidebar-nav {
-    margin-block: min(2rem, 2vh);
-  }
-
-  .sidebar p {
-    margin-block: min(1rem, 1.2vh);
-  }
-
-  .sidebar-sticky {
-    position: absolute;
-    top: 1rem;
-    right: 1rem;
-    left: 1rem;
-  }
-
-  .content {
-    margin-left: 20rem;
-    margin-right: 2rem;
-  }
-
-  .layout-reverse .sidebar {
-    right: 0;
-    left: auto;
-  }
-
-  .layout-reverse .content {
-    margin-left: 2rem;
-    margin-right: 20rem;
-  }
-
   .navigation {
     display: flex;
     justify-content: space-between;
@@ -1881,18 +2058,6 @@ body .gist td {
 
   .navigation a:nth-child(2) {
     margin-top: 0;
-  }
-
-  .mobile-bar__name,
-  .menu-button,
-  .page-footer {
-    display: none;
-  }
-
-  .mobile-bar {
-    position: absolute;
-    top: 0;
-    right: 0.75rem;
   }
 }
 
@@ -1923,7 +2088,8 @@ body .gist td {
 
 @media print {
   .toc,
-  .theme-switch,
+  .topbar,
+  .sitefoot,
   .skip-link {
     display: none;
   }

@@ -5,7 +5,6 @@
 {{ define "content" }}
     <div class="post about">
         <h1>{{ .Title }}</h1>
-        {{/* Only where the sidebar, and so its photo, is hidden */}}
         {{ with .Site.Params.authorimage }}
         <img class="about__photo img--circle" src="{{ . | relURL }}" alt="{{ $.Site.Params.author }}" width="160" height="160">
         {{ end }}

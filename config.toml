@@ -59,7 +59,8 @@ enableEmoji = true
 
   mainSections = ["posts"]
 
-  sidebarSticky = false
+  # Search field and icon in the top bar. Off until search works
+  search = false
 
 # Hero panel on the home page
 [params.hero]
