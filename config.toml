@@ -27,8 +27,9 @@ enableEmoji = true
   unsafe = true
 [markup.goldmark.parser]
   autoHeadingIDType = "blackfriday"
+# Code is highlighted at build time. The colors are in the theme's site.css.
 [markup.highlight]
-  codeFences = false
+  noClasses = false
 
 ## Site Settings
 [params]
@@ -40,8 +41,6 @@ enableEmoji = true
   
   dateformat = "Jan 2, 2006"
 
-  highlightjs = true
-  highlightjsstyle = "github"
   #pygmentsCodeFences = true
 
   relatedPosts = true

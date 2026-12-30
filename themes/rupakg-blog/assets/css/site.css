@@ -453,54 +453,24 @@ pre code {
   color: var(--text);
 }
 
-/* highlight.js "github" theme, with the colors that fail on a tint darkened */
-pre code.hljs {
-  white-space: pre;
-  color: var(--text);
-  background: var(--code-bg);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-}
-
-.hljs .hljs-comment,
-.hljs .hljs-quote,
-.hljs .hljs-meta { color: var(--code-comment); }
-
-.hljs .hljs-number,
-.hljs .hljs-literal,
-.hljs .hljs-variable,
-.hljs .hljs-template-variable,
-.hljs .hljs-tag .hljs-attr { color: var(--syn-teal); }
-
-.hljs .hljs-built_in,
-.hljs .hljs-builtin-name { color: var(--category); }
-
-.hljs .hljs-regexp,
-.hljs .hljs-link { color: var(--syn-green); }
-
-.hljs .hljs-string,
-.hljs .hljs-doctag { color: var(--syn-string); }
-
-.hljs .hljs-title,
-.hljs .hljs-section,
-.hljs .hljs-selector-id { color: var(--syn-title); }
-
-.hljs .hljs-keyword,
-.hljs .hljs-selector-tag,
-.hljs .hljs-subst { color: var(--syn-ink); }
-
-.hljs .hljs-type,
-.hljs .hljs-class .hljs-title { color: var(--syn-type); }
-
-.hljs .hljs-tag,
-.hljs .hljs-name,
-.hljs .hljs-attribute { color: var(--syn-tag); }
-
-.hljs .hljs-symbol,
-.hljs .hljs-bullet { color: var(--syn-symbol); }
-
-.hljs .hljs-addition { background: var(--syn-add-bg); }
-.hljs .hljs-deletion { background: var(--syn-del-bg); }
+/* Syntax colors. Hugo adds the classes (Pygments names) when the site is built.
+   A fence with no language is left plain. */
+.chroma :is(.c, .ch, .cm, .c1, .cs, .cp, .cpf) { color: var(--code-comment); font-style: italic; }
+.chroma :is(.m, .mb, .mf, .mh, .mi, .mo, .il, .kc, .na, .nv, .vc, .vg, .vi) { color: var(--syn-teal); }
+.chroma :is(.nb, .bp) { color: var(--category); }
+.chroma .sr { color: var(--syn-green); }
+.chroma :is(.s, .sa, .sb, .sc, .dl, .sd, .s1, .s2, .se, .sh, .si, .sx) { color: var(--syn-string); }
+.chroma :is(.nf, .fm, .nc, .gh, .gu) { color: var(--syn-title); font-weight: 600; }
+.chroma :is(.k, .kd, .kn, .kp, .kr) { color: var(--syn-ink); font-weight: 600; }
+.chroma .kt { color: var(--syn-type); font-weight: 600; }
+.chroma .nt { color: var(--syn-tag); }
+.chroma .ss { color: var(--syn-symbol); }
+.chroma .gi { background-color: var(--syn-add-bg); }
+.chroma .gd { background-color: var(--syn-del-bg); }
+.chroma .ge { font-style: italic; }
+.chroma .gs { font-weight: 600; }
+/* Lines picked out with {hl_lines=...} */
+.chroma .hl { display: block; background-color: var(--border); }
 
 kbd {
   display: inline-block;

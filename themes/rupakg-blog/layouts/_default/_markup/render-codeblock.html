@@ -1,0 +1,4 @@
+{{- /* Hugo's highlighting, without the tabindex it puts on every block:
+       js/article.js adds one only to a block that scrolls. */ -}}
+{{- $result := transform.HighlightCodeBlock . -}}
+{{- replace $result.Wrapped ` tabindex="0"` "" 1 | safeHTML -}}

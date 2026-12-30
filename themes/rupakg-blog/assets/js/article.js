@@ -15,7 +15,7 @@
       }
     });
   }
-  // After the highlighter and the fonts, which both change widths.
+  // After the fonts, which change widths.
   window.addEventListener('load', markScrollable);
   window.addEventListener('resize', markScrollable);
 

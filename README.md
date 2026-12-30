@@ -32,7 +32,6 @@ Posts and glossary entries start with YAML front matter. `hugo new` fills it in 
 | `draft: true` | Shown by the dev server and preview, never published |
 | `showcomments: false` | No comments on this page |
 | `showpagemeta: false` | No date, reading time or tags on this page |
-| `highlight: false` | No code highlighting on this page |
 | `canonical: {link: "https://..."}` | Canonical URL, for a post first published elsewhere |
 
 Put `<!--more-->` where the summary ends. On a glossary entry, the text above it is shown as the definition.
@@ -66,7 +65,7 @@ PNG and JPEG images linked this way are served as WebP, at up to 750px and 1500p
 
 ### Code, tables and other Markdown
 
-- Fenced code blocks are highlighted in the browser. Name the language after the opening fence.
+- Fenced code blocks are highlighted when the site is built. Name the language after the opening fence; without one the block is plain. `{hl_lines=[2,"4-5"]}` after the language picks out lines.
 - Wide code blocks and tables scroll in their own box.
 - Emoji codes such as `:smile:` work.
 - HTML inside Markdown is kept.
