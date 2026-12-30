@@ -1,0 +1,14 @@
+<footer class="sitefoot">
+  <div class="sitefoot__cols">
+    <section>{{ partial "site/about.html" . }}</section>
+    <div class="sitefoot__spacer"></div>
+    <section>
+      <h2>Latest in AI News Newsletter</h2>
+      {{ partial "newsletter/substack-signup-form-short.html" . }}
+    </section>
+  </div>
+  <div class="sitefoot__base">
+    {{ partial "site/social.html" . }}
+    {{ partial "site/copyright.html" . }}
+  </div>
+</footer>

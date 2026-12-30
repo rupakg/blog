@@ -1,6 +1,6 @@
 <div class="copyright">
   {{ with .Site.Params.copyright }}{{.|safeHTML}}{{ else }}&copy; {{ now.Format "2006"}} {{.Site.Params.author}}.
   <a href="https://creativecommons.org/licenses/by-sa/4.0">Some Rights Reserved</a>.
-  Built with <a href="https://gohugo.io">Hugo</a>.
+  <span class="copyright__built">Built with <a href="https://gohugo.io">Hugo</a>.</span>
   {{end}}
 </div>

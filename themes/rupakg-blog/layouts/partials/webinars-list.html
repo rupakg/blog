@@ -13,7 +13,7 @@
   <p class="tile__links">
     {{ with .materials.video_url }}<a href="{{ . }}" target="_blank">{{ partial "icons/video.html" . }}Video<span class="visually-hidden"> of {{ $.title }}</span></a>{{ end }}
     {{ with .materials.slides_url }}<a href="{{ . }}" target="_blank">{{ partial "icons/slides.html" . }}Slides<span class="visually-hidden"> for {{ $.title }}</span></a>{{ end }}
-    {{ with .materials.source_code }}<a href="{{ . }}" target="_blank">Source code<span class="visually-hidden"> for {{ $.title }}</span></a>{{ end }}
+    {{ with .materials.source_code }}<a href="{{ . }}" target="_blank">{{ partial "icons/github.html" . }}Source code<span class="visually-hidden"> for {{ $.title }}</span></a>{{ end }}
   </p>
   {{ end }}
 </article>

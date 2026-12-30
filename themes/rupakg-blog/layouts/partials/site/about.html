@@ -1,0 +1,9 @@
+<div class="site-about">
+  <span class="site__title">
+    <a href="{{ .Site.BaseURL }}">{{ .Site.Title }}</a>
+  </span>
+  {{ with .Site.Params.authorimage }}
+  <img class="site-about__photo img--circle" src="{{ . | relURL }}" alt="{{ $.Site.Params.author }}" width="80" height="80" loading="lazy">
+  {{ end }}
+  {{ with .Site.Params.description }}<p class="site__description">{{ . }}</p>{{ end }}
+</div>

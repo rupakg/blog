@@ -1,0 +1,38 @@
+<header class="topbar">
+  <div class="topbar__bar">
+    <a class="brand" href="{{ .Site.BaseURL }}">
+      {{ with .Site.Params.authorimage }}<img src="{{ . | relURL }}" alt="" width="60" height="60">{{ end }}
+      {{ .Site.Title }}
+    </a>
+    <!-- A popover opened by the Menu button on narrow screens, a row of links on wide ones -->
+    <nav class="sitenav" id="sitemenu" popover aria-label="Primary">
+      {{ partial "site/menu.html" . }}
+    </nav>
+    <div class="topbar__tools">
+      {{ if .Site.Params.search }}
+      <search class="searchfield">
+        {{ partial "icons/search.html" . }}
+        <input type="search" aria-label="Search posts" placeholder="Search posts…">
+      </search>
+      <button class="tool search-toggle" type="button" popovertarget="searchpanel" aria-label="Search">{{ partial "icons/search.html" . }}</button>
+      {{ end }}
+      <button class="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Dark mode" hidden>
+        <span class="theme-switch__track">
+          <span class="theme-switch__knob">
+            <span class="theme-switch__sun">{{ partial "icons/sun.html" . }}</span>
+            <span class="theme-switch__moon">{{ partial "icons/moon.html" . }}</span>
+          </span>
+        </span>
+      </button>
+      <button class="tool menu-toggle" type="button" popovertarget="sitemenu" aria-label="Menu">{{ partial "icons/bars.html" . }}</button>
+    </div>
+    {{ if .Site.Params.search }}
+    <search class="searchpanel" id="searchpanel" popover>
+      <div class="searchpanel__field">
+        {{ partial "icons/search.html" . }}
+        <input type="search" aria-label="Search posts" placeholder="Search posts…" autofocus>
+      </div>
+    </search>
+    {{ end }}
+  </div>
+</header>

@@ -27,6 +27,9 @@
 	{{ with .Site.Params.social.medium}}
 	&nbsp;<a href="https://medium.com/@{{.}}" rel="me" aria-label="Medium">{{ partial "icons/medium.html" . }}</a>
 	{{ end }}
+	{{ with .Site.Params.social.substack }}
+	&nbsp;<a href="https://{{.}}.substack.com/" rel="me" aria-label="Substack">{{ partial "icons/substack.html" . }}</a>
+	{{ end }}
 	{{ with .Site.Params.social.xing }}
 	&nbsp;<a href="https://www.xing.com/profile/{{.}}" rel="me" aria-label="Xing">{{ partial "icons/xing.html" . }}</a>
 	{{ end }}
