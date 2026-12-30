@@ -363,7 +363,7 @@ And, , we will build the Alexa skill.
 ```
 $ sls alexa build
 ```
-**Note**: You can use the option `--dryRun` to simulate what the command will do intsead of actually doing it.
+**Note**: You can use the option `--dryRun` to simulate what the command will do instead of actually doing it.
 
 ### View the Interaction Model
 

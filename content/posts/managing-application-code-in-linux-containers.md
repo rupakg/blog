@@ -17,7 +17,7 @@ Many developers have heard of Linux containers and Docker. But how do you deploy
 
 Let's go over that in this article, using a very simple yet effective workflow. We'll focus on WordPress, but these principles can be used with Ruby, Python, or even Go applications.
 
-I think most of the time, users need to manage Wordpress for adding/updating plugins, themes etc. Although, the same can be achieved via the WordPress UI, we will use it as a simple use case to demonstrate propogating code changes to the WordPress application.
+I think most of the time, users need to manage Wordpress for adding/updating plugins, themes etc. Although, the same can be achieved via the WordPress UI, we will use it as a simple use case to demonstrate propagating code changes to the WordPress application.
 
 ## Get Panamax
 
@@ -84,7 +84,7 @@ Just accessing the code from within the host VM or within the container, is not 
 
 We can modify the Vagrantfile that Panamax uses to build the host VM, to further share the `wp-content` folder from inside the host VM to the working folder outside on the physical machine i.e. the Mac in my case.
 
-Add the following lines into the Vagrantfile under `~/.panamax`, to create a NFS share mount:
+Add the following lines into the Vagrantfile under `~/.panamax`, to create an NFS share mount:
 
 ```
 Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
@@ -97,7 +97,7 @@ end
 
 For the change in the Vagrantfile to have effect, we need to restart Panamax by running `panamax restart`.
 
-Now, we can edit code in the working folder (`/my/local/path/wp-content` as configured in the Vagrantfile above) on the Mac, to propogate the changes to the shared folder (`/Users/username/src/wordpress/app/wp-content`) on the host VM.
+Now, we can edit code in the working folder (`/my/local/path/wp-content` as configured in the Vagrantfile above) on the Mac, to propagate the changes to the shared folder (`/Users/username/src/wordpress/app/wp-content`) on the host VM.
 
 ### Injecting code into the container
 

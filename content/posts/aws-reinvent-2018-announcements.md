@@ -10,7 +10,7 @@ layout: post
 type:  "post"
 ---
 
-As usual, AWS announced a slew of new services and updates to it's existing services at reInvent 2018. Here are the most significant ones that I am maintaining a list of. I will be updating the list as more services get announced. Werner Vogels is on stage right now announcing new Serverless services and updates.
+As usual, AWS announced a slew of new services and updates to its existing services at reInvent 2018. Here are the most significant ones that I am maintaining a list of. I will be updating the list as more services get announced. Werner Vogels is on stage right now announcing new Serverless services and updates.
 <!--more-->
 
 Updated: 12/21/2018
@@ -32,7 +32,7 @@ Updated: 12/21/2018
 
 **Custom Runtimes**: Bring your own execution environment.
 
-**Lambda Layers**: reusabiliy of code across serverless functions. no duplicated code anymore. versioning code out of box. Includes security.
+**Lambda Layers**: reusability of code across serverless functions. no duplicated code anymore. versioning code out of box. Includes security.
 
 **Nested applications support** for apps in Serverless Application Repository. Package common functionality into modules that can be referenced from other SAM apps.
 

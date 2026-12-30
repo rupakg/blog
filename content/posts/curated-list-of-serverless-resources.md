@@ -37,7 +37,7 @@ I have divided up the content into these broad categories:
 
 #### <a href="https://github.com/nragusa/reinventvideos" target="_blank">Code behind reinventvideos.com</a>
 
-> I decided to take to YouTube to catch up on all of the announcements and deep dive breakout sessions. When searching, I found myself overwhelemd and frustrated with irrelevent search results and outdated content. I just wanted a single spot to browse re:Invent specific videos, and have the ability to quickly and easily find what I was looking for. The website reinventvideos.com was built to solve exactly that problem.
+> I decided to take to YouTube to catch up on all of the announcements and deep dive breakout sessions. When searching, I found myself overwhelmed and frustrated with irrelevant search results and outdated content. I just wanted a single spot to browse re:Invent specific videos, and have the ability to quickly and easily find what I was looking for. The website reinventvideos.com was built to solve exactly that problem.
 
 #### <a href="https://acloud.guru/learn/intro-aws-appsync" target="_blank">Introduction to AWS AppSync</a>
 

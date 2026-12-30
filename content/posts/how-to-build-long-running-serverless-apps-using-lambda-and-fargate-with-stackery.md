@@ -12,7 +12,7 @@ type:  "post"
 
 This is a multi-part blog series that explores building serverless applications with Stackery. In the [first part](https://rupakganguly.com/posts/building-serverless-apps-using-stackery/), we discussed why Stackery is a great platform for visually building and deploying serverless applications on AWS. 
 
-The application we will build is a video processing application that will take a video file dropped into a S3 bucket, along with some user-defined parameters and extract a thumbnail of the specified frame, and store it into another S3 bucket. Since the video processing bit is a long-running process, we will use AWS Fargate to process the video. 
+The application we will build is a video processing application that will take a video file dropped into an S3 bucket, along with some user-defined parameters and extract a thumbnail of the specified frame, and store it into another S3 bucket. Since the video processing bit is a long-running process, we will use AWS Fargate to process the video. 
 <!--more-->
 
 The events of dropping a video file into the S3 bucket and uploading the resulting thumbnail image into another S3 bucket will be captured by our serverless application for raising notifications to us. I have [written about this in a post](https://medium.com/@rupakg/how-to-use-aws-fargate-and-lambda-for-long-running-processes-in-a-serverless-app-c3712e158bb), where I walk through developing the application using AWS Fargate and the Serverless Framework.
@@ -37,7 +37,7 @@ In this post, the second part in the series, we will create the same application
 
 ## Application Flow
 
-Let's review the application design. The diagram below and the steps that follow, describe the overall workflow of the the application we're building.
+Let's review the application design. The diagram below and the steps that follow, describe the overall workflow of the application we're building.
 
 ![Architecture Diagram for processing video to generate thumbnail in AWS ECS using Fargate](https://user-images.githubusercontent.com/8188/34815433-4b277d74-f67f-11e7-83a0-9ac65d630eab.png)
 
@@ -92,7 +92,7 @@ I have the docker image [rupakg/docker-ffmpeg-thumb](https://github.com/rupakg/d
 
 * Login to the AWS Console and go to AWS ECS page and click on Amazon ECR -> Repositories
 * Create a new repository named `docker-ffmpeg-thumb`
-* Click on the new repository that was just created. This screen will list the **Repository URI** which you can use in the following command or you can click on the **View Push Commands** button to view the instrcutions to push the image to ECR.
+* Click on the new repository that was just created. This screen will list the **Repository URI** which you can use in the following command or you can click on the **View Push Commands** button to view the instructions to push the image to ECR.
 
 ```
 $(aws ecr get-login --no-include-email --region us-east-1)
@@ -145,7 +145,7 @@ Let's review what Stackery did for us here. Going back to the repo, you will see
 * `src/triggerOnUploadVideoStackery/package.json`
 * `template.yaml`
 
-Each function is in its own folder and self-sufficient with it's own dependencies. We will explore other ways to structure code in a later post. But, for now it is important to know that you have the flexibility.
+Each function is in its own folder and self-sufficient with its own dependencies. We will explore other ways to structure code in a later post. But, for now it is important to know that you have the flexibility.
 
 The most important file that is the crux of the application is the `template.yaml` file. Note that **Stackery uses AWS SAM under the hood** to create serverless applications. The `template.yaml` file has a wealth of information that describes the components that we added: configuration, required IAM policies and execution roles. 
 
@@ -163,7 +163,7 @@ We will now connect the S3 components to the Lambda function components which wi
 
 Let's commit the changes and look at the diff to see what magic Stackery did! 
 
-You will see a new commit [f231d92](https://github.com/rupakg/sls-video-processing-with-fargate/commit/f231d92f82fa3814abf4ef6f11d148945530bc2e) with the changes that were made. You will notice that just by connecting the S3 objects to thier respective functions, an **Events** section was added to the function in the `template.yaml` file that hooked up the `s3:ObjectCreated:*` and `s3:ObjectRemoved:*` events for the corresponding S3 buckets.
+You will see a new commit [f231d92](https://github.com/rupakg/sls-video-processing-with-fargate/commit/f231d92f82fa3814abf4ef6f11d148945530bc2e) with the changes that were made. You will notice that just by connecting the S3 objects to their respective functions, an **Events** section was added to the function in the `template.yaml` file that hooked up the `s3:ObjectCreated:*` and `s3:ObjectRemoved:*` events for the corresponding S3 buckets.
 
 Note that you can commit your design changes anytime to keep a nice commit log of changes and compare the diffs done to the `template.yaml` file. **Infrastructure as code FTW!!!**
 
@@ -197,7 +197,7 @@ I will implement the above list of things one by one and you can follow along co
 
 ### Connecting the Lambda function to the Fargate Task
 
-One of the toughtest thing to do, is figuring out the set of permissions for access control. Stackery solves it in a very elegant way. Stackery has a concept of connections: **solid wire** and **dotted wire**. We saw an example of solid wire connections earlier, when we connected the S3 buckets with the Lambda functions. 
+One of the toughest things to do, is figuring out the set of permissions for access control. Stackery solves it in a very elegant way. Stackery has a concept of connections: **solid wire** and **dotted wire**. We saw an example of solid wire connections earlier, when we connected the S3 buckets with the Lambda functions. 
 
 Another cool feature of Stackery's integration with git, is that we can take advantage of the usual development workflow of making changes in a feature branch and doing a pull request. Let's see it action.
 
@@ -216,7 +216,7 @@ By doing the above connection, we have achieved the following from the list abov
 * The `triggerOnUploadVideoStackery` Lambda function needs access and permissions to run the Docker ECSTask
 * The `triggerOnUploadVideoStackery` Lambda function also needs to know the details of the Docker ECSTask to run it
 
-Before we move on, make sure to merge your PR, and then on the Dashboard switch back to the `master` branch to be in sync with the lastest code. I love the simplicity of the workflow and the ease of codifying the feature.
+Before we move on, make sure to merge your PR, and then on the Dashboard switch back to the `master` branch to be in sync with the latest code. I love the simplicity of the workflow and the ease of codifying the feature.
 
 #### Connecting the Fargate Task to the output S3 bucket
 
@@ -264,7 +264,7 @@ Stackery involves a two-step deployment process. The solution is first prepared 
 * Build code: compile code for Java and .NET apps
 * Inject Instrumentation: For handling errors centrally through the Stackery Errors resource
 
-If this first-step passes, then the next step is to Deploy. Stackery handles the actual deploy a little differently than other frameworks. The vision is of seperation of concerns. Stackery leads the way till you have the CF template and builds working. It stops at creating a  [CloudFormation Stack Change Set](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html) for all the changes that are made and ready to be executed against an AWS account. 
+If this first-step passes, then the next step is to Deploy. Stackery handles the actual deploy a little differently than other frameworks. The vision is of separation of concerns. Stackery leads the way till you have the CF template and builds working. It stops at creating a  [CloudFormation Stack Change Set](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html) for all the changes that are made and ready to be executed against an AWS account. 
 
 As far as physically executing the changes into AWS, it takes a step back and allows the user to review the changes, choose the proper account and then execute the change set directly via the CloudFormation console. When you hit the Deploy button, Stackery will open the AWS CloudFormation console for you to take over. **That is I feel a great balance in automating building apps but giving the user the final control.**
 
@@ -298,7 +298,7 @@ On [line 21](https://gist.github.com/rupakg/e2f32995a7648db76391ab647c4fc7e7#fil
 
 Now, on [line 201](https://gist.github.com/rupakg/e2f32995a7648db76391ab647c4fc7e7#file-aws-cf-circular-dependency-issue-yml-L201), the bucket resource for the same bucket with Resource Id `objectStore6A12D98C`is being described. And, on [line 221](https://gist.github.com/rupakg/e2f32995a7648db76391ab647c4fc7e7#file-aws-cf-circular-dependency-issue-yml-L221), the `functionF9A32476objectStore3B0DC7B6Permission` resource is under a DependsOn clause. 
 
-The bucket needs the permission to build and the permission references the buclet that it is providing permissions for. This is a classic circular dependency case. AWS has a documented the [issue regarding circular dependency involving Lambda, S3 buckets and CloudFormation](https://aws.amazon.com/premiumsupport/knowledge-center/unable-validate-circular-dependency-cloudformation/), that explain the above issue in further detail.
+The bucket needs the permission to build and the permission references the bucket that it is providing permissions for. This is a classic circular dependency case. AWS has a documented the [issue regarding circular dependency involving Lambda, S3 buckets and CloudFormation](https://aws.amazon.com/premiumsupport/knowledge-center/unable-validate-circular-dependency-cloudformation/), that explain the above issue in further detail.
 
 #### Issue Resolution
 
@@ -475,13 +475,13 @@ Add `AccessControl: PublicRead` to both the S3 objects as follows:
 ...
 ```
 
-Last but not least, let's remove the event `s3:ObjectRemoved:*` from both Lambda functions, so that we don't get our fucntions called when we remove items from the S3 buckets.
+Last but not least, let's remove the event `s3:ObjectRemoved:*` from both Lambda functions, so that we don't get our functions called when we remove items from the S3 buckets.
 
 Raise and merge the [PR](https://github.com/rupakg/sls-video-processing-with-fargate/pull/6) for branch `c6`. Time to deploy and run our application.
 
 ## Running the Application
 
-The lastest version of the application looks like the following:
+The latest version of the application looks like the following:
 
 ![image](https://user-images.githubusercontent.com/8188/47038537-ba1ec380-d14f-11e8-97b3-eaa8b4238d02.png)
 
