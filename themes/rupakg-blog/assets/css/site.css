@@ -793,7 +793,9 @@ html {
     min-height: 40px;
     font-size: inherit;
     white-space: nowrap;
-    border-bottom: 3px solid transparent;
+    /* The same on top as under, where the current page is marked, so the text
+       stays level with the name */
+    border-block: 3px solid transparent;
     border-radius: 0;
   }
 
