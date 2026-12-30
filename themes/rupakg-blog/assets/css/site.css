@@ -1006,8 +1006,11 @@ html {
   }
 }
 
+/* Against the right edge at every width, also when it takes its own line */
 .copyright {
+  margin-left: auto;
   font-size: 0.95rem;
+  text-align: right;
 }
 
 .img--circle {
