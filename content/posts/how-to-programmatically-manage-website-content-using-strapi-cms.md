@@ -559,7 +559,7 @@ We will look at the authenticated APIs i.e. `create`, `update`, and `delete` API
 
 ### Authentication
 
-Before we make any authenticated API calls, we need to `login` by passing the `identifier` (can be username or email) and the `password` of a registered user with Authenticated access. This operation has to be done once till the authentication session expires. The `login` call will return a JWT Token which we will be using in our subsequent autheticated calls.
+Before we make any authenticated API calls, we need to `login` by passing the `identifier` (can be username or email) and the `password` of a registered user with Authenticated access. This operation has to be done once till the authentication session expires. The `login` call will return a JWT Token which we will be using in our subsequent authenticated calls.
 
 Start the app in a terminal window by `npm run develop`. To login, we will make a `curl` call from a new terminal window.
 
@@ -707,7 +707,7 @@ Let's make a `curl` call to see if we can retrieve the Bookshelf content that we
 curl -X GET http://localhost:1337/api/bookshelves
 ```
 
-The successfull response for the above call:
+The successful response for the above call:
 
 ```json
 {

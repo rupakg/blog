@@ -19,7 +19,7 @@ With the advent of the 'micro-services' architecture and the evolving trend for 
 
 ## Overview
 
-Here we look at [Prometheus](http://prometheus.io), and demonstrate its capabilities by using it to monitor [Panamax](http://panamax.io) and its containerized services. Written in Go, Prometheus, is a open-source monitoring service and alerting toolkit build at SoundCloud. It boasts of a variety of [features and components](http://prometheus.io/docs/introduction/overview/) that made it really interesting for me to evaluate it internally at CenturyLink Labs.
+Here we look at [Prometheus](http://prometheus.io), and demonstrate its capabilities by using it to monitor [Panamax](http://panamax.io) and its containerized services. Written in Go, Prometheus is an open-source monitoring service and alerting toolkit build at SoundCloud. It boasts of a variety of [features and components](http://prometheus.io/docs/introduction/overview/) that made it really interesting for me to evaluate it internally at CenturyLink Labs.
 
 ## Architecture
 
@@ -164,7 +164,7 @@ ALERT pmx_down
   DESCRIPTION "{{$labels.instance}} of job {{$labels.job}} has been down for more than 5 minutes."
 ```
 
-Here we are setting up a alert named `pmx_down`, which specifies a condition `up == 0` using the `IF` clause, and the `FOR` clause specifying that the alert will be triggered after 5m that the condition remains true. In other words, if Panamax is down for 5m, this alert will be triggered. The `WITH` clause attaches an additional label of `severity="page"` to the alert. The `SUMMARY` and the `DESCRIPTION` clauses are self-explanatory, but we will soon see that the text in the `SUMMARY` clause is what gets written as the notification text on Hipchat.
+Here we are setting up an alert named `pmx_down`, which specifies a condition `up == 0` using the `IF` clause, and the `FOR` clause specifying that the alert will be triggered after 5m that the condition remains true. In other words, if Panamax is down for 5m, this alert will be triggered. The `WITH` clause attaches an additional label of `severity="page"` to the alert. The `SUMMARY` and the `DESCRIPTION` clauses are self-explanatory, but we will soon see that the text in the `SUMMARY` clause is what gets written as the notification text on Hipchat.
 
 ### Configure AlertManager
 

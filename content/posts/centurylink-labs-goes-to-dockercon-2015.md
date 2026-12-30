@@ -28,7 +28,7 @@ I awoke on Day 2 before my alarm went off, already energized without even a cup 
 
 ![Docker team and CenturyLink Labs team](https://user-images.githubusercontent.com/8188/44746404-46a9ef80-aad8-11e8-9087-6c66055a48cf.png)
 
-*CenturyLink Labs & Docker teams at DockerCon 2015, San Fransisco*
+*CenturyLink Labs & Docker teams at DockerCon 2015, San Francisco*
 
 We were excited to hear more details about the various announcements mentioned during the [Day 1 Keynote](http://blog.docker.com/2015/06/dockercon-2015-keynote-videos/#more-6318), and were especially stoked to see our very own [Lorry.io](https://lorry.io/) project mentioned in the "Thank You to the Ecosystem" slide. Ben Golub shared more insight into Docker's incredible growth stats and ever increasing enterprise adoption trends for Docker.
 
