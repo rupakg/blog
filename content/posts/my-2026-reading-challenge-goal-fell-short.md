@@ -49,7 +49,7 @@ That stuck with me. Instead of getting sad or weighed down by regret, I can do s
 
 I was so intrigued that I went on to read the whole series, all six of them. I started the first in July and finished the last in October. The first and third got 5 stars from me, and the others got 4. No other author came close this year.
 
-> [!NOTE] Has one book or author, inspired you to read everything that came after it?
+> [!NOTE] Has one book or author inspired you to read everything that came after it?
 
 ## My Reading Genres
 
