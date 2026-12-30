@@ -1484,13 +1484,14 @@ ul.pagination {
   font-size: 0.85rem;
 }
 
-/* Above the stretched title link */
 .tile__links a {
-  position: relative;
-  z-index: 1;
   display: inline-flex;
   align-items: center;
   min-height: 24px;
+}
+
+.tile__links .icon {
+  margin-right: 0.4em;
 }
 
 .tiles--talks {
@@ -1502,7 +1503,8 @@ ul.pagination {
   margin-top: 1.5rem;
 }
 
-/* No title link, so the tile is not clickable */
+/* No link covers the tile, so it does not react to the pointer */
+.tiles--talks .tile:hover,
 .tiles--webinars .tile:hover {
   border-color: var(--border);
 }
