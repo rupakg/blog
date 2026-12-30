@@ -905,9 +905,17 @@ html {
 
 /* The empty middle column keeps the spacing. It is dropped where the columns
    no longer fit side by side. */
-@media (width < 56em) {
+.sitefoot__spacer {
+  display: none;
+}
+
+@media (min-width: 62em) {
+  .sitefoot__cols {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .sitefoot__spacer {
-    display: none;
+    display: block;
   }
 }
 
