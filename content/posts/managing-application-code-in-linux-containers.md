@@ -88,10 +88,10 @@ Add the following lines into the Vagrantfile under `~/.panamax`, to create an NF
 
 ```ruby
 Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
-  config.vm.network &quot;private_network&quot;, ip: &quot;x.x.x.x&quot;
-  config.vm.synced_folder &quot;/my/local/path/wp-content&quot;,
-    &quot;/Users/username/src/wordpress/app/wp-content&quot;,
-    id: &quot;core&quot;, nfs: true, mount_options: ['nolock,vers=3,udp']
+  config.vm.network "private_network", ip: "x.x.x.x"
+  config.vm.synced_folder "/my/local/path/wp-content",
+    "/Users/username/src/wordpress/app/wp-content",
+    id: "core", nfs: true, mount_options: ['nolock,vers=3,udp']
 end
 ```
 

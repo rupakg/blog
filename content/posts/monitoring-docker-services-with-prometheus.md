@@ -75,7 +75,7 @@ rule_files:
 
 # A scrape configuration containing exactly one endpoint to scrape:
 scrape_configs:
-# The job name is added as a label `job=&lt;job_name&gt;` to any timeseries scraped from this config.
+# The job name is added as a label `job=<job_name>` to any timeseries scraped from this config.
 
   # Panamax
   - job_name: 'panamax'
@@ -111,7 +111,7 @@ Since in the `prometheus.yml` configuration we specified the target as the cAdvi
 If you looking to capture host and container level metrics, Prometheus also provides a [container-exporter](https://registry.hub.docker.com/u/prom/container-exporter/), that can be run side by side to your other docker services. Many other [exporters and third-party integrations](http://prometheus.io/docs/instrumenting/exporters/) are also provided by Prometheus.
 
 ```bash
-docker run -d **name PROM_CON_EXP \
+docker run -d --name PROM_CON_EXP \
               -p 9104:9104 \
               -v /sys/fs/cgroup:/cgroup \
               -v /var/run/docker.sock:/var/run/docker.sock \
@@ -153,7 +153,7 @@ To configure an alert in Prometheus, we need to create an alert rules file. Crea
 ```text
 ## alert.rules ##
 
-# Alert for any instance that is unreachable for &gt;5 minutes.
+# Alert for any instance that is unreachable for >5 minutes.
 ALERT pmx_down
   IF up == 0
   FOR 5m
@@ -178,7 +178,7 @@ Adding an alert as we did above, sets up Prometheus to trigger an alert when con
 notification_config {
   name: "alertmanager_hipchat"
   hipchat_config {
-    auth_token: "&lt;hipchat_token_here&gt;"
+    auth_token: "<hipchat_token_here>"
     room_id: 123456
     send_resolved: true
   }
@@ -197,7 +197,7 @@ We are setting up a `notification_config` for Hipchat, with some specific keys r
 Now that we have a configuration for the AlertManager, we can run it is as a container service, passing in the `alertmanager.conf` via the `config.file` flag.
 
 ```bash
-docker run -d -p 9093:9093
+docker run -d -p 9093:9093 \
               -v $PWD/alertmanager.conf:/alertmanager.conf \
               prom/alertmanager \
               -config.file=/alertmanager.conf
@@ -206,7 +206,7 @@ And, we can see our container running:
 
 ```text
 CONTAINER ID IMAGE             CREATED         PORTS
-bd947de3d58c prom/alertmanager 22 hours ago    0.0.0.0:9093-&gt;9093/tcp
+bd947de3d58c prom/alertmanager 22 hours ago    0.0.0.0:9093->9093/tcp
 ```
 
 **Note**: We will record the port where the AlertManager is running as we need it in the next section.
@@ -230,7 +230,7 @@ We expose the Prometheus UI at port 9090, and volume mount the local `prometheus
 
 ```text
 CONTAINER ID IMAGE           CREATED          PORTS
-34af30279267 prom/prometheus 22 hours ago     0.0.0.0:9090-&gt;9090/tcp
+34af30279267 prom/prometheus 22 hours ago     0.0.0.0:9090->9090/tcp
 ```
 
 This completes our setup and configuration, resulting in running Prometheus server and the AlertManager, both as container services.
@@ -357,12 +357,12 @@ SQLite version 3.8.5 2014-08-15 22:37:57
 Enter ".help" for usage hints.
 Connected to a transient in-memory database.
 Use ".open FILENAME" to reopen on a persistent database.
-sqlite&gt; .open promdash.sqlite3
-sqlite&gt; .databases
+sqlite> .open promdash.sqlite3
+sqlite> .databases
 seq name file
 **- **************- **********************************************************
 0 main /my/path/prometheus/promdash.sqlite
-sqlite&gt; .exit
+sqlite> .exit
 ```
 
 Now, that we have our database created, we need to configure the database with the schema. Since PromDash is a Rails application, we will just run the db migrations.
@@ -387,7 +387,7 @@ And, we can see our container running:
 
 ```text
 CONTAINER ID IMAGE             CREATED         PORTS
-ee6275f1b625 prom/promdash     22 hours ago    3000/tcp, 0.0.0.0:3000-&gt;4000/tcp
+ee6275f1b625 prom/promdash     22 hours ago    3000/tcp, 0.0.0.0:3000->4000/tcp
 ```
 
 We can now head over to `http://192.168.59.103:4000/` to use the PromDash UI.
