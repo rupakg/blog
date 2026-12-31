@@ -35,6 +35,7 @@ Prefer using the `/hugo-blog` Claude skill for all executions. The skill wraps e
 - `/hugo-blog build` — Build the site for production, as a check. It publishes nothing
 - `/hugo-blog new-post <slug>` — Create a new blog post from archetype
 - `/hugo-blog new-glossary <slug>` — Create a new glossary entry
+- `/hugo-blog ready [path]` — Check a post or glossary entry before deploying it: typos, description, tags, links, structure; also the Hugo version
 - `/hugo-blog crosspost <path> [dry]` — Cross-post to Medium as a draft (e.g. `/hugo-blog crosspost posts/my-post.md dry`)
 - `/hugo-blog stop` — Stop the dev server and the preview
 
@@ -138,6 +139,10 @@ The Docker image's dev server (`hugo server -D --buildFuture`) always renders dr
 ### Docker volume mounts (important)
 
 All `docker run` commands that read or write source files (`dev`, `build`, `new-post`, `new-glossary`) must mount the repo root with `-v $(pwd):/site`. Without it, Hugo operates on the content baked into the image at `docker build` time, not your host edits — new posts silently 404 and don't appear in the index, and production builds silently omit them, even though the command appears to succeed.
+
+## Post checks
+
+`.github/workflows/post-checks.yml` checks the posts and glossary entries a PR adds or changes, with `.claude/skills/hugo-blog/scripts/check-posts.sh` (run it locally the same way). A missing description or a broken internal link fails the PR; the rest, including dead external links, only warns.
 
 ## Testing
 

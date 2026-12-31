@@ -1,7 +1,7 @@
 ---
 name: hugo-blog
-description: Run this Hugo blog's commands in Docker - dev server, PR preview, build check, new post, new glossary entry, Medium cross-post, stop. Use when asked to run, preview or build the blog, or to start a post or glossary entry.
-argument-hint: <dev|preview [PR|branch]|build|new-post <title>|new-glossary <term>|crosspost <path> [dry]|stop>
+description: Run this Hugo blog's commands in Docker - dev server, PR preview, build check, new post, new glossary entry, ready-to-deploy checks, Medium cross-post, stop. Use when asked to run, preview or build the blog, to start a post or glossary entry, or when a post or glossary entry is ready to check, commit, open a PR for or deploy.
+argument-hint: <dev|preview [PR|branch]|build|new-post <title>|new-glossary <term>|ready [path]|crosspost <path> [dry]|stop>
 allowed-tools: Bash
 ---
 
@@ -82,6 +82,12 @@ docker run --rm -v "$(pwd):/site" blog hugo new glossary/<slug>.md
 ```
 
 If on `master`, create a branch before committing it (`glossary/<slug>`).
+
+## ready [path]
+
+Checks a post or glossary entry before it is deployed. Also run it before opening a PR that adds or changes one. With no path, check the files under `content/posts/` and `content/glossary/` that differ from `origin/master`, including new ones.
+
+Read [ready-checks.md](ready-checks.md) and follow it.
 
 ## crosspost <path> [dry]
 
