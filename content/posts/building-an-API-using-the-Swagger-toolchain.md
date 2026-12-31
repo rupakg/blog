@@ -92,7 +92,7 @@ To test our API locally, SwaggerHub can generate server stub code in many langua
 
 A file named `nodejs-server-server-generated.zip` will be downloaded to your local machine. Let's unzip the zip file and review the contents. Here are all the files that came with it:
 
-```
+```text
 ├── nodejs-server-server-generated
 │   ├── README.md
 │   ├── api
@@ -114,13 +114,13 @@ Based on the README file, let's try the following:
 
 To run the server, run:
 
-```
+```bash
 npm start
 ```
 
 To view the Swagger UI interface:
 
-```
+```bash
 open http://localhost:8080/docs
 ```
 ​

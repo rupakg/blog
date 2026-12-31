@@ -25,7 +25,7 @@ My friend Lucas Carlson, took up the challenge and created [Cloving.ai](http://C
 
 > See my article on [Comparing Chat GPT, Gemini, Copilot and Claude AI Chatbots](https://rupakganguly.com/posts/comparing-chatgpt-gemini-copilot-and-claude-ai-chatbots/)
 
-### 🍀 Overview of Cloving.ai
+## 🍀 Overview of Cloving.ai
 
 [Cloving.ai](http://Cloving.ai) is a **cutting-edge, open-source command line tool that seamlessly integrates AI into the developer workflow, enhancing productivity and code quality**.
 

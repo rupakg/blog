@@ -80,7 +80,7 @@ Let’s add some categories and then add the capability to assign the category t
 
 ❌ Even with multiple attempts, Bolt could not fix the following error. It went into a loop showing the same errors and not able to fix the errors.
 
-```
+```text
 Error: A <Select.Item /> must have a value prop that is not an empty string. This is because the Select value can be set to an empty string to clear the selection and show the placeholder.
 ```
 
@@ -88,14 +88,14 @@ Error: A <Select.Item /> must have a value prop that is not an empty string. Thi
 
 Updated the following lines from:
 
-```
+```jsx
 <Select value={value || ''} onValueChange={(val) => onChange(val || null)}>
 ...
 ...
 <SelectItem value="">No category</SelectItem>
 ```
 to
-```
+```jsx
 <Select value={value || ''} onValueChange={(val) => onChange(val === "unassigned" ? null : val)}>
 ...
 ...

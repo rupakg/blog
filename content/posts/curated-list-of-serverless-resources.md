@@ -35,15 +35,15 @@ I have divided up the content into these broad categories:
 
 ## Applications & Tutorials
 
-#### <a href="https://github.com/nragusa/reinventvideos" target="_blank">Code behind reinventvideos.com</a>
+### <a href="https://github.com/nragusa/reinventvideos" target="_blank">Code behind reinventvideos.com</a>
 
 > I decided to take to YouTube to catch up on all of the announcements and deep dive breakout sessions. When searching, I found myself overwhelmed and frustrated with irrelevant search results and outdated content. I just wanted a single spot to browse re:Invent specific videos, and have the ability to quickly and easily find what I was looking for. The website reinventvideos.com was built to solve exactly that problem.
 
-#### <a href="https://acloud.guru/learn/intro-aws-appsync" target="_blank">Introduction to AWS AppSync</a>
+### <a href="https://acloud.guru/learn/intro-aws-appsync" target="_blank">Introduction to AWS AppSync</a>
 
 Learn to make the best use of managed services to build a GraphQL API with AWS AppSync.
 
-#### <a href="https://amplify-workshop.go-aws.com/index.html" target="_blank">Build a Photo-Sharing Web App with AWS Amplify and AWS AppSync</a>
+### <a href="https://amplify-workshop.go-aws.com/index.html" target="_blank">Build a Photo-Sharing Web App with AWS Amplify and AWS AppSync</a>
 
 > In this workshop, we'll use React to build a data-driven web app that lets users upload to shared, secure photo galleries. We'll use AWS AppSync to get up and running quickly with a GraphQL API that backs our data in Amazon DynamoDB. In addition, we'll demonstrate how to use the AWS Amplify library to authenticate users, communicate with our API, and manage photo uploads. Finally, we add in AI-powered object tagging using Amazon Rekognition, allowing users to discover photos without any manual data entry.
 
@@ -51,7 +51,7 @@ Learn to make the best use of managed services to build a GraphQL API with AWS A
 
 ## Workshops
 
-#### <a href="https://github.com/aws-samples/aws-serverless-security-workshop" target="_blank">AWS Serverless Security Workshop</a>
+### <a href="https://github.com/aws-samples/aws-serverless-security-workshop" target="_blank">AWS Serverless Security Workshop</a>
 
 > In this workshop, you will learn techniques to secure a serverless application built with AWS Lambda, Amazon API Gateway and RDS Aurora. We will cover AWS services and features you can leverage to improve the security of a serverless applications in 5 domains: identity & access management, code, data, infrastructure, logging & monitoring.
 
@@ -59,12 +59,12 @@ Learn to make the best use of managed services to build a GraphQL API with AWS A
 
 ## Enterprise Case Studies
 
-#### <a href="https://www.stackery.io/blog/benefit-cosmetics-uses-serverless" target="_blank">How Benefit Cosmetics Uses Serverless</a>
+### <a href="https://www.stackery.io/blog/benefit-cosmetics-uses-serverless" target="_blank">How Benefit Cosmetics Uses Serverless</a>
 
 > “Well, let’s look into this serverless thing.”
 Web monitors and testers are a classic case for serverless. The service needs to be independent of our other infrastructure, run regularly, and NOT be anyone’s full-time job to manage! We didn’t have the time nor people to spend countless hours configuring resources- and really didn’t want to be patching servers to keep it running a year in the future.
 
-#### <a href="https://altkomsoftware.pl/en/blog/azure-functions/" target="_blank">Altkom Software & Consulting's real business usecase</a>
+### <a href="https://altkomsoftware.pl/en/blog/azure-functions/" target="_blank">Altkom Software & Consulting's real business usecase</a>
 
 > We had an idea to try to implement a simple billing in serverless architecture for a customer who sells its services in subscription based model. Customer sends a list of its employees who can use offered services. Based on contract prices for each type of subscription, system calculates fees for each employee. Then it aggregates it to create an invoice. Finally, a PDF printout is generated and sent to customers, together with sms/email notification.
 

@@ -58,7 +58,7 @@ Follow the [instructions](https://docs.agent.ai/mcp-server) at Agent.ai to confi
 You have two options to configure the Agent.ai MCP Server in Claude Desktop:
 
 **NPX Config option**: (I used this option and it works great.)
-```
+```json
 {
   "mcpServers": {
     "agentai": {
@@ -73,7 +73,7 @@ You have two options to configure the Agent.ai MCP Server in Claude Desktop:
 }
 ```
 **Docker Config option**:
-```
+```json
 {
   "mcpServers": {
     "agentai": {
@@ -137,7 +137,7 @@ To enable Developer Mode and look at the logs, do the following:
 
 Looking at the logs, I figured that the above query was working correctly, as I could see the response from the Agent.ai MCP server as shown below:
 
-```
+```text
 {"company":"HUBS"}},"jsonrpc":"2.0","id":12}
 2025-03-13T20:16:14.117Z [info] [agentai] Message from server: 
 {"jsonrpc":"2.0","id":12,"result":{"content":

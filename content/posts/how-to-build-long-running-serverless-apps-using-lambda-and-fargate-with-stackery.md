@@ -94,7 +94,7 @@ I have the docker image [rupakg/docker-ffmpeg-thumb](https://github.com/rupakg/d
 * Create a new repository named `docker-ffmpeg-thumb`
 * Click on the new repository that was just created. This screen will list the **Repository URI** which you can use in the following command or you can click on the **View Push Commands** button to view the instructions to push the image to ECR.
 
-```
+```bash
 $(aws ecr get-login --no-include-email --region us-east-1)
 docker pull rupakg/docker-ffmpeg-thumb
 docker tag rupakg/docker-ffmpeg-thumb:latest <repository-uri>
@@ -117,7 +117,7 @@ And, then we also add some **Environment Variables**, that will be used to custo
 
 The environment variables we added with their initial values are as follows:
 
-```
+```text
 AWS_REGION - us-east-1
 INPUT_VIDEO_FILE_URL - https://s3.amazonaws.com/your-s3-bucket-name/test.mp4
 OUTPUT_S3_PATH - your-s3-bucket-name/your-thumbnail-folder-name
@@ -270,7 +270,7 @@ As far as physically executing the changes into AWS, it takes a step back and al
 
 In the process of executing the change set, AWS CloudFormation will validate the template for errors, runtime issues etc. and rollback the changeset if there are any issues. If everything goes fine, you will see a new Deployment on the Stackery Dashboard.
 
-#### Prepare the app for Deployment
+### Prepare the app for Deployment
 
 We have been iterating over the design of our app and I think it is about time we should try deploying the solution. Although, we have not provided any custom logic to our Lambda functions yet, we would still benefit from trying to deploy the solution at its current form. 
 
@@ -290,7 +290,7 @@ But, alas - **Houston we have a problem!**
 
 The validation for the change set failed. Let's dig in and find out why.
 
-#### Circular Dependency Issue
+### Circular Dependency Issue
 
 If you go down the page into the **Template** section and select the **View processed template** radio button, you will see the fully resolved CF template yaml file. Reviewing the file here are the circular dependencies that is the problem:
 
@@ -300,7 +300,7 @@ Now, on [line 201](https://gist.github.com/rupakg/e2f32995a7648db76391ab647c4fc7
 
 The bucket needs the permission to build and the permission references the bucket that it is providing permissions for. This is a classic circular dependency case. AWS has a documented the [issue regarding circular dependency involving Lambda, S3 buckets and CloudFormation](https://aws.amazon.com/premiumsupport/knowledge-center/unable-validate-circular-dependency-cloudformation/), that explain the above issue in further detail.
 
-#### Issue Resolution
+### Issue Resolution
 
 The problem areas described above correlates to the following block of SAM template code:
 
@@ -511,7 +511,7 @@ If you are interested in the Lambda logs head over to the AWS Lambda console and
 
 The logs for the `triggerOnUploadVideoStackery` function:
 
-```
+```text
 ...
 2018-10-16T18:58:47.329Z	828abf9a-d175-11e8-8f31-a3496c7e476b	A new video file 'bunny_00-03.mp4' was uploaded to 'stackery-249834123825422-objectstore6a12d98c' for processing.
 2018-10-16T18:58:47.329Z	828abf9a-d175-11e8-8f31-a3496c7e476b	Processing file 'https://s3.amazonaws.com/stackery-249834123825422-objectstore6a12d98c/bunny_00-03.mp4' to extract frame from position '00:03' to generate thumbnail 'bunny.png'.
@@ -522,7 +522,7 @@ REPORT RequestId: 828abf9a-d175-11e8-8f31-a3496c7e476b	Duration: 1439.70 ms	Bill
 
 The logs for the `triggerOnThumbnailCreationStackery` function:
 
-```
+```text
 ...
 2018-10-16T18:59:52.206Z	a931c549-d175-11e8-8383-8731cad6c9dd	A new thumbnail file was generated at 'https://s3.amazonaws.com/stackery-249834123825422-objectstore3b0dc7b6/bunny.png'.
 END RequestId: a931c549-d175-11e8-8383-8731cad6c9dd

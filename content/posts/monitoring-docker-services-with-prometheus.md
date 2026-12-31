@@ -58,7 +58,7 @@ In preparation to run Prometheus, we have to create a configuration file named `
 
 `$ mkdir prometheus && cd prometheus && touch prometheus.yml`
 
-```
+```yaml
 ## prometheus.yml ##
 
 global:
@@ -99,7 +99,7 @@ The `global` section describes and overrides some defaults. The `labels` section
 
 If you are already using [cAdvisor](https://github.com/google/cadvisor), version 0.11.0 and above has [Prometheus integration](https://github.com/google/cadvisor/blob/master/docs/prometheus.md). Prometheus can leverage the host and container level metrics exposed by cAdvisor. To see the metrics exposed by cAdvisor, go to:
 
-```
+```text
 # cAdvisor metrics endpoint
 10.0.0.200:3002/metrics
 ```
@@ -110,7 +110,7 @@ Since in the `prometheus.yml` configuration we specified the target as the cAdvi
 
 If you looking to capture host and container level metrics, Prometheus also provides a [container-exporter](https://registry.hub.docker.com/u/prom/container-exporter/), that can be run side by side to your other docker services. Many other [exporters and third-party integrations](http://prometheus.io/docs/instrumenting/exporters/) are also provided by Prometheus.
 
-```
+```bash
 docker run -d **name PROM_CON_EXP \
               -p 9104:9104 \
               -v /sys/fs/cgroup:/cgroup \
@@ -120,7 +120,7 @@ docker run -d **name PROM_CON_EXP \
 
 In this case, the `target_groups` section of the `prometheus.yml` file will have a target that points to the address of the 'container-exporter' like so:
 
-```
+```yaml
 ...
      target_groups:
        - targets: ['10.0.0.200:9104']
@@ -131,7 +131,7 @@ In this case, the `target_groups` section of the `prometheus.yml` file will have
 
 This tells Prometheus to leverage the host and container level metrics exposed by the 'container-exporter' service. To see the metrics exposed by the 'container-exporter' service, go to:
 
-```
+```text
 # 'container-exporter' service metrics endpoint #
 10.0.0.200:9104/metrics
 ```
@@ -150,7 +150,7 @@ To configure an alert in Prometheus, we need to create an alert rules file. Crea
 
 `$ cd prometheus && touch alert.rules`
 
-```
+```text
 ## alert.rules ##
 
 # Alert for any instance that is unreachable for &gt;5 minutes.
@@ -172,7 +172,7 @@ Adding an alert as we did above, sets up Prometheus to trigger an alert when con
 
 `$ cd prometheus && touch alertmanager.conf`
 
-```
+```text
 ## alertmanager.conf ##
 
 notification_config {
@@ -196,7 +196,7 @@ We are setting up a `notification_config` for Hipchat, with some specific keys r
 
 Now that we have a configuration for the AlertManager, we can run it is as a container service, passing in the `alertmanager.conf` via the `config.file` flag.
 
-```
+```bash
 docker run -d -p 9093:9093
               -v $PWD/alertmanager.conf:/alertmanager.conf \
               prom/alertmanager \
@@ -204,7 +204,7 @@ docker run -d -p 9093:9093
 ```
 And, we can see our container running:
 
-```
+```text
 CONTAINER ID IMAGE             CREATED         PORTS
 bd947de3d58c prom/alertmanager 22 hours ago    0.0.0.0:9093-&gt;9093/tcp
 ```
@@ -215,7 +215,7 @@ bd947de3d58c prom/alertmanager 22 hours ago    0.0.0.0:9093-&gt;9093/tcp
 
 With the `prometheus.yml` setup, the metrics endpoint setup, the alert rules setup and the AlertManager configuration setup, we can finally run the Prometheus server as a container service. As soon as the service starts, it will start scraping the metrics, and make it available on the Prometheus UI.
 
-```
+```bash
 docker run -d -p 9090:9090 \
               -v $PWD/prometheus.yml:/etc/prometheus/prometheus.yml \
               -v $PWD/alert.rules:/etc/prometheus/alert.rules \
@@ -228,7 +228,7 @@ We expose the Prometheus UI at port 9090, and volume mount the local `prometheus
 
 **Note**: The IP address `http://192.168.59.103` is my Docker Host address. And, we can see our container running:
 
-```
+```text
 CONTAINER ID IMAGE           CREATED          PORTS
 34af30279267 prom/prometheus 22 hours ago     0.0.0.0:9090-&gt;9090/tcp
 ```
@@ -255,7 +255,7 @@ The above screenshot shows you the metric counters that were picked up by Promet
 
 In the query field, paste the following query, and hit 'Execute'. Then click on the 'Graph' tab, to see the visualization of metrics for `memory_usage_bytes` counter for the PMX_UI container.
 
-```
+```promql
 container_memory_usage_bytes{instance="10.0.0.200:3002",job="panamax", name="PMX_UI"}
 ```
 
@@ -265,7 +265,7 @@ container_memory_usage_bytes{instance="10.0.0.200:3002",job="panamax", name="PMX
 
 Next, click on the 'Add Graph' button, and paste the following query, and hit 'Execute'. Then click on the 'Graph' tab, to see the visualization of metrics for `memory_usage_bytes` counter for the PMX_API container.
 
-```
+```promql
 container_memory_usage_bytes{instance="10.0.0.200:3002",job="panamax", name="PMX_API"}
 ```
 
@@ -275,7 +275,7 @@ container_memory_usage_bytes{instance="10.0.0.200:3002",job="panamax", name="PMX
 
 Next, click on the 'Add Graph' button, and paste the following query, and hit 'Execute'. Then click on the 'Graph' tab, to see the visualization of metrics for `memory_usage_bytes` counter for the WP container. The WP container was actually started by Panamax. Here you can see 5 instances of the WP container starting/stopping at different points in time.
 
-```
+```promql
 container_memory_usage_bytes{instance="10.0.0.200:3002",job="panamax",name="WP"}
 ```
  
@@ -350,7 +350,7 @@ Prometheus also comes with a graphical dashboard named PromDash. Let's setup Pro
 
 PromDash needs a database to store its data, so let's create a local file based Sqlite3 database for simplicity.
 
-```
+```console
 $ cd prometheus
 $ sqlite3
 SQLite version 3.8.5 2014-08-15 22:37:57
@@ -367,7 +367,7 @@ sqlite&gt; .exit
 
 Now, that we have our database created, we need to configure the database with the schema. Since PromDash is a Rails application, we will just run the db migrations.
 
-```
+```bash
 docker run -v $PWD:/tmp/prom \
            -e DATABASE_URL=sqlite3:/tmp/prom/promdash.sqlite3 \
            prom/promdash \
@@ -376,7 +376,7 @@ docker run -v $PWD:/tmp/prom \
 
 And, now that the database is all setup, let's run PromDash UI as a container, on port 4000.
 
-```
+```bash
 docker run -d -p 3000:4000 \
               -v $PWD:/tmp/prom \
               -e DATABASE_URL=sqlite3:/tmp/prom/promdash.sqlite3 \
@@ -385,7 +385,7 @@ docker run -d -p 3000:4000 \
 
 And, we can see our container running:
 
-```
+```text
 CONTAINER ID IMAGE             CREATED         PORTS
 ee6275f1b625 prom/promdash     22 hours ago    3000/tcp, 0.0.0.0:3000-&gt;4000/tcp
 ```
