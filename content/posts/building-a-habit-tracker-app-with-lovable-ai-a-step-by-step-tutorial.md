@@ -1,6 +1,6 @@
 ---
 title: "Building a Habit Tracker App With Lovable AI: A Step-by-Step Tutorial"
-description: "Step-by-step tutorial for building a modern habit-tracking application built with Lovable AI code assistant. A deep-dive and walk through the development process, from initial setup to implementing advanced features, while addressing various technical challenges and improvements along the way."
+description: "Step-by-step tutorial: build a habit tracker app with the Lovable AI code assistant, from setup to scheduling, streaks, bug fixes and a Dockerfile."
 date: 2025-02-14T13:53:04-05:00
 lastmod: 2025-02-14T13:53:04-05:00
 keywords : [ "AI", "ai-development", "coding-assistant", "Lovable", "ai-tools", "Node.js", "Tailwind", "Vite", "React", "Typescript"]

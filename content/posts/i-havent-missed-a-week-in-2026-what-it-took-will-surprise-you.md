@@ -1,8 +1,8 @@
 ---
 title: "I Haven't Missed a Week in 2026. What It Took Will Surprise You"
-description: "51 weekly newsletter issues in 2026, zero skipped weeks. What actually kept the streak alive: flexibility, repetition through automation, and keeping judgment while automating the rest."
-date: 2026-12-24T17:44:08Z
-lastmod: 2026-12-24T17:44:08Z
+description: "52 weekly newsletter issues in 2026 with no skipped weeks: how flexibility, automating the repetitive work and keeping the judgment calls made it last."
+date: 2026-12-25T17:44:08Z
+lastmod: 2026-12-25T17:44:08Z
 keywords:
   [
     "consistency",
@@ -31,7 +31,7 @@ layout: post
 type: "post"
 ---
 
-I've published 51 issues of my newsletter this year. The first one covered the week of January 2nd. The latest covered the week of December 18th. Number 52 is next on the calendar.
+I've published 52 issues of my newsletter this year. The first one covered the week of January 2nd. The latest, number 52, covered the week of December 25th and closed out the year.
 
 Not one week skipped.
 
@@ -39,7 +39,7 @@ I'm not telling you this to brag. I'm telling you because I've started and aband
 
 <!--more-->
 
-![51 weeks. Zero skipped. A grid of 52 weekly cells, 51 shipped and the 52nd marked next.](/img/hero-i-havent-missed-a-week.png)
+![52 weeks. Zero skipped. A grid of 52 weekly cells, all shipped.](/img/hero-i-havent-missed-a-week.png)
 
 ## It Didn't Always Land on Friday
 
@@ -67,7 +67,7 @@ When I started, producing one issue took me three to four hours. Scanning source
 
 So I separated the two. The mechanical steps got automated. The judgment stayed with me, meaning what's worth including, what to cut, and what angle to take. These days, my review takes about 15 minutes.
 
-I'm convinced this is the real reason the streak survived. Willpower is a terrible plan for 51 weeks. A process that costs 15 minutes on a tired night is a plan you can keep.
+I'm convinced this is the real reason the streak survived. Willpower is a terrible plan for 52 weeks. A process that costs 15 minutes on a tired night is a plan you can keep.
 
 If a habit feels heavy, the answer usually isn't more discipline. It's less friction.
 
@@ -108,6 +108,6 @@ None of it is specific to news. If you have a task that repeats every week, the 
 
 I'd love to hear it. Drop me a reply or leave a comment.
 
-And if you want to see what 51 weeks of showing up looks like, my newsletter, [Latest in AI News](https://rupakganguly.substack.com/), lands in your inbox every week with the AI stories worth your time. Subscribe, and I'll keep showing up.
+And if you want to see what 52 weeks of showing up looks like, my newsletter, [Latest in AI News](https://rupakganguly.substack.com/), lands in your inbox every week with the AI stories worth your time. Subscribe, and I'll keep showing up.
 
 If you have questions or feedback, please let me know in the comments below.

@@ -1,6 +1,6 @@
 ---
 title: "Reflections for the Year 2024"
-description: "Reflections for the year 2024"
+description: "Looking back on 2024: gratitude, a promotion and then a layoff, and progress on reading, writing, meditation, Spanish, travel and family life."
 date: 2025-01-04T21:09:47-05:00
 lastmod: 2025-01-04T21:09:47-05:00
 keywords : [ "reflections", "habits", "goals", "goal setting", "journaling", "reading", "writing", "travel"]

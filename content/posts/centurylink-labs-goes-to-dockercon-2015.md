@@ -1,5 +1,6 @@
 ---
 title: "CenturyLink Labs Goes to DockerCon 2015"
+description: "DockerCon 2015 recap from the CenturyLink Labs team: the opening keynote, breakout sessions, announcements from Docker and meeting vendors."
 date: 2015-07-15T13:49:28-04:00
 lastmod: 2015-07-15T13:49:28-04:00
 keywords: [ "docker", "containers", "dockercon", "conference" ]

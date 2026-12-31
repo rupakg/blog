@@ -1,5 +1,6 @@
 ---
 title: "Lorry.io: Pathway to Docker Composable Apps"
+description: "Introducing Lorry.io, an open-source validator, editor and composer that makes it easier to create docker-compose.yml files for Docker Compose apps."
 date: 2015-05-26T13:26:19-04:00
 lastmod: 2015-05-26T13:26:19-04:00
 keywords: [ "docker", "containers", "docker-compose.yml", "development" ]

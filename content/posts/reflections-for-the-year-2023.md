@@ -1,6 +1,6 @@
 ---
 title: "Reflections for the Year 2023"
-description: "Reflections for the Year 2023"
+description: "Looking back on 2023: an acquisition, a new role and a promotion at work, plus personal goals for reading, writing, health, travel and family."
 date: 2023-12-29T14:17:21-05:00
 lastmod: 2023-12-29T14:17:21-05:00
 keywords : [ "reflections", "habits", "goals", "goal setting", "journaling", "reading", "writing", "travel"]

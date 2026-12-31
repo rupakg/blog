@@ -1,6 +1,6 @@
 ---
 title: "AWS reInvent 2018 Announcements"
-description: ""
+description: "AWS re:Invent 2018 announcements: the most significant new services and updates, from serverless and storage to AI/ML, with links to recaps and slides."
 date: 2018-11-29T11:31:26-05:00
 lastmod: 2018-12-21T12:25:26-05:00
 keywords : [ "announcements", "AWS", "reinvent", "serverless"]

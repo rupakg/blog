@@ -1,6 +1,6 @@
 ---
 title: "Exploring AI Assistants: Building a Rails app With Cline AI and Deepseek Model"
-description: ""
+description: "Building a Ruby on Rails app with Devise authentication using Cline AI and the DeepSeek model, with a look at costs, strengths and limitations."
 date: 2025-01-31T14:20:44-05:00
 lastmod: 2025-01-31T14:20:44-05:00
 keywords : [ "ai-development", "Cline", "Deepseek", "coding-assistant", "ai-tools" ]

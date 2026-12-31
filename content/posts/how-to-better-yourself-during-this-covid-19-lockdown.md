@@ -1,6 +1,6 @@
 ---
 title: "How to Better Yourself During This Covid-19 Lockdown"
-description: ""
+description: "Ideas for the Covid-19 lockdown: connect with people, build your online presence, share what you know, read, learn something new and look after yourself."
 date: 2020-05-02T21:18:19-04:00
 lastmod: 2020-05-02T21:18:19-04:00
 keywords : [ "covid-19", "career", "jobs"]

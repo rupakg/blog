@@ -1,6 +1,6 @@
 ---
 title: "I Stopped Writing My Newsletter. An AI System Does It Now."
-description: "I replaced a 3-4 hour weekly newsletter grind with an AI system I designed: a directive, four specialist agents, and a human review step that keeps me in the editorial seat. Here's the 3-layer architecture behind it."
+description: "An AI system I designed cut my weekly newsletter from 3-4 hours to 15 minutes: a directive, four specialist agents and a human review step."
 date: 2026-07-22T01:37:08Z
 lastmod: 2026-07-22T01:37:08Z
 keywords:
