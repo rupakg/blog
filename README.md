@@ -95,7 +95,8 @@ Reading time, related posts, previous and next links, comments (Disqus), the new
 ## Test
 
 ```
-$ npm run dev
+$ docker build -t blog .
+$ docker run -p 1313:1313 -v $(pwd):/site blog
 ```
 
 ## Publish
@@ -168,12 +169,6 @@ Creates `content/posts/my-post-slug.md` from the default archetype.
 ```
 
 Builds into `public/` as a check. It publishes nothing.
-
-### Cross-post to Medium
-
-```
-/hugo-blog crosspost posts/my-post.md
-```
 
 ### Notes
 

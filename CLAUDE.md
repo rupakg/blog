@@ -7,7 +7,6 @@ Personal blog for https://rupakganguly.com — a Hugo static site deployed to Gi
 ## Tech Stack
 
 - **Hugo** 0.173.2 (version set in the `Dockerfile`) static site generator with the **rupakg-blog** theme (in this repo, at `themes/rupakg-blog/`)
-- **Node.js** for cross-posting scripts (Medium)
 - GitHub Actions builds the site and publishes it to the `rupakg.github.io` repo (see Deployment)
 
 ## Git workflow
@@ -36,7 +35,6 @@ Prefer using the `/hugo-blog` Claude skill for all executions. The skill wraps e
 - `/hugo-blog new-post <slug>` — Create a new blog post from archetype
 - `/hugo-blog new-glossary <slug>` — Create a new glossary entry
 - `/hugo-blog ready [path]` — Check a post or glossary entry before deploying it: typos, description, tags, links, structure; also the Hugo version
-- `/hugo-blog crosspost <path> [dry]` — Cross-post to Medium as a draft (e.g. `/hugo-blog crosspost posts/my-post.md dry`)
 - `/hugo-blog stop` — Stop the dev server and the preview
 
 ### Via Docker directly
@@ -45,7 +43,6 @@ Prefer using the `/hugo-blog` Claude skill for all executions. The skill wraps e
 - `docker run --rm -v $(pwd):/site blog hugo` — Build the site for production into `public/` (ignored by git)
 - `docker run --rm -v $(pwd):/site blog hugo new posts/my-post.md` — Create a new blog post from archetype
 - `docker run --rm -v $(pwd):/site blog hugo new glossary/my-glossary.md` — Create a new glossary entry
-- `docker run --rm -v $(pwd)/content:/site/content blog npm run crosspost -- medium --path="posts/my-post.md"` — Cross-post to Medium (add `dry` before `--path` for dry run)
 - `docker stop $(docker ps -q --filter ancestor=blog)` — Stop the running blog container
 
 ## Content Structure
@@ -105,7 +102,6 @@ Tag and category pages:
 
 - `.github/workflows/deploy.yml` — Build and publish workflow
 - `config.toml` — Hugo site configuration (theme, menus, social links, analytics)
-- `.env` — Required for cross-posting (Medium credentials); see `.env.example`
 
 ## Deployment
 
