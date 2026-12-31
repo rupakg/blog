@@ -51,7 +51,7 @@ Learn to make the best use of managed services to build a GraphQL API with AWS A
 
 ## Workshops
 
-### <a href="https://github.com/aws-samples/aws-serverless-security-workshop" target="_blank">AWS Serverless Security Workshop</a>
+**<a href="https://github.com/aws-samples/aws-serverless-security-workshop" target="_blank">AWS Serverless Security Workshop</a>**
 
 > In this workshop, you will learn techniques to secure a serverless application built with AWS Lambda, Amazon API Gateway and RDS Aurora. We will cover AWS services and features you can leverage to improve the security of a serverless applications in 5 domains: identity & access management, code, data, infrastructure, logging & monitoring.
 
@@ -59,12 +59,12 @@ Learn to make the best use of managed services to build a GraphQL API with AWS A
 
 ## Enterprise Case Studies
 
-### <a href="https://www.stackery.io/blog/benefit-cosmetics-uses-serverless" target="_blank">How Benefit Cosmetics Uses Serverless</a>
+**<a href="https://www.stackery.io/blog/benefit-cosmetics-uses-serverless" target="_blank">How Benefit Cosmetics Uses Serverless</a>**
 
 > “Well, let’s look into this serverless thing.”
 Web monitors and testers are a classic case for serverless. The service needs to be independent of our other infrastructure, run regularly, and NOT be anyone’s full-time job to manage! We didn’t have the time nor people to spend countless hours configuring resources- and really didn’t want to be patching servers to keep it running a year in the future.
 
-### <a href="https://altkomsoftware.pl/en/blog/azure-functions/" target="_blank">Altkom Software & Consulting's real business usecase</a>
+**<a href="https://altkomsoftware.pl/en/blog/azure-functions/" target="_blank">Altkom Software & Consulting's real business usecase</a>**
 
 > We had an idea to try to implement a simple billing in serverless architecture for a customer who sells its services in subscription based model. Customer sends a list of its employees who can use offered services. Based on contract prices for each type of subscription, system calculates fees for each employee. Then it aggregates it to create an invoice. Finally, a PDF printout is generated and sent to customers, together with sms/email notification.
 
