@@ -35,15 +35,15 @@ I have divided up the content into these broad categories:
 
 ## Applications & Tutorials
 
-### <a href="https://github.com/nragusa/reinventvideos" target="_blank">Code behind reinventvideos.com</a>
+**<a href="https://github.com/nragusa/reinventvideos" target="_blank">Code behind reinventvideos.com</a>**
 
 > I decided to take to YouTube to catch up on all of the announcements and deep dive breakout sessions. When searching, I found myself overwhelmed and frustrated with irrelevant search results and outdated content. I just wanted a single spot to browse re:Invent specific videos, and have the ability to quickly and easily find what I was looking for. The website reinventvideos.com was built to solve exactly that problem.
 
-### <a href="https://acloud.guru/learn/intro-aws-appsync" target="_blank">Introduction to AWS AppSync</a>
+**<a href="https://acloud.guru/learn/intro-aws-appsync" target="_blank">Introduction to AWS AppSync</a>**
 
 Learn to make the best use of managed services to build a GraphQL API with AWS AppSync.
 
-### <a href="https://amplify-workshop.go-aws.com/index.html" target="_blank">Build a Photo-Sharing Web App with AWS Amplify and AWS AppSync</a>
+**<a href="https://amplify-workshop.go-aws.com/index.html" target="_blank">Build a Photo-Sharing Web App with AWS Amplify and AWS AppSync</a>**
 
 > In this workshop, we'll use React to build a data-driven web app that lets users upload to shared, secure photo galleries. We'll use AWS AppSync to get up and running quickly with a GraphQL API that backs our data in Amazon DynamoDB. In addition, we'll demonstrate how to use the AWS Amplify library to authenticate users, communicate with our API, and manage photo uploads. Finally, we add in AI-powered object tagging using Amazon Rekognition, allowing users to discover photos without any manual data entry.
 
