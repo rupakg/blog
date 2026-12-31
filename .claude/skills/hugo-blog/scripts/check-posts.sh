@@ -17,8 +17,8 @@ if [ "$#" -gt 0 ]; then
 else
   # Committed, uncommitted and new files. A failure here must not look like "nothing to check".
   from=$(git merge-base "$base" HEAD)
-  list=$(git diff --name-only --diff-filter=d "$from" -- content/posts content/glossary
-    git ls-files --others --exclude-standard -- content/posts content/glossary)
+  list=$(git -c core.quotePath=false diff --name-only --diff-filter=d "$from" -- content/posts content/glossary
+    git -c core.quotePath=false ls-files --others --exclude-standard -- content/posts content/glossary)
   while IFS= read -r f; do
     case $f in
       */_index.md) ;;
