@@ -19,7 +19,7 @@ tags:
   [
     "consistency",
     "habits",
-    "newsletters",
+    "newsletter",
     "AI",
     "automation",
     "productivity",

@@ -22,11 +22,13 @@ MAX_IMAGE = 500 * 1024
 # The spelling to use where the site has two, or two words for the same thing.
 PREFERRED = {
     "tags": ["docker", "Strapi", "Agents", "Chatbots", "Development", "DockerCon",
-             "Learnings", "newsletters", "alexa", "ACP"],
-    "categories": ["Business", "DevOps", "Development", "alexa"],
+             "Learnings", "newsletter", "alexa skill", "agentic-commerce-protocol"],
+    "categories": ["Business", "DevOps", "Development", "alexa skill"],
 }
-SAME_AS = {"newsletter": "newsletters", "alexa skill": "alexa",
-           "agentic-commerce-protocol": "ACP"}
+SAME_AS = {
+    "tags": {"newsletters": "newsletter", "alexa": "alexa skill", "acp": "agentic-commerce-protocol"},
+    "categories": {"alexa": "alexa skill"},
+}
 
 # Text the archetypes put in a new file.
 LEFTOVERS = ["A augue nunc lacus", "![header image]()", "*[Photo by ]*",
@@ -113,7 +115,7 @@ def check_terms(path, meta, others):
         for term in sorted({t for t in mine if mine.count(t) > 1}):
             report("WARN", path, 1, f"{kind} '{term}' is listed twice")
         for term in dict.fromkeys(t for t in mine if t):
-            better = SAME_AS.get(term.lower()) or preferred.get(term.lower())
+            better = SAME_AS[field].get(term.lower()) or preferred.get(term.lower())
             same = sorted(u for u in used if u.lower() == term.lower())
             if better:
                 if better != term:
