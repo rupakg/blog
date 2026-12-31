@@ -61,12 +61,12 @@ Next, we will use the [serverless-alexa-skills](https://github.com/marcy-terui/s
 
 Let's install the `serverless-alexa-skills` plugin by running:
 
-```
+```console
 $ sls plugin install -n serverless-alexa-skills
 ```
 This will add the plugin to the plugins section of the `serverless.yml` file:
 
-```
+```yaml
 plugins:
   - serverless-alexa-skills
 ```
@@ -95,7 +95,7 @@ custom:
 
 ### Authenticating with Amazon
 
-```
+```console
 $ sls alexa auth
 ```
 
@@ -107,7 +107,7 @@ This will open the Amazon.com login page in your browser and redirect you to `lo
 
 With the setup done, we can now go ahead and create an Alexa skill. 
 
-```
+```console
 $ sls alexa create --name $YOUR_SKILL_NAME --locale $YOUR_SKILL_LOCALE --type $YOUR_SKILL_TYPE
 ```
 where:
@@ -118,7 +118,7 @@ where:
 
 In our case, to create a new Alexa skill, run:
 
-```
+```console
 $ sls alexa create --name MeetupEvents --locale en-US --type custom
 
 Serverless: [Skill ID] amzn1.ask.skill.xxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxxx
@@ -131,7 +131,7 @@ Under the hood, the plugin uses the [Create Skill API](https://developer.amazon.
 
 The `manifest` can be viewed by running:
 
-```
+```console
 $ sls alexa manifests
 
 Serverless:
@@ -154,7 +154,7 @@ manifest:
 
 In your `serverless.yml` file, add a new `skills` block and paste the `Skill ID` and the `manifest` section into it, as shown below:
 
-```
+```yaml
 custom:
   alexa:
     vendorId: ${env:AMAZON_VENDOR_ID}
@@ -176,7 +176,7 @@ For details, check out the [full specs](https://developer.amazon.com/docs/smapi/
 
 With the new information added, let's update the skill by running:
 
-```
+```console
 $ sls alexa update
 ```
 **Note**: You can use the option `--dryRun` to simulate what the command will do instead of actually doing anything.
@@ -187,7 +187,7 @@ Next up, let's look at building the Interaction model for our skill. Our skill h
 
 Let's add the interaction model for our skill in the `serverless.yml` file, as shown below:
 
-```
+```yaml
         ...
         models:
           en-US:
@@ -212,7 +212,7 @@ Let's add the interaction model for our skill in the `serverless.yml` file, as s
 
 Let's update the skill again by running:
 
-```
+```console
 $ sls alexa update
 ```
 
@@ -228,7 +228,7 @@ You can find the code for the lambda function `meetupHandler` [here](https://git
 
 Once we are done with that we need to reference those Lambda functions in the `serverless.yml` file as shown below:
 
-```
+```yaml
 functions:
   meetupHandler:
     handler: index.meetupHandler
@@ -243,7 +243,7 @@ Now, let's deploy our Alexa Meetup skill app.
 
 The deploy command will zip up the code, and upload it to AWS. Then, it will map the function handler and give us an endpoint (ARN). 
 
-```
+```console
 $ cd sls-meetup-alexa-skill 
 $ sls deploy
 
@@ -280,7 +280,7 @@ Now, we need to get ARN for the Lambda function we just deployed. Go to the [AWS
 
 Grab the ARN and add it to the `manifest` section of the `serverless.yml` file, as shown below:
 
-```
+```yaml
 ...
           apis:
             custom:
@@ -292,7 +292,7 @@ Grab the ARN and add it to the `manifest` section of the `serverless.yml` file, 
 
 We made a lot updates to the `serverless.yml` file. Here is how it looks at the end:
 
-```
+```yaml
 service: sls-meetup-alexa-skill
 
 plugins:
@@ -354,13 +354,13 @@ functions:
 
 We will update the skill again by running:
 
-```
+```console
 $ sls alexa update
 ```
 
 And, , we will build the Alexa skill.
 
-```
+```console
 $ sls alexa build
 ```
 **Note**: You can use the option `--dryRun` to simulate what the command will do instead of actually doing it.
@@ -369,7 +369,7 @@ $ sls alexa build
 
 Now that the skill has been built, we can see the interaction model, as follows:
 
-```
+```console
 $ sls alexa models
 
 Serverless:
@@ -429,7 +429,7 @@ If can debug your skill Lambda functions by looking at the logs right from the t
 
 You can view the AWS CloudWatch logs from the terminal by running:
 
-```
+```console
 $ sls logs -f meetupHandler
 ```
 
@@ -437,13 +437,13 @@ $ sls logs -f meetupHandler
 
 You can delete the Alexa skill, by:
 
-```
+```console
 $ sls alexa delete --id <skill_id>
 ```
 
 and, you can also cleanup the Lambda functions deploys to AWS, by:
 
-```
+```console
 $ sls remove
 ```
 

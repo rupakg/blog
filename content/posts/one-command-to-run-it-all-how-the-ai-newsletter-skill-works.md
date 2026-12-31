@@ -99,7 +99,7 @@ Two markers give you control over the draft without opening any tool other than 
 
 **`[NEW ITEM]`** — place it on its own line with a description and a source URL:
 
-```
+```text
 - [NEW ITEM] OpenAI discontinued Sora video app to refocus on core models and enterprise. Source: https://...
 ```
 
@@ -107,7 +107,7 @@ The writer agent sees that marker, fetches the source URL, reads the article, an
 
 These markers survive file saves. You can add a `[DO NOT PUBLISH]` tag, save the file, go for a walk, come back, and it's still there when you run publish. The system scans for them before doing anything and shows you a report before it proceeds.
 
-```
+```text
 Marker Scan: .tmp/newsletter-writer/newsletter-content-2026-07-18.md
 
 [NEW ITEM] markers found (1):

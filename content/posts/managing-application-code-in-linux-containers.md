@@ -23,7 +23,7 @@ I think most of the time, users need to manage Wordpress for adding/updating plu
 
 If you're on a Mac, installing [Panamax](http://panamax.io) couldn't be easier:
 
-```
+```console
 $ brew install http://download.panamax.io/installer/brew/panamax.rb 
 $ panamax init
 ```
@@ -86,12 +86,12 @@ We can modify the Vagrantfile that Panamax uses to build the host VM, to further
 
 Add the following lines into the Vagrantfile under `~/.panamax`, to create an NFS share mount:
 
-```
+```ruby
 Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
-  config.vm.network &quot;private_network&quot;, ip: &quot;x.x.x.x&quot;
-  config.vm.synced_folder &quot;/my/local/path/wp-content&quot;,
-    &quot;/Users/username/src/wordpress/app/wp-content&quot;,
-    id: &quot;core&quot;, nfs: true, mount_options: ['nolock,vers=3,udp']
+  config.vm.network "private_network", ip: "x.x.x.x"
+  config.vm.synced_folder "/my/local/path/wp-content",
+    "/Users/username/src/wordpress/app/wp-content",
+    id: "core", nfs: true, mount_options: ['nolock,vers=3,udp']
 end
 ```
 
@@ -105,7 +105,7 @@ Before, we can mount a volume to map the host VM path to a container path, we ne
 
 Create a code folder in the Panamax VM host, and put the relevant Wordpress code i.e. the contents of the `wp-content` folder in there. Get into the Panamax host VM by `panamax ssh`, and then execute the command at the terminal:
 
-```
+```console
 $ mkdir -p /home/core/src/wordpress/app
 $ cd /home/core/src/wordpress/app
 $ curl -O http://wordpress.org/wordpress-3.9.1.tar.gz
@@ -147,7 +147,7 @@ I picked one of the responsive themes from the WP Featured gallery named [Vantag
 
 Let's download and copy the theme over to the `wp-content/themes` folder by:
 
-```
+```console
 $ cd /home/core/src/wordpress/app/wp-content/themes
 $ curl -O https://wordpress.org/themes/download/vantage.1.2.zip
 $ unzip vantage.1.2.zip
@@ -156,7 +156,7 @@ $ rm vantage.1.2.zip
 
 Also, we wanted to cleanup the other two themes we don't need, so we will delete the `twentytwelve` and the `twentythirteen` themes by:
 
-```
+```console
 $ cd /home/core/src/wordpress/app/wp-content/themes
 $ rm -rf twentytwelve
 $ rm -rf twentythirteen
@@ -172,7 +172,7 @@ Now, let's look at our Wordpress admin screens:
 
 I picked the [WP Mobile Detector Mobile](http://wordpress.org/plugins/wp-mobile-detector/) plugin to be installed. Let's download and copy the theme over to the `wp-content/plugins` folder by:
 
-```
+```console
 $ cd /home/core/src/wordpress/app/wp-content/plugins
 $ curl -O http://downloads.wordpress.org/plugin/wp-mobile-detector.1.8.zip
 $ unzip wp-mobile-detector.1.8.zip
@@ -181,7 +181,7 @@ $ rm wp-mobile-detector.1.8.zip
 
 Also, we wanted to cleanup the other plugin we don't need, so we will delete the `Hello Dolly` themes by:
 
-```
+```console
 $ cd /home/core/src/wordpress/app/wp-content/plugins
 $ rm -rf hello.php
 ```

@@ -351,7 +351,7 @@ Strapi automatically creates API routes and exposes the content via APIs. Let's 
 
 The general format of the API url is as follows:
 
-```
+```text
 http://localhost:1337/api/{content_type_plural}
 ```
 

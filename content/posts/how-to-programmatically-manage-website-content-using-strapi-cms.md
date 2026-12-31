@@ -667,7 +667,7 @@ The response from the above call is successful:
 
 Let's make a `curl` call to see if we can retrieve the Homepage content that we just created. Since we allowed retrieval calls (find and findOne) to be publicly accessible, we should not require an authenticated call.
 
-```
+```bash
 curl -X GET http://localhost:1337/api/homepage
 ```
 
@@ -703,7 +703,7 @@ curl -X POST http://localhost:1337/api/bookshelves \
 
 Let's make a `curl` call to see if we can retrieve the Bookshelf content that we just created. Since we allowed retrieval calls (find and findOne) to be publicly accessible, we should not require an authenticated call.
 
-```
+```bash
 curl -X GET http://localhost:1337/api/bookshelves
 ```
 
