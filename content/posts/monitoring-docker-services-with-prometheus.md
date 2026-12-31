@@ -360,7 +360,7 @@ Use ".open FILENAME" to reopen on a persistent database.
 sqlite> .open promdash.sqlite3
 sqlite> .databases
 seq name file
-**- **************- **********************************************************
+--- --------------- ----------------------------------------------------------
 0 main /my/path/prometheus/promdash.sqlite
 sqlite> .exit
 ```
