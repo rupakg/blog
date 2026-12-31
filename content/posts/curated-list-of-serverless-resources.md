@@ -47,15 +47,11 @@ Learn to make the best use of managed services to build a GraphQL API with AWS A
 
 > In this workshop, we'll use React to build a data-driven web app that lets users upload to shared, secure photo galleries. We'll use AWS AppSync to get up and running quickly with a GraphQL API that backs our data in Amazon DynamoDB. In addition, we'll demonstrate how to use the AWS Amplify library to authenticate users, communicate with our API, and manage photo uploads. Finally, we add in AI-powered object tagging using Amazon Rekognition, allowing users to discover photos without any manual data entry.
 
-<div align="right"><a href="#exciting-world-of-serverless-computing">go to the top 🔝</a></div>
-
 ## Workshops
 
 **<a href="https://github.com/aws-samples/aws-serverless-security-workshop" target="_blank">AWS Serverless Security Workshop</a>**
 
 > In this workshop, you will learn techniques to secure a serverless application built with AWS Lambda, Amazon API Gateway and RDS Aurora. We will cover AWS services and features you can leverage to improve the security of a serverless applications in 5 domains: identity & access management, code, data, infrastructure, logging & monitoring.
-
-<div align="right"><a href="#exciting-world-of-serverless-computing">go to the top 🔝</a></div>
 
 ## Enterprise Case Studies
 
@@ -68,16 +64,12 @@ Web monitors and testers are a classic case for serverless. The service needs to
 
 > We had an idea to try to implement a simple billing in serverless architecture for a customer who sells its services in subscription based model. Customer sends a list of its employees who can use offered services. Based on contract prices for each type of subscription, system calculates fees for each employee. Then it aggregates it to create an invoice. Finally, a PDF printout is generated and sent to customers, together with sms/email notification.
 
-<div align="right"><a href="#exciting-world-of-serverless-computing">go to the top 🔝</a></div>
-
 ## Blogs & Newsletters
 
 * serverless.com <a href="https://serverless.com/blog/" target="_blank">blog</a> & <a href="https://serverless.curated.co/" target="_blank">newsletter</a>
 * Alex DeBrie's <a href="https://www.alexdebrie.com/" target="_blank">blog</a>
 * Jeremy Daly's <a href="https://www.jeremydaly.com/" target="_blank">blog</a> & <a href="https://www.jeremydaly.com/newsletter/" target="_blank">newsletter</a>
 * ServerlessOps <a href="https://www.serverlessops.io/blog" target="_blank">blog</a>
-
-<div align="right"><a href="#exciting-world-of-serverless-computing">go to the top 🔝</a></div>
 
 ## Books & Publications
 
@@ -99,8 +91,6 @@ Web monitors and testers are a classic case for serverless. The service needs to
   <img width="25%" align="right" style="margin-right: 20px" src="https://images-na.ssl-images-amazon.com/images/I/51APlgPtciL._SX398_BO1,204,203,200_.jpg"><p><b><a href="https://www.amazon.com/Serverless-Architectures-AWS-examples-Lambda/dp/1617293822" target="_blank">Serverless Architectures on AWS (1st Edition)</a> by Peter Sbarski</b></p><p>It teaches you how to build, secure and manage serverless architectures that can power the most demanding web and mobile apps.</p></br>
 </div>
 </br>
-<div align="right"><a href="#exciting-world-of-serverless-computing">go to the top 🔝</a></div>
-
 ## Who to follow
 
 Subscribe to my Twitter [Serverless](https://twitter.com/rupakg/lists/serverless) list.
