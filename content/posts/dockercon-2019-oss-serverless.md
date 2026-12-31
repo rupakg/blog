@@ -1,6 +1,6 @@
 ---
 title: "DockerCon 2019: Opensource Summit Serverless"
-description: ""
+description: "DockerCon 2019 recap: hosting the Open Source Summit serverless panel in San Francisco, with panelists representing the OpenFaaS and Nuclio projects."
 date: 2019-05-06T23:00:20-04:00
 lastmod: 2019-05-06T23:00:20-04:00
 keywords : [ "serverless", "containers", "opensource", "DockerCon", "Docker"]

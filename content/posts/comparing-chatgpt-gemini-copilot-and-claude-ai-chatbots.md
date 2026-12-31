@@ -1,6 +1,6 @@
 ---
 title: "Comparing Chat GPT, Gemini, Copilot and Claude AI Chatbots"
-description: "Introduce and cover an overview of the 4 major AI chat bots - Chat GPT, Gemini, Copilot and Claude, discuss the comparison criteria & their impacts, do a detailed comparison, touch upon their image generation capabilities, illustrate some use cases & best-case scenarios and finally finish off with a section on future developments of the AI chat bots."
+description: "ChatGPT vs Gemini vs Copilot vs Claude: a detailed comparison of the AI chatbots' language, coding, multimodal and image skills, with use cases."
 date: 2024-03-10T14:00:50-04:00
 lastmod: 2024-03-10T14:00:50-04:00
 keywords: ["AI", "chatbots", "GPT", "Gemini", "Copilot", "Claude"]

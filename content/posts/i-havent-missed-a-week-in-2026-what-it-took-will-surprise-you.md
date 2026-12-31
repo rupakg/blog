@@ -1,6 +1,6 @@
 ---
 title: "I Haven't Missed a Week in 2026. What It Took Will Surprise You"
-description: "51 weekly newsletter issues in 2026, zero skipped weeks. What actually kept the streak alive: flexibility, repetition through automation, and keeping judgment while automating the rest."
+description: "51 weekly newsletter issues in 2026 with no skipped weeks: how flexibility, automating the repetitive work and keeping the judgment calls made it last."
 date: 2026-12-24T17:44:08Z
 lastmod: 2026-12-24T17:44:08Z
 keywords:

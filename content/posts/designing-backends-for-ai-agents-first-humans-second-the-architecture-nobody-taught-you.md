@@ -1,6 +1,6 @@
 ---
 title: "Designing Backends for AI Agents First Humans Second - The Architecture Nobody Taught You"
-description: "Most backend APIs were designed for developers — humans who read docs, ask questions, and adapt when something breaks. AI agents can't do any of that. This post walks through the real gaps: undocumented side effects that fool agents into firing live emails in test runs, request-count rate limiting that looks like a DDoS to a bursty agent workflow, and the surprising difference a capability registry makes when an agent needs to plan before it acts. Includes practical patterns like x-side-effects OpenAPI extensions, consumption-based metering, and the A2A protocol — and how Stripe, Twilio, and Google are already building with them."
+description: "Why APIs built for developers break under AI agents: undocumented side effects, request-count rate limits and missing capability discovery, with fixes."
 date: 2026-05-21T00:14:36Z
 lastmod: 2026-05-21T00:14:36Z
 keywords:

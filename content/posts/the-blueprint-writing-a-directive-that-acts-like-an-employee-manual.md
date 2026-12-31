@@ -1,6 +1,6 @@
 ---
 title: "The Blueprint: Writing a Directive That Acts Like an Employee Manual"
-description: "Why 'just ask ChatGPT' fails for repeating workflows, and how a Markdown directive — a permanent employee manual for your AI agents — turns a probabilistic model into a reliable, self-improving system. Part 2 of the AI newsletter automation series."
+description: "Why \"just ask ChatGPT\" fails for repeating workflows, and how a Markdown directive, an employee manual for AI agents, makes the results reliable."
 date: 2026-07-29T14:14:20Z
 lastmod: 2026-07-29T14:14:20Z
 keywords:

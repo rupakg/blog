@@ -1,6 +1,6 @@
 ---
 title: "What is a Workflow Engine and its uses?"
-description: "Learn about workflow engines, different types of workflows, the components of a workflow, their benefits, and how they can be used to solve business process automation."
+description: "What a workflow engine is, its uses and benefits, the sequential, state and rules-driven workflow types, and examples of engines and business processes."
 date: 2023-07-19T08:23:38-04:00
 lastmod: 2023-07-19T08:23:38-04:00
 keywords: ["workflow", "engine", "business", "process", "automation", "rules", "rules engine", "decision rules"]

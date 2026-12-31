@@ -1,6 +1,6 @@
 ---
 title: "Meet the Team: Four AI Agents, One Pipeline"
-description: "Part 3 of the AI newsletter automation series: how four specialist agents — a researcher, writer, publisher, and hero image generator — each own a single job with strict boundaries, and why a human review step in the middle keeps the pipeline honest."
+description: "Four AI agents run my newsletter pipeline: researcher, writer, publisher and hero image maker, each with strict limits and a human review in the middle."
 date: 2026-09-09T15:16:03Z
 lastmod: 2026-09-09T15:16:03Z
 keywords:

@@ -1,5 +1,7 @@
 ---
 title: "Personal Brand"
+description: "Why I am building a personal brand: publishing my writing here and my applications on GitHub, so that work which stayed internal can now be shared."
+keywords: ["personal brand", "writing", "applications", "GitHub"]
 date: 2018-05-01T17:29:17-04:00
 lastmod: 2018-05-01T17:29:17-04:00
 tags : [ "personal"]

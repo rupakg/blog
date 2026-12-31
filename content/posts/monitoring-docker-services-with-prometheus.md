@@ -1,6 +1,6 @@
 ---
 title: "Monitoring Docker Services With Prometheus"
-description: "With the advent of the microservices architecture and the evolving trend for using Docker, monolithic applications are being broken up into smaller and independent services. There is a need to monitor these services around the clock. We look at Prometheus, and demonstrate its capabilities by using it to monitor containerized services."
+description: "Monitor containerized microservices with Prometheus: configure cAdvisor and container-exporter, add alert rules and send notifications with AlertManager."
 date: 2015-07-21T14:08:43-04:00
 lastmod: 2015-07-21T14:08:43-04:00
 keywords : [ "docker", "containers", "prometheus", "development", "monitoring", "microservices", "devops" ]
