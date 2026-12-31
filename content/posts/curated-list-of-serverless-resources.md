@@ -5,7 +5,7 @@ date: 2018-12-25T12:46:08-05:00
 lastmod: 2018-12-25T12:46:08-05:00
 keywords : [ "serverless", "AWS", "case studies", "workshops", "tutorials", "newsletters", "enterprises", "publications"]
 tags : [ "serverless", "AWS", "case studies", "workshops", "tutorials", "newsletters", "enterprises", "publications"]
-categories : [ "development", "resources", "serverless" ]
+categories : [ "Development", "resources", "serverless" ]
 layout: post
 type:  "post"
 ---

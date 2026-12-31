@@ -4,7 +4,7 @@ description: "Exploring the life-cycle and workflow of building an API from scra
 date: 2018-10-03T00:29:37-04:00
 lastmod: 2018-10-03T00:29:37-04:00
 keywords : [ "API", "OpenAPI", "Swagger"]
-tags : [ "API", "OpenAPI", "Swagger", "development"]
+tags : [ "API", "OpenAPI", "Swagger", "Development"]
 categories : [ "API" ]
 layout: post
 type:  "post"

@@ -4,8 +4,8 @@ description: "Explore why Stackery is a great platform and visually building & d
 date: 2018-09-21T14:52:28-04:00
 lastmod: 2018-09-21T14:52:28-04:00
 keywords : [ "serverless", "AWS", "Stackery", "development" ]
-tags : [ "serverless", "AWS", "Stackery", "development" ]
-categories : [ "serverless", "development", "platforms"]
+tags : [ "serverless", "AWS", "Stackery", "Development" ]
+categories : [ "serverless", "Development", "platforms"]
 layout: post
 type:  "post"
 ---

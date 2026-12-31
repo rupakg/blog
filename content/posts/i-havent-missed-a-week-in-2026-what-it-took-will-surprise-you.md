@@ -19,12 +19,11 @@ tags:
   [
     "consistency",
     "habits",
-    "newsletter",
+    "newsletters",
     "AI",
     "automation",
     "productivity",
     "reflections",
-    "AI",
   ]
 categories: ["AI", "Development", "AgenticAI", "Agents", "AIWorkflow"]
 layout: post

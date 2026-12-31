@@ -4,7 +4,7 @@ description: "DockerCon 2019 recap: hosting the Open Source Summit serverless pa
 date: 2019-05-06T23:00:20-04:00
 lastmod: 2019-05-06T23:00:20-04:00
 keywords : [ "serverless", "containers", "opensource", "DockerCon", "Docker"]
-tags : [ "serverless", "containers", "opensource", "DockerCon", "Docker"]
+tags : [ "serverless", "containers", "opensource", "DockerCon", "docker"]
 categories : [ "Talks" ]
 layout: post
 type:  "post"

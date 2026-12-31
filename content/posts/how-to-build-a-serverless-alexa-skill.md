@@ -4,8 +4,8 @@ description: "Building an Alexa skill using serverless for accessing meetups dat
 date: 2018-08-29T17:29:03-04:00
 lastmod: 2018-08-29T17:29:03-04:00
 keywords: [ "serverless", "alexa", "alexa skill", "voice apps" ]
-tags : [ "serverless", "alexa", "alexa skill", "voice apps" ]
-categories : [ "serverless", "alexa skill" ]
+tags : [ "serverless", "alexa", "voice apps" ]
+categories : [ "serverless", "alexa" ]
 layout: post
 type:  "post"
 ---

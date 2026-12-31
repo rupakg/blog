@@ -4,7 +4,7 @@ description: "Agentic Commerce Protocol (ACP) vs computer-use and browser-use: h
 date: 2025-11-01T11:11:08-04:00
 lastmod: 2025-11-01T11:11:08-04:00
 keywords : [ "AI", "ai-development", "AgenticAI", "Agents", "ACP", "agentic-commerce-protocol", "ai-tools", "computer-use", "browser-use" ]
-tags : [ "AI", "ai-development", "AgenticAI", "Agents", "ACP", "agentic-commerce-protocol", "ai-tools", "computer-use", "browser-use" ]
+tags : [ "AI", "ai-development", "AgenticAI", "Agents", "ACP", "ai-tools", "computer-use", "browser-use" ]
 categories : [ "AI", "Development", "AgenticAI", "Agents", "ACP" ]
 layout: post
 type:  "post"

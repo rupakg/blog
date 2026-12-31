@@ -4,7 +4,7 @@ description: "Generate a feature rich web application from scratch and iterative
 date: 2024-12-10T15:00:30-05:00
 lastmod: 2024-12-10T15:00:30-05:00
 keywords : [ "ai-development", "chatbots", "coding-assistant", "agents", "Bolt.new", "ai-tools" ]
-tags : [ "AI", "chatbots", "ai-development", "agents", "Bolt.new", "ai-tools" ]
+tags : [ "AI", "Chatbots", "ai-development", "Agents", "Bolt.new", "ai-tools" ]
 categories : [ "AI", "Development", "Assistants" ]
 layout: post
 type:  "post"

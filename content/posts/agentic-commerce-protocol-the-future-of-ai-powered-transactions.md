@@ -4,7 +4,7 @@ description: "Redefining shopping with AI Agents and instant checkout with Agent
 date: 2025-10-15T13:21:01-04:00
 lastmod: 2025-10-15T13:21:01-04:00
 keywords : [ "AI", "ai-development", "AgenticAI", "Agents", "ACP", "agentic-commerce-protocol", "ai-tools" ]
-tags : [ "AI", "ai-development", "AgenticAI", "Agents", "ACP", "agentic-commerce-protocol", "ai-tools" ]
+tags : [ "AI", "ai-development", "AgenticAI", "Agents", "ACP", "ai-tools" ]
 categories : [ "AI", "Development", "AgenticAI", "Agents", "ACP" ]
 layout: post
 type: "post"
