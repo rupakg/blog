@@ -1,8 +1,8 @@
 ---
 title: "I Haven't Missed a Week in 2026. What It Took Will Surprise You"
 description: "52 weekly newsletter issues in 2026 with no skipped weeks: how flexibility, automating the repetitive work and keeping the judgment calls made it last."
-date: 2026-12-24T17:44:08Z
-lastmod: 2026-12-24T17:44:08Z
+date: 2026-12-25T17:44:08Z
+lastmod: 2026-12-25T17:44:08Z
 keywords:
   [
     "consistency",
