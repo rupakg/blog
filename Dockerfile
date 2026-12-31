@@ -1,4 +1,4 @@
-FROM node:20.15.1-alpine
+FROM alpine:3.25.1
 
 # Install Hugo, checked against the release's checksums
 ARG HUGO_VERSION=0.173.2
@@ -13,9 +13,6 @@ RUN apk add --no-cache wget \
     && rm "$file" "hugo_${HUGO_VERSION}_checksums.txt"
 
 WORKDIR /site
-
-COPY package.json package-lock.json ./
-RUN npm install
 
 COPY . .
 

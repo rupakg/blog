@@ -1,7 +1,7 @@
 ---
 name: hugo-blog
-description: Run this Hugo blog's commands in Docker - dev server, PR preview, build check, new post, new glossary entry, ready-to-deploy checks, Medium cross-post, stop. Use when asked to run, preview or build the blog, to start a post or glossary entry, or when a post or glossary entry is ready to check, commit, open a PR for or deploy.
-argument-hint: <dev|preview [PR|branch]|build|new-post <title>|new-glossary <term>|ready [path]|crosspost <path> [dry]|stop>
+description: Run this Hugo blog's commands in Docker - dev server, PR preview, build check, new post, new glossary entry, ready-to-deploy checks, stop. Use when asked to run, preview or build the blog, to start a post or glossary entry, or when a post or glossary entry is ready to check, commit, open a PR for or deploy.
+argument-hint: <dev|preview [PR|branch]|build|new-post <title>|new-glossary <term>|ready [path]|stop>
 allowed-tools: Bash
 ---
 
@@ -88,18 +88,6 @@ If on `master`, create a branch before committing it (`glossary/<slug>`).
 Checks a post or glossary entry before it is deployed. Also run it before opening a PR that adds or changes one. With no path, check the files under `content/posts/` and `content/glossary/` that differ from `origin/master`, including new ones.
 
 Read [ready-checks.md](ready-checks.md) and follow it.
-
-## crosspost <path> [dry]
-
-`<path>` is relative to `content/`, such as `posts/my-post.md`. Without `dry`, this creates a draft on Medium: only leave `dry` out when the user did not ask for a dry run.
-
-```bash
-docker run --rm -v "$(pwd)/content:/site/content" blog npm run crosspost -- medium dry --path="<path>"
-```
-
-Remove `dry` to post. Mount only `content/`: mounting the whole repo hides the image's `node_modules`.
-
-The script needs the `MEDIUM_*` values from `.env` (see `.env.example`), even for a dry run, and reads them from the image. Without them it fails with `Missing required parameter "clientId"`; tell the user. It exits 0 on some failures, so read the output.
 
 ## stop
 
