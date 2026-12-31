@@ -91,6 +91,7 @@ Web monitors and testers are a classic case for serverless. The service needs to
   <img width="25%" align="right" style="margin-right: 20px" src="https://images-na.ssl-images-amazon.com/images/I/51APlgPtciL._SX398_BO1,204,203,200_.jpg"><p><b><a href="https://www.amazon.com/Serverless-Architectures-AWS-examples-Lambda/dp/1617293822" target="_blank">Serverless Architectures on AWS (1st Edition)</a> by Peter Sbarski</b></p><p>It teaches you how to build, secure and manage serverless architectures that can power the most demanding web and mobile apps.</p></br>
 </div>
 </br>
+
 ## Who to follow
 
 Subscribe to my Twitter [Serverless](https://twitter.com/rupakg/lists/serverless) list.
