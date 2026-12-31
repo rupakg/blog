@@ -4,7 +4,7 @@ description: "Sharing my excitement in joining Docker."
 date: 2019-03-05T15:58:24-04:00
 lastmod: 2019-03-05T15:58:24-04:00
 keywords : [ "Docker", "containers"]
-tags : [ "Docker", "containers"]
+tags : [ "docker", "containers"]
 categories : [ "personal" ]
 layout: post
 type:  "post"

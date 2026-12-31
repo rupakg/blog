@@ -4,8 +4,8 @@ description: "Monitor containerized microservices with Prometheus: configure cAd
 date: 2015-07-21T14:08:43-04:00
 lastmod: 2015-07-21T14:08:43-04:00
 keywords : [ "docker", "containers", "prometheus", "development", "monitoring", "microservices", "devops" ]
-tags : [ "docker", "containers", "prometheus", "development", "monitoring", "microservices", "devops" ]
-categories : [ "docker", "containers", "monitoring", "microservices", "devops" ]
+tags : [ "docker", "containers", "prometheus", "Development", "monitoring", "microservices", "devops" ]
+categories : [ "docker", "containers", "monitoring", "microservices", "DevOps" ]
 layout: post
 type:  "post"
 canonical:

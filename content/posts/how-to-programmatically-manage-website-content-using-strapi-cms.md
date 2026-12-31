@@ -4,7 +4,7 @@ description: "Learn how to create a Strapi CMS app to programmatically create co
 date: 2023-02-26T22:08:42-05:00
 lastmod: 2023-02-26T22:08:42-05:00
 keywords : [ "strapi", "CMS", "content management system", "headless cms", "api"]
-tags : [ "strapi", "CMS", "API"]
+tags : [ "Strapi", "CMS", "API"]
 categories : [ "CMS" ]
 layout: post
 type:  "post"

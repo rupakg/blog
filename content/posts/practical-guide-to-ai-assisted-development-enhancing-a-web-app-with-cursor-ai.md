@@ -4,7 +4,7 @@ description: "A hands-on tutorial that explores using Cursor AI Assistant to enh
 date: 2024-12-17T16:44:43-05:00
 lastmod: 2024-12-17T16:44:43-05:00
 keywords : [ "AI", "chatbots", "development", "agents", "ai-tools", "code-assistants", "ai-development", "CursorAI"]
-tags : [ "AI", "chatbots", "development", "agents", "ai-tools", "code-assistants"]
+tags : [ "AI", "Chatbots", "Development", "Agents", "ai-tools", "code-assistants"]
 categories : [ "AI", "Development", "Assistants" ]
 layout: post
 type:  "post"

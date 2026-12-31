@@ -4,7 +4,7 @@ description: "ChatGPT vs Gemini vs Copilot vs Claude: a detailed comparison of t
 date: 2024-03-10T14:00:50-04:00
 lastmod: 2024-03-10T14:00:50-04:00
 keywords: ["AI", "chatbots", "GPT", "Gemini", "Copilot", "Claude"]
-tags: ["AI", "chatbots"]
+tags: ["AI", "Chatbots"]
 categories: ["AI"]
 layout: post
 type: "post"

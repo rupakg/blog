@@ -4,7 +4,7 @@ description: "DockerCon 2015 recap from the CenturyLink Labs team: the opening k
 date: 2015-07-15T13:49:28-04:00
 lastmod: 2015-07-15T13:49:28-04:00
 keywords: [ "docker", "containers", "dockercon", "conference" ]
-tags : [ "docker", "containers", "dockercon", "conference" ]
+tags : [ "docker", "containers", "DockerCon", "conference" ]
 categories : [ "docker", "containers", "conference" ]
 layout: post
 type:  "post"

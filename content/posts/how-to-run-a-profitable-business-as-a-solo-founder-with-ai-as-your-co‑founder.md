@@ -5,7 +5,7 @@ date: 2025-12-24T16:19:53-05:00
 lastmod: 2025-12-24T16:19:53-05:00
 keywords : [ "AI", "ai-development", "Agent.ai", "AgenticAI", "Agents", "ai-tools", "business", "startups", "SMB" ]
 tags : [ "AI", "ai-development", "Agent.ai", "AgenticAI", "Agents", "ai-tools", "business", "startups", "SMB" ]
-categories : [ "AI", "business", "startups" ]
+categories : [ "AI", "Business", "startups" ]
 layout: post
 type:  "post"
 ---

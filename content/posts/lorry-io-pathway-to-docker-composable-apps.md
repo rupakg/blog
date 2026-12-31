@@ -4,7 +4,7 @@ description: "Introducing Lorry.io, an open-source validator, editor and compose
 date: 2015-05-26T13:26:19-04:00
 lastmod: 2015-05-26T13:26:19-04:00
 keywords: [ "docker", "containers", "docker-compose.yml", "development" ]
-tags : [ "docker", "containers", "development"]
+tags : [ "docker", "containers", "Development"]
 categories : [ "docker", "containers" ]
 layout: post
 type:  "post"

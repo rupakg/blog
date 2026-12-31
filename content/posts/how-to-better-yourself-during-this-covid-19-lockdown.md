@@ -4,7 +4,7 @@ description: "Ideas for the Covid-19 lockdown: connect with people, build your o
 date: 2020-05-02T21:18:19-04:00
 lastmod: 2020-05-02T21:18:19-04:00
 keywords : [ "covid-19", "career", "jobs"]
-tags : [ "learnings", "career", "jobs"]
+tags : [ "Learnings", "career", "jobs"]
 categories : [ "personal", "resources" ]
 layout: post
 type:  "post"

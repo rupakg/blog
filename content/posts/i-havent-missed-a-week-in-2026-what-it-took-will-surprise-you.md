@@ -24,7 +24,6 @@ tags:
     "automation",
     "productivity",
     "reflections",
-    "AI",
   ]
 categories: ["AI", "Development", "AgenticAI", "Agents", "AIWorkflow"]
 layout: post

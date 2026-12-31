@@ -5,7 +5,7 @@ date: 2018-10-16T16:09:02-04:00
 lastmod: 2018-10-16T16:09:02-04:00
 keywords : [ "serverless", "AWS", "Fargate", "AWS Fargate", "Lambda", "long-running", "Stackery", "S3", "Docker", "ECS"]
 tags : [ "serverless", "Fargate", "long-running", "Stackery", "video processing", "thumbnail generation"]
-categories : [ "development", "serverless", "platforms", "docker" ]
+categories : [ "Development", "serverless", "platforms", "docker" ]
 layout: post
 type:  "post"
 ---

@@ -4,7 +4,7 @@ description: "Many developers have heard of Linux containers and Docker. But how
 date: 2014-10-10T13:31:40-04:00
 lastmod: 2014-10-10T13:31:40-04:00
 keywords: [ "docker", "containers", "wordpress", "development" ]
-tags : [ "docker", "containers", "development" ]
+tags : [ "docker", "containers", "Development" ]
 categories : [ "docker", "containers" ]
 layout: post
 type:  "post"

@@ -4,7 +4,7 @@ description: "A guide to AI tools beyond the hype: chatbots, AI agents, writing 
 date: 2024-12-12T17:54:10-05:00
 lastmod: 2024-12-12T17:54:10-05:00
 keywords : [ "AI", "chatbots", "development", "agents", "ai-tools", "code-assistants", "ai-development" ]
-tags : [ "AI", "chatbots", "development", "agents", "ai-tools", "code-assistants"]
+tags : [ "AI", "Chatbots", "Development", "Agents", "ai-tools", "code-assistants"]
 categories : [ "AI", "Chatbots", "Guide" ]
 layout: post
 type:  "post"
